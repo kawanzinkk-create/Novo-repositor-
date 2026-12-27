@@ -1,3 +1,5 @@
+import { PUBLIC_SITE } from '../config/publicSite';
+
 /**
  * Cartão de indicação em imagem (PNG 1080x1920, bom para WhatsApp e Stories).
  * Desenhado no próprio celular da cliente, sem servidor e sem pacote extra.
@@ -10,6 +12,7 @@ const GOLD = '#C9A46A';
 const GOLD_SOFT = 'rgba(201, 164, 106, 0.35)';
 const TEXT = '#F3EFE7';
 const MUTED = '#A8A39A';
+const INSTAGRAM = PUBLIC_SITE.instagramHandle.toLowerCase();
 
 // Mesmos traços da borboleta do site (src/components/ButterflyMark.tsx), viewBox 32x32.
 const BUTTERFLY_PATHS = [
@@ -65,7 +68,7 @@ async function ensureFonts() {
   }
 }
 
-export async function drawReferralCard(firstName: string, link: string): Promise<Blob> {
+export async function drawReferralCard(firstName: string): Promise<Blob> {
   await ensureFonts();
   const canvas = document.createElement('canvas');
   canvas.width = W;
@@ -150,14 +153,12 @@ export async function drawReferralCard(firstName: string, link: string): Promise
   ctx.fillText('Limpeza de pele profunda,', W / 2, 1300);
   ctx.fillText('feita na sua casa, em São Paulo.', W / 2, 1362);
 
-  // Link (o nome vai junto, para a Julia saber quem indicou)
-  const shortLink = link.replace(/^https?:\/\//, '');
-  ctx.fillStyle = TEXT;
-  ctx.font = `600 40px ${sans}`;
-  ctx.fillText('Marque pelo site:', W / 2, 1560);
+  // Assinatura discreta. O link com o nome vai no texto da mensagem, não na imagem.
   ctx.fillStyle = GOLD;
-  fitFont(ctx, shortLink, '500', sans, 40, max);
-  ctx.fillText(shortLink, W / 2, 1625);
+  ctx.font = `500 42px ${sans}`;
+  ctx.letterSpacing = '4px';
+  ctx.fillText(INSTAGRAM, W / 2 + 2, 1600);
+  ctx.letterSpacing = '0px';
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('png'))), 'image/png')

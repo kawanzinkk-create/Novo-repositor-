@@ -1,3 +1,4 @@
+import { PUBLIC_SITE } from '../config/publicSite';
 import { SHARE_CONTENT } from '../data/content';
 
 /**
@@ -45,7 +46,8 @@ export function referralFirstName(raw: string): string {
 
 /** Endereço do site com o nome de quem indicou (ex.: .../?indicacao=Ana). */
 export function buildReferralLink(referrerName: string): string {
-  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  // Endereço público do site (o AI Studio abre o app num endereço interno, que não serve para mandar).
+  const origin = PUBLIC_SITE.url.replace(/\/+$/, '');
   const name = cleanName(referrerName);
   return name ? `${origin}/?indicacao=${encodeURIComponent(name)}` : `${origin}/`;
 }

@@ -26,7 +26,7 @@ export const ReferralSection: React.FC = () => {
     setBusy(true);
     setStatus('');
     try {
-      const blob = await drawReferralCard(shownName, buildReferralLink(name));
+      const blob = await drawReferralCard(shownName);
       const file = new File([blob], 'indicacao-julia-beauty.png', { type: 'image/png' });
       const text = buildReferralMessage(name);
       if (navigator.canShare?.({ files: [file] })) {
