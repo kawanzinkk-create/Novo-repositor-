@@ -1,12 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MapPin } from 'lucide-react';
-import { REAL_MEDIA } from '../../config/siteConfig';
+import { Clock, MapPin, Wallet } from 'lucide-react';
+import { normalizeLegacyMediaUrl, REAL_MEDIA } from '../../config/siteConfig';
 import { formatNeighborhoodList, JULIA_INFO } from '../../config/juliaInfo';
 import { HERO_CONTENT } from '../../data/content';
 import { buildDirectContactWhatsAppUrl } from '../../services/whatsapp';
 import { StudioSettings, Treatment } from '../../types';
 import { formatCurrencyBRL } from '../../utils/formatters';
+import { PrimaryButton } from '../Layout/PrimaryButton';
 import { ATELIER_EASE } from '../MotionPrimitives';
 
 interface HeroSectionProps {
@@ -21,9 +22,14 @@ function buildAreaLine(): string {
     return `Atendo em ${formatNeighborhoodList(JULIA_INFO.neighborhoods)}`;
   }
   if (JULIA_INFO.region.trim()) return `Atendo na ${JULIA_INFO.region.trim()}`;
-  return 'Atendo na casa da cliente, em São Paulo';
+  return 'Atendo na sua casa, em São Paulo';
 }
 
+/**
+ * Capa. No celular, a foto real vem grande, de ponta a ponta, e o texto entra
+ * por cima do degradê, para a primeira tela já mostrar resultado, preço e o
+ * botão de marcar. No computador, texto à esquerda e foto com moldura à direita.
+ */
 export const HeroSection: React.FC<HeroSectionProps> = ({
   settings,
   primaryTreatment,
@@ -31,82 +37,116 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 }) => {
   const durationMinutes = primaryTreatment?.durationMinutes ?? 60;
   const price = primaryTreatment?.price ?? 70;
-  const durationLabel = durationMinutes === 60 ? '1 hora' : `${durationMinutes} minutos`;
+  const durationLabel = durationMinutes === 60 ? '1 hora' : `${durationMinutes} min`;
+  const portrait = normalizeLegacyMediaUrl(settings.heroImage);
+
+  const badges = [
+    { icon: Wallet, label: formatCurrencyBRL(price), strong: true },
+    { icon: Clock, label: durationLabel, strong: false },
+    { icon: null, label: 'Paga só no dia', strong: false },
+  ];
 
   return (
-    <section
-      id="inicio"
-      className="relative bg-[#111111] text-[#FFFFFF] pt-14 overflow-x-clip"
-    >
-      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-8 pb-12 sm:pt-16 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+    <section id="inicio" className="relative bg-[#111111] text-[#FFFFFF] pt-14 overflow-hidden">
+      {/* Brilho dourado de fundo */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full opacity-40 blur-3xl"
+        style={{ background: 'radial-gradient(circle, rgba(212,180,122,0.55), transparent 65%)' }}
+      />
+
+      <div className="relative max-w-6xl mx-auto lg:px-8 lg:py-20 grid grid-cols-1 lg:grid-cols-12 lg:gap-14 items-center">
+        {/* Foto: de ponta a ponta no celular, com moldura no computador */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: ATELIER_EASE }}
-          className="lg:col-span-7"
+          initial={{ opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: ATELIER_EASE }}
+          className="lg:order-2 lg:col-span-5 relative"
         >
-          <p className="text-[12px] font-semibold tracking-[0.12em] uppercase text-[#D4B47A]">
-            {HERO_CONTENT.eyebrow}
-          </p>
-
-          <h1 className="mt-3 font-display text-[40px] sm:text-[56px] lg:text-[72px] leading-[1.1] tracking-[-0.015em] font-medium text-[#FFFFFF]">
-            {HERO_CONTENT.title}{' '}
-            <span className="italic text-[#E7D8B8]">{HERO_CONTENT.titleAccent}</span>
-          </h1>
-
-          <p className="mt-5 text-[17px] sm:text-[18px] text-[#FFFFFF] tabular-nums">
-            <span className="font-semibold text-[22px] sm:text-[24px]">{formatCurrencyBRL(price)}</span>
-            <span className="mx-2 text-white/40" aria-hidden="true">·</span>
-            <span>{durationLabel}</span>
-          </p>
-          <p className="mt-1 text-[15px] sm:text-[16px] text-[#E7D8B8]">{HERO_CONTENT.payLine}</p>
-
-          <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.6] text-[#D4D4D4] max-w-[46ch]">
-            {HERO_CONTENT.description} {HERO_CONTENT.homeNeeds}
-          </p>
-
-          <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
-            <button
-              type="button"
-              onClick={onStartBooking}
-              className="min-h-[52px] px-8 bg-[#FFFFFF] text-[#111111] text-[16px] font-semibold inline-flex items-center justify-center hover:bg-[#E7D8B8] transition-colors cursor-pointer"
-            >
-              {HERO_CONTENT.primaryCta}
-            </button>
-            <a
-              href={buildDirectContactWhatsAppUrl(settings)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[48px] inline-flex items-center justify-center text-[15px] font-medium text-[#FFFFFF] underline underline-offset-4 decoration-white/60 hover:text-[#E7D8B8] hover:decoration-[#E7D8B8] transition-colors"
-            >
-              {HERO_CONTENT.secondaryCta}
-            </a>
-          </div>
-
-          <p className="mt-6 inline-flex items-start gap-2 text-[14px] text-[#D4D4D4]">
-            <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#D4B47A]" strokeWidth={1.6} aria-hidden="true" />
-            <span>{buildAreaLine()}</span>
-          </p>
-        </motion.div>
-
-        <motion.figure
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.12, ease: ATELIER_EASE }}
-          className="lg:col-span-5 w-full max-w-[420px] mx-auto lg:mx-0 lg:justify-self-end"
-        >
-          <div className="relative aspect-[4/3] lg:aspect-[4/5] w-full overflow-hidden bg-[#1B1B1B] border border-white/15">
+          <div className="relative h-[44svh] min-h-[280px] max-h-[440px] lg:h-auto lg:max-h-none lg:aspect-[4/5] overflow-hidden lg:rounded-[28px] lg:ring-1 lg:ring-[#D4B47A]/50 lg:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]">
             <img
               src={REAL_MEDIA.finishedSkin}
               alt="Foto real, sem filtro, da pele de uma cliente logo depois da limpeza feita pela Julia"
               width={1200}
               height={1600}
               fetchPriority="high"
-              className="w-full h-full object-cover object-[center_40%]"
+              className="w-full h-full object-cover object-[center_45%]"
             />
+            {/* Degradê para o texto entrar por cima no celular */}
+            <div
+              aria-hidden="true"
+              className="lg:hidden absolute inset-0 bg-gradient-to-b from-black/10 via-black/10 to-[#111111]"
+            />
+            <span className="absolute bottom-4 right-4 lg:bottom-5 lg:right-5 rounded-full bg-black/55 backdrop-blur-sm px-3 py-1.5 text-[12px] font-medium text-[#FFFFFF]">
+              {HERO_CONTENT.photoCaption}
+            </span>
           </div>
-          <figcaption className="mt-2 text-[13px] text-[#D4D4D4]">{HERO_CONTENT.photoCaption}</figcaption>
-        </motion.figure>
+        </motion.div>
+
+        {/* Texto */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.15, ease: ATELIER_EASE }}
+          className="lg:order-1 lg:col-span-7 relative -mt-20 lg:mt-0 px-5 sm:px-8 lg:px-0 pb-12 lg:pb-0"
+        >
+          {/* Quem atende: foto redonda da Julia com aro dourado */}
+          <div className="inline-flex items-center gap-2.5 rounded-full bg-white/10 backdrop-blur-sm pl-1 pr-4 py-1">
+            <span className="w-9 h-9 rounded-full p-[2px] jb-gold-bg">
+              <img
+                src={portrait}
+                alt=""
+                width={72}
+                height={72}
+                className="w-full h-full rounded-full object-cover object-[center_25%]"
+              />
+            </span>
+            <span className="text-[13px] font-medium text-[#FFFFFF]">{HERO_CONTENT.eyebrow}</span>
+          </div>
+
+          <h1 className="mt-4 font-display text-[40px] sm:text-[56px] lg:text-[68px] leading-[1.08] tracking-[-0.015em] font-medium text-[#FFFFFF]">
+            {HERO_CONTENT.title} <em className="italic jb-gold-text">{HERO_CONTENT.titleAccent}</em>
+          </h1>
+
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Preço, duração e pagamento">
+            {badges.map(({ icon: Icon, label, strong }) => (
+              <li
+                key={label}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[14px] tabular-nums ${
+                  strong
+                    ? 'jb-gold-bg text-[#111111] font-bold text-[16px]'
+                    : 'bg-white/10 border border-white/15 text-[#FFFFFF] font-medium'
+                }`}
+              >
+                {Icon && <Icon className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />}
+                {label}
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.6] text-[#D4D4D4] max-w-[44ch]">
+            {HERO_CONTENT.description}
+          </p>
+
+          <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+            <PrimaryButton onClick={onStartBooking} full className="sm:w-auto">
+              {HERO_CONTENT.primaryCta}
+            </PrimaryButton>
+            <a
+              href={buildDirectContactWhatsAppUrl(settings)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[48px] inline-flex items-center justify-center text-[15px] font-medium text-[#FFFFFF] underline underline-offset-4 decoration-white/50 hover:text-[#E7D8B8] transition-colors"
+            >
+              {HERO_CONTENT.secondaryCta}
+            </a>
+          </div>
+
+          <p className="mt-5 inline-flex items-start gap-2 text-[14px] text-[#D4D4D4]">
+            <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#D4B47A]" strokeWidth={1.8} aria-hidden="true" />
+            <span>{buildAreaLine()}</span>
+          </p>
+        </motion.div>
       </div>
     </section>
   );

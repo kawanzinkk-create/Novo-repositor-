@@ -32,7 +32,8 @@ export const HERO_CONTENT = {
 
 export const REAL_RESULTS_CONTENT = {
   chapter: 'Antes e depois',
-  title: 'Olha a diferença de uma sessão só',
+  title: 'Olha a diferença',
+  titleAccent: 'de uma sessão só',
   sameClient: 'Mesma cliente, mesma luz, sem filtro',
   pairCaption: 'A foto do depois foi tirada assim que terminei a limpeza.',
   dragHint: 'Arraste a linha para ver o antes e o depois',
@@ -57,8 +58,9 @@ export const REAL_RESULTS_CONTENT = {
 
 export const PROTOCOL_SECTION_CONTENT = {
   chapter: 'Como é a limpeza',
-  title: 'Seis passos em uma hora',
-  intro: `Tudo isso está nos ${PRIMARY_PRICE_LABEL}.`,
+  title: 'Seis passos',
+  titleAccent: 'em uma hora',
+  intro: 'Tudo numa visita só, aí na sua casa. Toque em um passo para ver como é.',
   ctaLabel: PRIMARY_CTA_LABEL,
   mirrorHeading: 'Para quem tem',
   responsibilityNote:
@@ -107,8 +109,9 @@ export const SKIN_SIGNS_CONTENT = {
 } as const;
 
 export const ABOUT_PROFESSIONAL_CONTENT = {
-  kicker: 'Quem vai até você',
-  title: 'Prazer, sou a Julia',
+  kicker: 'Quem é a Julia',
+  title: 'Prazer,',
+  titleAccent: 'sou a Julia',
   defaultBio:
     'Comecei a atender em casa para caber na rotina de quem quase nunca acha tempo para se cuidar. Levo todo o material limpo e separado para cada cliente.',
   defaultPhilosophy: 'Você fala direto comigo do primeiro oi até o final da visita.',
@@ -117,7 +120,8 @@ export const ABOUT_PROFESSIONAL_CONTENT = {
 
 export const TESTIMONIALS_CONTENT = {
   kicker: 'O que as clientes dizem',
-  title: 'Quem já fez',
+  title: 'Quem já',
+  titleAccent: 'fez',
   emptyTitle: 'Espaço reservado para avaliações reais',
   emptyDescription:
     'Este espaço será preenchido apenas com relatos verdadeiros de clientes atendidas por mim.',
@@ -125,7 +129,8 @@ export const TESTIMONIALS_CONTENT = {
 
 export const BOOKING_SECTION_CONTENT = {
   kicker: 'Agenda',
-  title: 'Marque seu horário',
+  title: 'Marque seu',
+  titleAccent: 'horário',
   description: 'Escolha o dia e a hora e me diga onde você mora. É rápido.',
   paymentNotice: `Você paga no dia: ${PRIMARY_PRICE_LABEL}, no Pix ou em dinheiro.`,
   pendingNotice: 'Depois de enviar, a gente combina tudo pelo WhatsApp.',
@@ -151,7 +156,9 @@ export const CERTIFICATE_CONTENT = {
 
 export const FAQ_CONTENT = {
   kicker: 'Dúvidas',
-  title: 'Perguntas que sempre me fazem',
+  title: 'Perguntas que',
+  titleAccent: 'sempre me fazem',
+  moreLabel: 'Ver mais dúvidas',
   askLabel: 'Perguntar no WhatsApp',
 } as const;
 

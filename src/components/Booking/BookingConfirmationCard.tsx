@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Copy, RotateCcw } from 'lucide-react';
+import { Check, Copy, RotateCcw, Sparkle } from 'lucide-react';
 import { BOOKING_SECTION_CONTENT } from '../../data/content';
 import { buildClientToStudioWhatsAppUrl } from '../../services/whatsapp';
 import { Appointment, StudioSettings } from '../../types';
@@ -56,9 +56,36 @@ export const BookingConfirmationCard: React.FC<BookingConfirmationCardProps> = (
       transition={{ duration: 0.35, ease: ATELIER_EASE }}
       ref={reviewRef}
       tabIndex={-1}
-      className="bg-[#FFFFFF] border-2 border-[#0E7A40] p-5 sm:p-8 max-w-2xl focus:outline-none"
+      className="jb-card ring-2 ring-[#0E7A40] p-5 sm:p-8 max-w-2xl focus:outline-none"
     >
-      <p className="text-[12px] font-semibold tracking-[0.12em] uppercase text-[#0E7A40]">Falta só um passo</p>
+      {/* Comemoração rápida: o pedido foi guardado */}
+      <div className="relative w-14 h-14 mb-4">
+        <motion.span
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ type: 'spring', stiffness: 380, damping: 16, delay: 0.1 }}
+          className="absolute inset-0 rounded-full jb-gold-bg flex items-center justify-center shadow-[0_10px_24px_-8px_rgba(184,137,47,0.9)]"
+        >
+          <Check className="w-7 h-7 text-[#111111]" strokeWidth={2.5} aria-hidden="true" />
+        </motion.span>
+        {[
+          { top: '-10px', left: '-12px', delay: '0.25s' },
+          { top: '-14px', left: '44px', delay: '0.4s' },
+          { top: '40px', left: '56px', delay: '0.55s' },
+          { top: '44px', left: '-14px', delay: '0.7s' },
+        ].map((spark, i) => (
+          <span
+            key={i}
+            aria-hidden="true"
+            className="jb-sparkle absolute text-[#C9A15A]"
+            style={{ top: spark.top, left: spark.left, animationDelay: spark.delay }}
+          >
+            <Sparkle className="w-4 h-4 fill-current" strokeWidth={0} />
+          </span>
+        ))}
+      </div>
+
+      <p className="text-[12px] font-semibold tracking-[0.12em] uppercase text-[#0E7A40]">Pedido guardado. Falta só um passo</p>
       <h3 className="mt-2 font-display text-[26px] sm:text-[30px] font-medium leading-[1.2] text-[#111111]">
         Seu pedido ainda não chegou no meu WhatsApp
       </h3>
@@ -73,7 +100,7 @@ export const BookingConfirmationCard: React.FC<BookingConfirmationCardProps> = (
         </WhatsAppButton>
       </div>
 
-      <dl className="mt-6 border-t border-[#E5E5E5] divide-y divide-[#E5E5E5] text-[15px]">
+      <dl className="mt-6 rounded-[18px] bg-[#FAF6F0] px-4 divide-y divide-[#EDE3D2] text-[15px]">
         {rows.map((row) => (
           <div key={row.label} className="py-2.5 flex justify-between gap-4">
             <dt className="text-[#5C5C5C] shrink-0">{row.label}</dt>

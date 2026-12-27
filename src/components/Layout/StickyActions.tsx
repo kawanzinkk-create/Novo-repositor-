@@ -56,21 +56,23 @@ export const StickyActions: React.FC<StickyActionsProps> = ({ settings, price, o
             animate={{ y: 0 }}
             exit={{ y: 80 }}
             transition={{ duration: 0.25 }}
-            className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FFFFFF] border-t border-[#E5E5E5] px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))] flex items-center gap-3"
+            className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FFFFFF]/95 backdrop-blur-md shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.25)] px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))] flex items-center gap-3"
           >
             <button
               type="button"
               onClick={onStartBooking}
-              className="flex-1 min-h-[48px] bg-[#111111] text-[#FFFFFF] text-[16px] font-semibold inline-flex items-center justify-center cursor-pointer"
+              className="flex-1 min-h-[50px] rounded-full jb-gold-bg jb-shine text-[#111111] text-[16px] font-semibold inline-flex items-center justify-center cursor-pointer active:scale-[0.97] transition-transform"
             >
-              {PRIMARY_CTA_LABEL} · {formatCurrencyBRL(price)}
+              <span>
+                {PRIMARY_CTA_LABEL} · {formatCurrencyBRL(price)}
+              </span>
             </button>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Falar com a Julia no WhatsApp"
-              className="w-12 h-12 shrink-0 bg-[#0E7A40] text-[#FFFFFF] inline-flex items-center justify-center"
+              className="w-[50px] h-[50px] shrink-0 rounded-full bg-[#0E7A40] text-[#FFFFFF] inline-flex items-center justify-center active:scale-[0.95] transition-transform"
             >
               <MessageCircle className="w-6 h-6" strokeWidth={1.8} aria-hidden="true" />
             </a>

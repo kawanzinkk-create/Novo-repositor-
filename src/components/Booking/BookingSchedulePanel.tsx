@@ -117,7 +117,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
             id="treatment-select"
             value={selectedTreatment?.id || ''}
             onChange={(e) => onSelectTreatmentId(e.target.value)}
-            className="w-full min-h-[44px] px-0 py-2 rounded-none border-0 border-b border-[#D8D3CA] bg-transparent text-sm font-medium text-[#111111] focus:border-[#111111] focus:outline-none"
+            className="w-full min-h-[44px] px-4 py-2 rounded-[14px] border border-[#E2D8C8] bg-[#FFFFFF] text-[15px] font-medium text-[#111111] focus:border-[#111111] focus:outline-none"
           >
             {activeTreatments.map((t) => (
               <option key={t.id} value={t.id}>
@@ -162,15 +162,15 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => onSelectDate(day.iso)}
-                    className={`shrink-0 min-w-[78px] px-3.5 py-2.5 rounded-none border text-center transition-colors cursor-pointer ${
+                    className={`shrink-0 min-w-[80px] px-3.5 py-3 rounded-[18px] border text-center transition-all cursor-pointer active:scale-[0.97] ${
                       isSelected
-                        ? 'bg-[#111111] border-[#111111] text-[#FFFFFF]'
-                        : 'bg-transparent border-[#E5E5E5] text-[#111111] hover:border-[#111111]'
+                        ? 'jb-gold-bg border-[#C9A15A] text-[#111111] shadow-[0_8px_20px_-8px_rgba(184,137,47,0.8)]'
+                        : 'bg-[#FFFFFF] border-[#E2D8C8] text-[#111111] hover:border-[#C9A15A]'
                     }`}
                   >
                     <span
                       className={`block text-[13px] tracking-[0.12em] uppercase ${
-                        isSelected ? 'text-[#E7D8B8]' : 'text-[#5C5C5C]'
+                        isSelected ? 'text-[#111111]' : 'text-[#5C5C5C]'
                       }`}
                     >
                       {day.weekdayShort}
@@ -180,7 +180,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                     </span>
                     <span
                       className={`block text-[13px] tabular-nums mt-1.5 leading-none ${
-                        isSelected ? 'text-[#D4D4D4]' : 'text-[#7A5B24]'
+                        isSelected ? 'text-[#111111]' : 'text-[#7A5B24]'
                       }`}
                     >
                       {day.freeCount} {day.freeCount === 1 ? 'vaga' : 'vagas'}
@@ -226,7 +226,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                 onClick={onPrevMonth}
                 disabled={!canGoPrevMonth}
                 aria-label="Mês anterior"
-                className="min-h-[40px] min-w-[40px] rounded-none inline-flex items-center justify-center text-[#111111] hover:text-[#7A5B24] disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                className="min-h-[40px] min-w-[40px] rounded-full inline-flex items-center justify-center text-[#111111] hover:text-[#7A5B24] hover:bg-[#F3E6CC] disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" strokeWidth={1.4} />
               </button>
@@ -235,7 +235,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                 onClick={onNextMonth}
                 disabled={!canGoNextMonth}
                 aria-label="Próximo mês"
-                className="min-h-[40px] min-w-[40px] rounded-none inline-flex items-center justify-center text-[#111111] hover:text-[#7A5B24] disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                className="min-h-[40px] min-w-[40px] rounded-full inline-flex items-center justify-center text-[#111111] hover:text-[#7A5B24] hover:bg-[#F3E6CC] disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer transition-colors"
               >
                 <ChevronRight className="w-4 h-4" strokeWidth={1.4} />
               </button>
@@ -283,12 +283,12 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                         ? `, ${cell.freeCount} horários disponíveis`
                         : ''
                     }`}
-                    className={`min-h-[44px] py-1.5 rounded-none flex flex-col items-center justify-center gap-1 transition-colors duration-150 ${
+                    className={`min-h-[44px] py-1.5 rounded-full flex flex-col items-center justify-center gap-1 transition-colors duration-150 ${
                       disabled
                         ? 'text-[#6E6A63]/70 cursor-not-allowed'
                         : isSelected
-                        ? 'bg-[#111111] text-[#FFFFFF] cursor-pointer'
-                        : 'text-[#111111] hover:bg-[#F4F2EE] cursor-pointer'
+                        ? 'jb-gold-bg text-[#111111] cursor-pointer'
+                        : 'text-[#111111] hover:bg-[#F3E6CC] cursor-pointer'
                     }`}
                   >
                     <span
@@ -365,7 +365,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
               <div
                 role="tablist"
                 aria-label="Período do dia"
-                className="flex items-center gap-6 border-b border-[#E5E5E5]"
+                className="flex items-center gap-2 overflow-x-auto no-scrollbar"
               >
                 {groupedSlots.map((group) => {
                   const isActive = currentPeriodGroup?.key === group.key;
@@ -377,10 +377,10 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActivePeriod(group.key)}
-                      className={`pb-3 -mb-px text-[12px] font-medium tracking-[0.12em] uppercase border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`min-h-[40px] px-4 rounded-full text-[14px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                         isActive
-                          ? 'border-[#111111] text-[#111111]'
-                          : 'border-transparent text-[#5C5C5C] hover:text-[#111111]'
+                          ? 'bg-[#111111] border-[#111111] text-[#FFFFFF]'
+                          : 'bg-[#FFFFFF] border-[#E2D8C8] text-[#333333] hover:border-[#C9A15A]'
                       }`}
                     >
                       {group.label}{' '}
@@ -402,10 +402,10 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                       type="button"
                       aria-pressed={isPicked}
                       onClick={() => onSelectTime(slot.time)}
-                      className={`min-h-[46px] px-3 rounded-none border text-[15px] font-medium tabular-nums transition-colors duration-150 cursor-pointer ${
+                      className={`min-h-[48px] px-3 rounded-full border text-[16px] font-semibold tabular-nums transition-all duration-150 cursor-pointer active:scale-[0.96] ${
                         isPicked
-                          ? 'bg-[#111111] border-[#111111] text-[#FFFFFF]'
-                          : 'bg-transparent border-[#E5E5E5] text-[#111111] hover:border-[#111111]'
+                          ? 'jb-gold-bg border-[#C9A15A] text-[#111111] shadow-[0_8px_20px_-8px_rgba(184,137,47,0.8)]'
+                          : 'bg-[#FFFFFF] border-[#E2D8C8] text-[#111111] hover:border-[#C9A15A]'
                       }`}
                     >
                       {slot.time}

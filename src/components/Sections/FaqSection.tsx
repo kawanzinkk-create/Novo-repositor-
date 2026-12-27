@@ -98,18 +98,21 @@ function buildFaqItems(): FaqItem[] {
 
 export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
   const [openId, setOpenId] = useState<string | null>(null);
-  const items = buildFaqItems();
+  const [showAll, setShowAll] = useState(false);
+  const allItems = buildFaqItems();
+  // 6 perguntas à vista; o resto atrás de "Ver mais dúvidas", para a página não ficar longa.
+  const items = showAll ? allItems : allItems.slice(0, 6);
 
   const askUrl = `https://wa.me/${settings.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
     'Oi, Julia! Vi seu site e queria tirar uma dúvida.'
   )}`;
 
   return (
-    <section id="duvidas" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#F4F2EE] text-[#111111]`}>
+    <section id="duvidas" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#FAF6F0] text-[#111111]`}>
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
-        <SectionHeading kicker={FAQ_CONTENT.kicker} title={FAQ_CONTENT.title} />
+        <SectionHeading kicker={FAQ_CONTENT.kicker} title={FAQ_CONTENT.title} accent={FAQ_CONTENT.titleAccent} />
 
-        <div className="mt-6 sm:mt-10 divide-y divide-[#D8D3CA] border-t border-b border-[#D8D3CA]">
+        <div className="mt-6 sm:mt-10 jb-card px-5 divide-y divide-[#EDE3D2]">
           {items.map((item) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
@@ -153,6 +156,16 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
             );
           })}
         </div>
+
+        {!showAll && allItems.length > items.length && (
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="mt-4 min-h-[44px] text-[15px] font-semibold text-[#7A5B24] underline underline-offset-4 hover:text-[#111111] cursor-pointer"
+          >
+            {FAQ_CONTENT.moreLabel} ({allItems.length - items.length})
+          </button>
+        )}
 
         <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
           <p className="text-[16px] text-[#111111]">Ficou alguma dúvida?</p>

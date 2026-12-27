@@ -18,7 +18,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testim
       className={`relative overflow-hidden scroll-mt-14 ${SECTION_PADDING} bg-[#FFFFFF] text-[#111111]`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-6 sm:space-y-10">
-        <SectionHeading kicker={TESTIMONIALS_CONTENT.kicker} title={TESTIMONIALS_CONTENT.title} />
+        <SectionHeading kicker={TESTIMONIALS_CONTENT.kicker} title={TESTIMONIALS_CONTENT.title} accent={TESTIMONIALS_CONTENT.titleAccent} />
 
         {visible.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
