@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CalendarClock, Car, House, Info, MapPin, Wallet } from 'lucide-react';
+import { CalendarClock, Car, House, Info, MapPin, UserRound, Wallet } from 'lucide-react';
 import { BOOKING_SECTION_CONTENT, HERO_CONTENT, SKIN_SIGNS_CONTENT } from '../../data/content';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { formatNeighborhoodList, JULIA_INFO } from '../../config/juliaInfo';
@@ -27,6 +27,7 @@ import { PrimaryButton } from '../Layout/PrimaryButton';
 import { BeforeBookingCard } from '../Sections/BeforeBookingCard';
 import { BookingConfirmationCard } from './BookingConfirmationCard';
 import { BookingSchedulePanel } from './BookingSchedulePanel';
+import { StepTitle } from './StepTitle';
 
 interface BookingSectionProps {
   settings: StudioSettings;
@@ -447,15 +448,12 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
             />
 
             {/* Right 5 Cols: Dados & Resumo (sticky for balanced desktop layout) */}
-            <div className="lg:col-span-5 lg:sticky lg:top-20 lg:border-l lg:border-[#2B2823] lg:pl-12 pt-8 border-t border-[#2B2823] lg:pt-0 lg:border-t-0 space-y-6">
-              <div className="space-y-1">
-                <p className="text-[14px] font-bold text-[#C9A46A]">
-                  3. Seus dados
-                </p>
-                <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#F3EFE7]">
-                  Onde eu vou te atender
-                </h3>
-              </div>
+            <div className="lg:col-span-5 lg:sticky lg:top-20 lg:border-l lg:border-[#2B2823] lg:pl-12 pt-8 border-t border-[#2B2823] lg:pt-0 lg:border-t-0 space-y-7">
+              <StepTitle
+                number="03"
+                title="Seus dados"
+                icon={<UserRound className="w-[18px] h-[18px]" strokeWidth={1.4} />}
+              />
 
               <div className="space-y-5">
                 <div>
@@ -657,36 +655,38 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
               {/* Resumo */}
               {selectedTreatment && (
-                <div className="rounded-[18px] bg-[#0C0B0E] border border-[#2B2823] p-4 space-y-2 text-[15px]">
-                  <div className="flex justify-between gap-3">
-                    <span className="text-[#A8A39A]">Serviço</span>
-                    <span className="font-medium text-[#F3EFE7] text-right">
-                      {selectedTreatment.name}
-                    </span>
-                  </div>
-                  <div className="flex justify-between gap-3">
-                    <span className="text-[#A8A39A]">Dia e hora</span>
-                    <span className="font-medium text-[#F3EFE7] tabular-nums text-right">
-                      {effectiveDate && effectiveTime
-                        ? `${formatDateReadable(effectiveDate)}, às ${effectiveTime}`
-                        : effectiveDate
-                        ? `${formatDateReadable(effectiveDate)}, falta a hora`
-                        : 'Falta escolher'}
-                    </span>
-                  </div>
-                  <div className="flex justify-between gap-3">
-                    <span className="text-[#A8A39A]">Duração</span>
-                    <span className="font-medium text-[#F3EFE7] tabular-nums text-right">
-                      {selectedTreatment.durationMinutes} min
-                    </span>
-                  </div>
-
-                  <div className="flex items-baseline justify-between gap-3 pt-3 mt-1 border-t border-[#2B2823]">
-                    <span className="text-[#A8A39A] font-medium">Total</span>
-                    <span className="text-2xl font-semibold text-[#F3EFE7] tabular-nums">
-                      {formatCurrencyBRL(selectedTreatment.price)}
-                    </span>
-                  </div>
+                <div className="border border-[#2B2823] bg-[#141317] p-5 sm:p-6">
+                  <p className="text-[12px] font-semibold tracking-[0.16em] uppercase text-[#A8A39A]">
+                    Resumo
+                  </p>
+                  <dl className="mt-4 divide-y divide-[#2B2823] text-[15px]">
+                    <div className="flex justify-between gap-4 py-3">
+                      <dt className="text-[#A8A39A]">Sessão</dt>
+                      <dd className="font-medium text-[#F3EFE7] text-right">
+                        {selectedTreatment.name}
+                        <span className="block text-[13px] font-normal text-[#A8A39A] tabular-nums">
+                          {selectedTreatment.durationMinutes} min
+                        </span>
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-4 py-3">
+                      <dt className="text-[#A8A39A]">Horário</dt>
+                      <dd className="font-medium text-[#F3EFE7] tabular-nums text-right">
+                        {effectiveDate && effectiveTime
+                          ? `${formatDateReadable(effectiveDate)}, às ${effectiveTime}`
+                          : effectiveDate
+                          ? `${formatDateReadable(effectiveDate)}, falta a hora`
+                          : 'Falta escolher'}
+                      </dd>
+                    </div>
+                    <div className="flex items-baseline justify-between gap-4 pt-4">
+                      <dt className="text-[#F3EFE7] font-medium">Total</dt>
+                      <dd className="font-display text-[34px] font-medium text-[#C9A46A] tabular-nums leading-none">
+                        {formatCurrencyBRL(selectedTreatment.price)}
+                      </dd>
+                    </div>
+                  </dl>
+                  <p className="mt-3 text-[13px] text-[#A8A39A]">Pago só no dia, no Pix ou em dinheiro.</p>
                 </div>
               )}
 
