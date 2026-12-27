@@ -5,6 +5,7 @@ import { AtendimentosSection } from '../../components/Sections/AtendimentosSecti
 import { FaqSection } from '../../components/Sections/FaqSection';
 import { HeroSection } from '../../components/Sections/HeroSection';
 import { ProtocolSection } from '../../components/Sections/ProtocolSection';
+import { ReferralSection } from '../../components/Sections/ReferralSection';
 import { RealResultsSection } from '../../components/Sections/RealResultsSection';
 import { StudioNoteSection } from '../../components/Sections/StudioNoteSection';
 import { TestimonialsSection } from '../../components/Sections/TestimonialsSection';
@@ -46,10 +47,10 @@ export const HomePage: React.FC<HomePageProps> = ({
   const hasActiveTestimonials = testimonials.some((t) => t.active);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#2B1620]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#17201C]">
       <a
         href="#conteudo-principal"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#2B1620] focus:text-[#FFFFFF] focus:px-4 focus:py-2.5 focus:text-xs focus:font-medium focus:tracking-[0.14em] focus:uppercase"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#17201C] focus:text-[#FFFFFF] focus:px-4 focus:py-2.5 focus:text-xs focus:font-medium focus:tracking-[0.14em] focus:uppercase"
       >
         Pular para o conteúdo
       </a>
@@ -69,23 +70,26 @@ export const HomePage: React.FC<HomePageProps> = ({
           onStartBooking={() => onNavigateSection('agendamento')}
         />
 
-        {/* 2. Atendimentos reais em vídeo (a prova logo no topo) */}
-        <AtendimentosSection />
-
-        {/* 3. Antes e depois */}
-        <RealResultsSection onStartBooking={() => onNavigateSection('agendamento')} />
-
-        {/* 4. Como é a limpeza (6 passos) */}
+        {/* 2. As 7 etapas explicadas (o coração do site) */}
         <ProtocolSection
           treatments={treatments}
           selectedTreatmentId={selectedTreatmentId}
           onSelectTreatment={onSelectTreatmentAndScroll}
         />
 
+        {/* 3. Atendimentos reais em vídeo */}
+        <AtendimentosSection />
+
+        {/* 4. Antes e depois */}
+        <RealResultsSection onStartBooking={() => onNavigateSection('agendamento')} />
+
         {/* 5. Quem é a Julia */}
         <StudioNoteSection settings={settings} onStartBooking={() => onNavigateSection('agendamento')} />
 
         {hasActiveTestimonials && <TestimonialsSection testimonials={testimonials} />}
+
+        {/* Indicação de amiga */}
+        <ReferralSection />
 
         {/* 6. Dúvidas (a agenda fica numa tela própria, que abre ao tocar em Marcar horário) */}
         <FaqSection settings={settings} />

@@ -4,6 +4,7 @@ import {
   formatDateReadable,
   sanitizeWhatsAppDigits,
 } from '../utils/formatters';
+import { getReferrerName } from './referral';
 
 /** Mensagem que a cliente manda para a Julia depois de fazer o pedido no site. */
 export function buildConfirmationMessage(
@@ -31,6 +32,11 @@ export function buildConfirmationMessage(
 
   if (appointment.skinNotes.trim()) {
     lines.push(`Sobre minha pele: ${appointment.skinNotes.trim()}`);
+  }
+
+  const referrer = getReferrerName();
+  if (referrer) {
+    lines.push(`Quem me indicou: ${referrer}`);
   }
 
   lines.push(`Pedido nº ${appointment.code}`, '', 'Você consegue vir nesse horário?');

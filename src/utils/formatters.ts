@@ -81,3 +81,13 @@ export function generateBookingCode(): string {
   }
   return `JB-${100000 + n}`;
 }
+
+/** Mostra "@usuario" mesmo quando o painel guardou o endereço inteiro do Instagram. */
+export function formatInstagramHandle(handle: string): string {
+  const clean = handle
+    .trim()
+    .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
+    .replace(/[/?#].*$/, '')
+    .replace(/^@+/, '');
+  return clean ? `@${clean}` : '';
+}

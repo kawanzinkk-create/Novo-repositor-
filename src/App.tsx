@@ -44,7 +44,7 @@ function getInitialRoute(): RouteView {
 
 function RouteFallback() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FFFFFF] text-[#6B4A57] px-6">
+    <div className="min-h-screen flex items-center justify-center bg-[#FFFFFF] text-[#59635D] px-6">
       <p className="text-[11px] font-medium tracking-[0.22em] uppercase">Carregando...</p>
     </div>
   );
@@ -187,20 +187,20 @@ export default function App() {
   if (routeView === 'not-found') {
     return (
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen flex flex-col items-center justify-center bg-[#FFFFFF] text-[#2B1620] px-6 text-center space-y-5">
-          <p className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#A3264F]">
+        <div className="min-h-screen flex flex-col items-center justify-center bg-[#FFFFFF] text-[#17201C] px-6 text-center space-y-5">
+          <p className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#A8461F]">
             Página não encontrada
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-medium">
             Esse endereço não existe
           </h1>
-          <p className="text-[14px] leading-relaxed text-[#6B4A57] max-w-sm">
+          <p className="text-[14px] leading-relaxed text-[#59635D] max-w-sm">
             Volte para a página inicial para ver fotos reais, o que faço e os horários livres.
           </p>
           <button
             type="button"
             onClick={() => navigateToRoute('home')}
-            className="min-h-[46px] px-7 bg-[#2B1620] text-[#FFFFFF] text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-[#A3264F] transition-colors cursor-pointer"
+            className="min-h-[46px] px-7 bg-[#17201C] text-[#FFFFFF] text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-[#A8461F] transition-colors cursor-pointer"
           >
             Voltar para o início
           </button>

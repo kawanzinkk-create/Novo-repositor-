@@ -2,7 +2,7 @@ import React from 'react';
 import { Instagram, MapPin, MessageCircle } from 'lucide-react';
 import { JULIA_INFO } from '../../config/juliaInfo';
 import { StudioSettings } from '../../types';
-import { buildInstagramUrl } from '../../utils/formatters';
+import { buildInstagramUrl, formatInstagramHandle } from '../../utils/formatters';
 import { buildDirectContactWhatsAppUrl } from '../../services/whatsapp';
 
 interface FooterProps {
@@ -32,22 +32,20 @@ export const Footer: React.FC<FooterProps> = ({
     return 'WhatsApp';
   })();
 
-  const handle = settings.instagramHandle.startsWith('@')
-    ? settings.instagramHandle
-    : `@${settings.instagramHandle}`;
+  const handle = formatInstagramHandle(settings.instagramHandle);
 
   return (
-    <footer id="contato" className="relative bg-[#2B1620] text-[#FFFFFF] pb-24 sm:pb-0">
+    <footer id="contato" className="relative bg-[#17201C] text-[#FFFFFF] pb-24 sm:pb-0">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 grid grid-cols-1 sm:grid-cols-2 gap-8">
         <div>
-          <p className="font-display text-[22px] font-semibold tracking-[0.12em] uppercase">
-            {settings.studioName}
+          <p className="font-display text-[34px] sm:text-[44px] font-semibold leading-none tracking-[-0.03em]">
+            Julia Beauty
           </p>
-          <p className="mt-2 text-[15px] text-[#F1DCE4]">
+          <p className="mt-2 text-[15px] text-[#D5DDD7]">
             {settings.professionalName}, {settings.professionalRole.toLowerCase()}
           </p>
-          <p className="mt-3 inline-flex items-start gap-2 text-[15px] text-[#F1DCE4]">
-            <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#F7B6CB]" strokeWidth={1.6} aria-hidden="true" />
+          <p className="mt-3 inline-flex items-start gap-2 text-[15px] text-[#D5DDD7]">
+            <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#E9A57F]" strokeWidth={1.6} aria-hidden="true" />
             <span>{region ? `Atendo em casa na ${region}` : 'Atendo na sua casa, em São Paulo'}</span>
           </p>
         </div>
@@ -57,7 +55,7 @@ export const Footer: React.FC<FooterProps> = ({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 min-h-[44px] text-[16px] text-[#FFFFFF] hover:text-[#F7B6CB] transition-colors tabular-nums"
+            className="inline-flex items-center gap-2 min-h-[44px] text-[16px] text-[#FFFFFF] hover:text-[#E9A57F] transition-colors tabular-nums"
           >
             <MessageCircle className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
             <span>WhatsApp {formattedPhone}</span>
@@ -67,7 +65,7 @@ export const Footer: React.FC<FooterProps> = ({
               href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 min-h-[44px] text-[16px] text-[#FFFFFF] hover:text-[#F7B6CB] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[44px] text-[16px] text-[#FFFFFF] hover:text-[#E9A57F] transition-colors"
             >
               <Instagram className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
               <span>{handle}</span>
@@ -79,17 +77,17 @@ export const Footer: React.FC<FooterProps> = ({
               e.preventDefault();
               onNavigateSection('agendamento');
             }}
-            className="inline-flex items-center min-h-[44px] text-[16px] text-[#FFFFFF] underline underline-offset-4 hover:text-[#F7B6CB] transition-colors"
+            className="mt-3 jb-btn"
           >
-            Marcar horário
+            <span className="jb-btn__label">Marcar horário</span>
           </a>
         </div>
       </div>
 
       <div className="border-t border-white/15">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[13px] text-[#CDB3BE]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[13px] text-[#AEBBB3]">
           <p>
-            © {new Date().getFullYear()} {settings.studioName} · {settings.professionalName}
+            © {new Date().getFullYear()} Julia Beauty · {settings.professionalName}
           </p>
           <div className="flex items-center gap-5">
             <button

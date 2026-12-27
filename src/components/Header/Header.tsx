@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Calendar, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { X } from 'lucide-react';
 import { ATELIER_EASE } from '../MotionPrimitives';
 
 interface HeaderProps {
@@ -10,34 +10,27 @@ interface HeaderProps {
   onOpenOwnerPanel?: () => void;
 }
 
-/** Mesmos nomes que aparecem nas etiquetas das seções. */
+/** Mesmos nomes dos títulos das seções, na mesma ordem da página. */
 const MENU_ITEMS = [
+  { id: 'tratamentos', label: 'Etapas da limpeza' },
   { id: 'atendimentos', label: 'Vídeos' },
   { id: 'resultados', label: 'Antes e depois' },
-  { id: 'tratamentos', label: 'Como é a limpeza' },
   { id: 'sobre', label: 'Quem é a Julia' },
-  { id: 'agendamento', label: 'Agenda' },
   { id: 'duvidas', label: 'Dúvidas' },
 ] as const;
 
-export const Header: React.FC<HeaderProps> = ({
-  studioName,
-  heroDark = false,
-  onNavigateSection,
-}) => {
+/**
+ * Topo fixo. Nome da marca à esquerda, escrito como marca (não em caixa alta
+ * espaçada de loja de luxo). No computador, os links ficam à vista; no
+ * celular, "Marcar" e o menu ficam ao alcance do polegar.
+ */
+export const Header: React.FC<HeaderProps> = ({ studioName, heroDark = false, onNavigateSection }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 32,
-    restDelta: 0.001,
-  });
-
   useEffect(() => {
     const onScroll = () => {
-      const threshold = heroDark ? Math.min(window.innerHeight * 0.72, 540) : 24;
+      const threshold = heroDark ? Math.min(window.innerHeight * 0.8, 620) : 24;
       setScrolled(window.scrollY > threshold);
     };
     onScroll();
@@ -63,147 +56,145 @@ export const Header: React.FC<HeaderProps> = ({
     };
   }, [menuOpen]);
 
-  const handleLinkClick = (sectionId: string) => {
+  const go = (sectionId: string) => {
     setMenuOpen(false);
     onNavigateSection(sectionId);
   };
 
-  const isDarkSurface = heroDark && !scrolled;
+  const dark = heroDark && !scrolled;
+  const name = studioName.trim() || 'Julia Beauty';
+  const titleCase = name
+    .toLowerCase()
+    .split(' ')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${
-          isDarkSurface
-            ? 'bg-[#2B1620]/92 backdrop-blur-sm text-[#FFFFFF] border-b border-white/10'
-            : scrolled
-            ? 'bg-[#FFFFFF]/96 backdrop-blur-md text-[#2B1620] border-b border-[#F3DDE4]'
-            : 'bg-[#FFFFFF] text-[#2B1620] border-b border-transparent'
+        className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${
+          dark
+            ? 'bg-[#1E332C] text-[#FFFFFF] border-b border-white/10'
+            : 'bg-[#FFFFFF]/95 backdrop-blur-md text-[#17201C] border-b border-[#DCD3C4]'
         }`}
       >
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-14 grid grid-cols-3 items-center">
-          {/* Left: Two-line minimal menu button */}
-          <div className="flex items-center">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-[60px] flex items-center justify-between gap-4">
+          <a
+            href="#inicio"
+            onClick={(e) => {
+              e.preventDefault();
+              go('inicio');
+            }}
+            className="flex items-center gap-2.5 shrink-0"
+          >
+            <span
+              aria-hidden="true"
+              className="w-8 h-8 rounded-[9px] bg-[#A8461F] text-[#FFFFFF] inline-flex items-center justify-center font-display text-[17px] font-bold"
+            >
+              J
+            </span>
+            <span className="font-display text-[19px] font-semibold tracking-[-0.02em]">{titleCase}</span>
+          </a>
+
+          <nav aria-label="Seções" className="hidden lg:flex items-center gap-7">
+            {MENU_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  go(item.id);
+                }}
+                className={`text-[15px] font-semibold transition-colors ${
+                  dark ? 'text-[#D5DDD7] hover:text-[#FFFFFF]' : 'text-[#39443E] hover:text-[#A8461F]'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => go('agendamento')}
+              className={`min-h-[40px] px-4 rounded-[10px] text-[15px] font-bold cursor-pointer transition-colors ${
+                dark ? 'bg-[#F3EEE5] text-[#17201C] hover:bg-[#FFFFFF]' : 'bg-[#A8461F] text-[#FFFFFF] hover:bg-[#9A3F1B]'
+              }`}
+            >
+              Marcar
+            </button>
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Abrir menu"
               aria-expanded={menuOpen}
-              aria-controls="flagship-drawer"
-              className="min-h-[44px] min-w-[44px] -ml-2 inline-flex flex-col items-start justify-center gap-[6px] pl-2 cursor-pointer hover:opacity-60 transition-opacity"
+              aria-controls="menu-principal"
+              className="lg:hidden min-h-[44px] min-w-[44px] -mr-2 inline-flex flex-col items-center justify-center gap-[5px] cursor-pointer"
             >
-              <span className="block w-6 h-[1.25px] bg-current" />
-              <span className="block w-6 h-[1.25px] bg-current" />
+              <span className="block w-5 h-[2px] rounded bg-current" />
+              <span className="block w-5 h-[2px] rounded bg-current" />
+              <span className="block w-3.5 h-[2px] rounded bg-current self-end mr-[12px]" />
             </button>
           </div>
-
-          {/* Center: Wordmark */}
-          <div className="flex items-center justify-center">
-            <a
-              href="#inicio"
-              onClick={(e) => {
-                e.preventDefault();
-                handleLinkClick('inicio');
-              }}
-              className="font-display text-[17px] sm:text-[19px] font-semibold tracking-[0.18em] uppercase whitespace-nowrap shrink-0 hover:opacity-70 transition-opacity"
-            >
-              {studioName}
-            </a>
-          </div>
-
-          {/* Right: Direct booking action */}
-          <div className="flex items-center justify-end gap-5">
-            <button
-              type="button"
-              onClick={() => handleLinkClick('agendamento')}
-              className="hidden sm:inline-flex min-h-[40px] items-center px-5 rounded-full jb-rose-bg text-[#FFFFFF] text-[14px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Marcar horário
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLinkClick('agendamento')}
-              aria-label="Marcar horário"
-              className={`sm:hidden min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center transition-colors cursor-pointer ${
-                isDarkSurface ? 'hover:text-[#F7B6CB]' : 'hover:text-[#A3264F]'
-              }`}
-            >
-              <Calendar className="w-[18px] h-[18px]" strokeWidth={1.4} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
-        {/* Fine gold scroll hairline */}
-        <div
-          aria-hidden="true"
-          className={`h-[1.5px] w-full bg-transparent overflow-hidden transition-opacity duration-300 ${
-            scrolled ? 'opacity-100' : 'opacity-0'
-          }`}
-        >
-          <motion.div
-            className="h-full bg-[#A3264F] origin-left will-change-transform"
-            style={{ scaleX: smoothProgress }}
-          />
         </div>
       </header>
 
-      {/* Menu lateral */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.24 }}
-            className="fixed inset-0 z-50 bg-[#2B1620]/45 backdrop-blur-xs"
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 bg-[#17201C]/50"
             onClick={() => setMenuOpen(false)}
           >
             <motion.nav
-              id="flagship-drawer"
+              id="menu-principal"
               aria-label="Menu principal"
-              initial={{ x: '-100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
-              transition={{ duration: 0.34, ease: ATELIER_EASE }}
+              initial={{ y: '-100%' }}
+              animate={{ y: 0 }}
+              exit={{ y: '-100%' }}
+              transition={{ duration: 0.32, ease: ATELIER_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[360px] h-full bg-[#FFFFFF] text-[#2B1620] flex flex-col justify-between px-6 sm:px-8 py-6 overflow-y-auto"
+              className="w-full bg-[#1E332C] text-[#FFFFFF] px-5 pt-3 pb-8 rounded-b-[20px]"
             >
-              <div>
-                <div className="flex items-center justify-between pb-7 border-b border-[#F3DDE4]">
-                  <span className="font-display text-[17px] font-semibold tracking-[0.18em] uppercase">
-                    {studioName}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setMenuOpen(false)}
-                    aria-label="Fechar menu"
-                    className="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center text-[#2B1620] hover:text-[#A3264F] transition-colors cursor-pointer"
-                  >
-                    <X className="w-5 h-5" strokeWidth={1.4} aria-hidden="true" />
-                  </button>
-                </div>
-
-                <ul className="divide-y divide-[#F3DDE4]">
-                  {MENU_ITEMS.map((item) => (
-                    <li key={item.id}>
-                      <a
-                        href={`#${item.id}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handleLinkClick(item.id);
-                        }}
-                        className="flex items-center min-h-[56px] py-3 text-[17px] font-medium text-[#2B1620] hover:text-[#A3264F] transition-colors"
-                      >
-                        <span>{item.label}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+              <div className="flex items-center justify-between h-[48px]">
+                <span className="font-display text-[19px] font-semibold tracking-[-0.02em]">{titleCase}</span>
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen(false)}
+                  aria-label="Fechar menu"
+                  className="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center cursor-pointer"
+                >
+                  <X className="w-6 h-6" strokeWidth={1.8} aria-hidden="true" />
+                </button>
               </div>
-
-              <div className="pt-6 border-t border-[#F3DDE4]">
-                <p className="text-[14px] text-[#6B4A57]">Limpeza de pele na sua casa, em São Paulo</p>
-              </div>
+              <ul className="mt-2">
+                {MENU_ITEMS.map((item, i) => (
+                  <li key={item.id} className="border-b border-white/12">
+                    <a
+                      href={`#${item.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        go(item.id);
+                      }}
+                      className="flex items-center gap-4 min-h-[60px] font-display text-[24px] font-semibold tracking-[-0.02em] hover:text-[#E9A57F] transition-colors"
+                    >
+                      <span className="text-[14px] text-[#E9A57F] tabular-nums w-6">{String(i + 1).padStart(2, '0')}</span>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                onClick={() => go('agendamento')}
+                className="jb-btn jb-btn--bone w-full mt-6"
+              >
+                <span className="jb-btn__label">Marcar horário</span>
+              </button>
             </motion.nav>
           </motion.div>
         )}
