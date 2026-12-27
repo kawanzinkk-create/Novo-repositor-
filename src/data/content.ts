@@ -30,18 +30,10 @@ export const HERO_CONTENT = {
   photoCaption: 'Atendimento real da Julia',
 } as const;
 
-export const BENEFITS_STRIP = [
-  `${PRIMARY_PRICE_LABEL} a limpeza completa`,
-  '1 hora de atendimento',
-  'Você só paga no dia',
-  'Pix ou dinheiro',
-  'Eu levo todo o material',
-] as const;
-
 export const ATENDIMENTOS_CONTENT = {
   kicker: 'Atendimentos reais',
-  title: 'Veja como é',
-  titleAccent: 'o atendimento',
+  title: 'Veja como é o atendimento',
+  titleAccent: '',
   items: [
     { label: 'Máscara, extração e massagem', alt: 'Vídeo da Julia fazendo máscara, extração de cravos e massagem numa cliente' },
     { label: 'Alta frequência', alt: 'Vídeo de perto do aparelho de alta frequência passando no rosto de uma cliente' },
@@ -52,9 +44,7 @@ export const ATENDIMENTOS_CONTENT = {
 
 export const REAL_RESULTS_CONTENT = {
   chapter: 'Antes e depois',
-  title: 'Olha a diferença',
-  titleAccent: 'de uma sessão só',
-  dragHint: 'Arraste a linha para ver o antes e o depois',
+  title: 'Antes e depois de uma sessão',
   honestNote: 'Fotos de duas clientes reais, com autorização. Cada pele responde de um jeito.',
   pairs: [
     {
@@ -64,8 +54,8 @@ export const REAL_RESULTS_CONTENT = {
     },
     {
       tab: 'Cliente 2',
-      heading: 'Mesma cliente, mesma luz, sem filtro',
-      caption: 'Cravos no nariz antes. Nariz limpo e pele mais lisa logo depois da limpeza.',
+      heading: 'Nariz sem cravos',
+      caption: 'Mesma cliente, mesma luz, sem filtro. A foto do depois foi tirada logo depois da limpeza.',
     },
   ],
   points: [
@@ -88,9 +78,9 @@ export const REAL_RESULTS_CONTENT = {
 
 export const PROTOCOL_SECTION_CONTENT = {
   chapter: 'Como é a limpeza',
-  title: 'Seis passos',
-  titleAccent: 'em uma hora',
-  intro: 'Tudo numa visita só, aí na sua casa. Toque em um passo para ver como é.',
+  title: 'Como é a limpeza',
+  titleAccent: '',
+  intro: 'Seis passos em uma hora, tudo numa visita só.',
   ctaLabel: PRIMARY_CTA_LABEL,
   mirrorHeading: 'Para quem tem',
   responsibilityNote:
@@ -140,8 +130,8 @@ export const SKIN_SIGNS_CONTENT = {
 
 export const ABOUT_PROFESSIONAL_CONTENT = {
   kicker: 'Quem é a Julia',
-  title: 'Prazer,',
-  titleAccent: 'sou a Julia',
+  title: 'Prazer, sou a Julia',
+  titleAccent: '',
   defaultBio:
     'Comecei a atender em casa para caber na rotina de quem quase nunca acha tempo para se cuidar. Levo todo o material limpo e separado para cada cliente.',
   defaultPhilosophy: 'Você fala direto comigo do primeiro oi até o final da visita.',
@@ -165,7 +155,7 @@ export const BOOKING_SECTION_CONTENT = {
   paymentNotice: `Você paga no dia: ${PRIMARY_PRICE_LABEL}, no Pix ou em dinheiro.`,
   pendingNotice: 'Depois de enviar, a gente combina tudo pelo WhatsApp.',
   ctaLabel: 'Enviar pedido',
-  areaHeading: 'Antes de marcar',
+  areaHeading: 'Bom saber antes de marcar',
 } as const;
 
 export const CERTIFICATE_CONTENT = {
@@ -189,7 +179,7 @@ export const FAQ_CONTENT = {
   title: 'Perguntas que',
   titleAccent: 'sempre me fazem',
   moreLabel: 'Ver mais dúvidas',
-  askLabel: 'Perguntar no WhatsApp',
+  askLabel: 'Me chama no WhatsApp',
 } as const;
 
 export const PRIVACY_POLICY_CONTENT = {

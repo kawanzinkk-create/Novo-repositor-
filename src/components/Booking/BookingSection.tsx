@@ -388,50 +388,6 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
           className="mb-6 sm:mb-10"
         />
 
-        {/* Antes de marcar: onde, o que ter em casa, taxa, pagamento e remarcação */}
-        <div className="mb-8 max-w-3xl jb-card p-5 sm:p-6">
-          <p className="text-[17px] font-semibold text-[#2B1620]">{BOOKING_SECTION_CONTENT.areaHeading}</p>
-          <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-[15px] leading-[1.5] text-[#4A2E3A]">
-            {[
-              {
-                icon: MapPin,
-                label: 'Onde',
-                text: neighborhoodText
-                  ? `Atendo em ${neighborhoodText}. Outro bairro? Me chama no WhatsApp antes.`
-                  : 'Na sua casa. Quer confirmar seu bairro antes? Me chama no WhatsApp.',
-              },
-              { icon: House, label: 'Em casa', text: HERO_CONTENT.homeNeeds },
-              {
-                icon: Car,
-                label: 'Taxa',
-                text: JULIA_INFO.travelFee.trim() || 'Depende da distância. Eu te aviso antes de confirmar.',
-              },
-              {
-                icon: Wallet,
-                label: 'Pagamento',
-                text: `No dia, ${formatCurrencyBRL(SITE_CONFIG.primaryOffer.price)}, no Pix ou em dinheiro. Nada antes.`,
-              },
-              {
-                icon: CalendarClock,
-                label: 'Remarcar',
-                text: JULIA_INFO.rescheduleNotice.trim()
-                  ? `Me avisa com pelo menos ${JULIA_INFO.rescheduleNotice.trim()} de antecedência.`
-                  : 'Me avisa pelo WhatsApp o quanto antes.',
-              },
-            ].map(({ icon: Icon, label, text }) => (
-              <li key={label} className="flex items-start gap-3">
-                <span className="w-9 h-9 shrink-0 rounded-full bg-[#FBE3EA] text-[#8E1F47] flex items-center justify-center">
-                  <Icon className="w-[18px] h-[18px]" strokeWidth={1.8} aria-hidden="true" />
-                </span>
-                <span>
-                  <strong className="block font-semibold text-[#2B1620]">{label}</strong>
-                  {text}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
         {(!slotsSynced || syncWarning) && (
           <div className="mb-8 rounded-[14px] border border-[#F1D3DD] bg-[#FFFFFF] p-4 flex items-start gap-3 text-[14px] text-[#6B4A57] max-w-3xl">
             <Info className="w-4 h-4 text-[#A3264F] shrink-0 mt-0.5" aria-hidden="true" />
@@ -756,6 +712,50 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
           </motion.form>
         )}
         </AnimatePresence>
+
+        {/* Bom saber: onde, o que ter em casa, taxa, pagamento e remarcação. Fica depois do formulário, para dia e hora virem primeiro. */}
+        <div className="mt-12 max-w-3xl border-t border-[#F1D3DD] pt-8">
+          <p className="text-[17px] font-semibold text-[#2B1620]">{BOOKING_SECTION_CONTENT.areaHeading}</p>
+          <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-[15px] leading-[1.5] text-[#4A2E3A]">
+            {[
+              {
+                icon: MapPin,
+                label: 'Onde',
+                text: neighborhoodText
+                  ? `Atendo em ${neighborhoodText}. Outro bairro? Me chama no WhatsApp antes.`
+                  : 'Na sua casa. Quer confirmar seu bairro antes? Me chama no WhatsApp.',
+              },
+              { icon: House, label: 'Em casa', text: HERO_CONTENT.homeNeeds },
+              {
+                icon: Car,
+                label: 'Taxa',
+                text: JULIA_INFO.travelFee.trim() || 'Depende da distância. Eu te aviso antes de confirmar.',
+              },
+              {
+                icon: Wallet,
+                label: 'Pagamento',
+                text: `No dia, ${formatCurrencyBRL(SITE_CONFIG.primaryOffer.price)}, no Pix ou em dinheiro. Nada antes.`,
+              },
+              {
+                icon: CalendarClock,
+                label: 'Remarcar',
+                text: JULIA_INFO.rescheduleNotice.trim()
+                  ? `Me avisa com pelo menos ${JULIA_INFO.rescheduleNotice.trim()} de antecedência.`
+                  : 'Me avisa pelo WhatsApp o quanto antes.',
+              },
+            ].map(({ icon: Icon, label, text }) => (
+              <li key={label} className="flex items-start gap-3">
+                <span className="w-9 h-9 shrink-0 rounded-full bg-[#FBE3EA] text-[#8E1F47] flex items-center justify-center">
+                  <Icon className="w-[18px] h-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <span>
+                  <strong className="block font-semibold text-[#2B1620]">{label}</strong>
+                  {text}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

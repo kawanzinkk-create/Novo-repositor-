@@ -117,6 +117,11 @@ export default function App() {
   };
 
   const scrollToSection = (sectionId: string) => {
+    // A agenda tem tela própria: "Marcar horário" abre essa tela em vez de rolar a página.
+    if (sectionId === 'agendamento') {
+      navigateToRoute('booking');
+      return;
+    }
     if (routeView !== 'home') {
       navigateToRoute('home');
       setTimeout(() => {

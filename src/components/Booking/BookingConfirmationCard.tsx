@@ -56,7 +56,7 @@ export const BookingConfirmationCard: React.FC<BookingConfirmationCardProps> = (
       transition={{ duration: 0.35, ease: ATELIER_EASE }}
       ref={reviewRef}
       tabIndex={-1}
-      className="jb-card ring-2 ring-[#0E7A40] p-5 sm:p-8 max-w-2xl focus:outline-none"
+      className="rounded-[16px] bg-[#FFFFFF] border-2 border-[#B81D57] p-5 sm:p-8 max-w-2xl focus:outline-none"
     >
       {/* Comemoração rápida: o pedido foi guardado */}
       <div className="relative w-14 h-14 mb-4">
@@ -85,7 +85,7 @@ export const BookingConfirmationCard: React.FC<BookingConfirmationCardProps> = (
         ))}
       </div>
 
-      <p className="text-[12px] font-semibold tracking-[0.12em] uppercase text-[#0E7A40]">Pedido guardado. Falta só um passo</p>
+      <p className="text-[12px] font-semibold tracking-[0.12em] uppercase text-[#A3264F]">Pedido guardado. Falta só um passo</p>
       <h3 className="mt-2 font-display text-[26px] sm:text-[30px] font-medium leading-[1.2] text-[#2B1620]">
         Seu pedido ainda não chegou no meu WhatsApp
       </h3>

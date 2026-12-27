@@ -1,13 +1,12 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
 import { EditorialReveal } from '../MotionPrimitives';
 
 /**
- * Título padrão de todas as seções.
- * Medidas fixas para o site inteiro ter o mesmo ritmo:
- * etiqueta em pílula 12px · 12px de espaço · título 30px (celular) / 44px
- * (computador) · 12px · texto 16px. O espaço até o conteúdo fica com a seção.
- * A parte "accent" do título ganha destaque dourado.
+ * Título padrão das seções. Só o título e, se houver, uma frase embaixo.
+ * Sem etiqueta em pílula e sem palavra colorida em itálico: cada seção se
+ * diferencia pelo fundo e pelo jeito de mostrar o conteúdo, não por enfeite.
+ * Medidas: título 30px no celular e 44px no computador, frase de 16px.
+ * "kicker" continua aceito para não quebrar quem já usa, mas não aparece.
  */
 interface SectionHeadingProps {
   kicker: string;
@@ -20,7 +19,6 @@ interface SectionHeadingProps {
 }
 
 export const SectionHeading: React.FC<SectionHeadingProps> = ({
-  kicker,
   title,
   accent,
   description,
@@ -33,26 +31,13 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     <EditorialReveal
       className={`max-w-2xl ${align === 'center' ? 'mx-auto text-center' : ''} ${className}`}
     >
-      <p
-        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold tracking-[0.1em] uppercase ${
-          dark ? 'bg-white/10 text-[#F7B6CB]' : 'bg-[#FBE3EA] text-[#8E1F47]'
-        }`}
-      >
-        <Sparkles className="w-3.5 h-3.5" strokeWidth={1.8} aria-hidden="true" />
-        {kicker}
-      </p>
       <h2
-        className={`mt-3 font-display text-[30px] sm:text-[44px] font-medium leading-[1.15] tracking-[-0.01em] ${
+        className={`font-display text-[30px] sm:text-[44px] font-medium leading-[1.12] tracking-[-0.01em] ${
           dark ? 'text-[#FFFFFF]' : 'text-[#2B1620]'
         }`}
       >
         {title}
-        {accent && (
-          <>
-            {' '}
-            <em className={`italic ${dark ? 'jb-rose-text' : 'text-[#A3264F]'}`}>{accent}</em>
-          </>
-        )}
+        {accent ? ` ${accent}` : null}
       </h2>
       {description && (
         <p className={`mt-3 text-[16px] leading-[1.6] ${dark ? 'text-[#F1DCE4]' : 'text-[#6B4A57]'}`}>

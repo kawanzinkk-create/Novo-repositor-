@@ -1,21 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
-import { normalizeLegacyMediaUrl } from '../../config/siteConfig';
-import { ABOUT_PROFESSIONAL_CONTENT, CERTIFICATE_CONTENT } from '../../data/content';
+import { ABOUT_PROFESSIONAL_CONTENT, CERTIFICATE_CONTENT, PRIMARY_CTA_LABEL } from '../../data/content';
 import { StudioSettings } from '../../types';
 import { buildInstagramUrl } from '../../utils/formatters';
 import { ATELIER_EASE, EditorialReveal } from '../MotionPrimitives';
 import { SECTION_PADDING, SectionHeading } from '../Layout/SectionHeading';
+import { PrimaryButton } from '../Layout/PrimaryButton';
 
 interface StudioNoteSectionProps {
   settings: StudioSettings;
+  onStartBooking?: () => void;
 }
 
-export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings }) => {
+export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings, onStartBooking }) => {
   const [certOpen, setCertOpen] = useState(false);
   const [certImageError, setCertImageError] = useState(false);
-  const [portraitError, setPortraitError] = useState(false);
   const closeCertBtnRef = useRef<HTMLButtonElement>(null);
   const certDialogRef = useRef<HTMLDivElement>(null);
   const instagramUrl = buildInstagramUrl(settings.instagramHandle);
@@ -57,80 +57,29 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings }
     };
   }, [certOpen]);
 
-  const portraitSrc = normalizeLegacyMediaUrl(settings.heroImage);
-  const portraitAlt = `${settings.professionalName}, ${settings.professionalRole.toLowerCase()}`;
 
   return (
-    <section id="sobre" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#FFFFFF] text-[#2B1620]`}>
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-14 items-center">
-        {/* Computador: foto grande com moldura dourada */}
-        <EditorialReveal className="hidden md:block md:col-span-5">
-          {!portraitError && (
-            <div className="relative">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-4 rounded-[32px] opacity-60 blur-2xl"
-                style={{ background: 'radial-gradient(circle at 30% 30%, rgba(201,161,90,0.55), transparent 70%)' }}
-              />
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[28px] ring-1 ring-[#D4B47A]/60 shadow-[0_24px_60px_-24px_rgba(163,38,79,0.55)]">
-                <img
-                  src={portraitSrc}
-                  alt={portraitAlt}
-                  width={900}
-                  height={1600}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  onError={() => setPortraitError(true)}
-                  className="w-full h-full object-cover object-[center_18%]"
-                />
-              </div>
-            </div>
-          )}
-        </EditorialReveal>
+    <section id="sobre" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#FFF5F7] text-[#2B1620]`}>
+      <div className="max-w-3xl mx-auto px-5 sm:px-8">
+        <SectionHeading kicker={ABOUT_PROFESSIONAL_CONTENT.kicker} title={ABOUT_PROFESSIONAL_CONTENT.title} />
 
-        <div className="md:col-span-7">
-          <div className="flex items-center gap-4 md:block">
-            {/* Celular: foto redonda pequena ao lado do título */}
-            {!portraitError && (
-              <span className="md:hidden w-24 h-24 shrink-0 rounded-full p-[3px] jb-gold-bg shadow-[0_10px_24px_-10px_rgba(163,38,79,0.7)]">
-                <img
-                  src={portraitSrc}
-                  alt={portraitAlt}
-                  width={192}
-                  height={192}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  onError={() => setPortraitError(true)}
-                  className="w-full h-full rounded-full object-cover object-[center_25%]"
-                />
-              </span>
-            )}
-            <SectionHeading
-              kicker={ABOUT_PROFESSIONAL_CONTENT.kicker}
-              title={ABOUT_PROFESSIONAL_CONTENT.title}
-              accent={ABOUT_PROFESSIONAL_CONTENT.titleAccent}
-            />
-          </div>
+        <EditorialReveal delay={0.06} className="mt-5">
+          <p className="text-[17px] sm:text-[18px] leading-[1.7] text-[#4A2E3A] max-w-[54ch]">
+            {settings.professionalBio || ABOUT_PROFESSIONAL_CONTENT.defaultBio}
+          </p>
 
-          <EditorialReveal delay={0.06} className="mt-5 space-y-5">
-            <p className="text-[16px] sm:text-[17px] leading-[1.65] text-[#4A2E3A] max-w-[52ch]">
-              {settings.professionalBio || ABOUT_PROFESSIONAL_CONTENT.defaultBio}
-            </p>
+          <p className="mt-6 font-display text-[24px] sm:text-[28px] leading-[1.3] text-[#A3264F] max-w-[26ch]">
+            {ABOUT_PROFESSIONAL_CONTENT.defaultPhilosophy}
+          </p>
 
-            <p className="jb-card px-5 py-4 text-[16px] leading-[1.6] text-[#2B1620] max-w-[48ch] border-l-4 border-[#CF2F67]">
-              {ABOUT_PROFESSIONAL_CONTENT.defaultPhilosophy}
-            </p>
-
-            <motion.button
+          <div className="mt-8 border-y border-[#F1D3DD] divide-y divide-[#F1D3DD]">
+            <button
               type="button"
               onClick={() => setCertOpen(true)}
-              whileTap={{ scale: 0.98 }}
-              className="jb-card w-full max-w-md flex items-center gap-4 p-3 text-left group cursor-pointer hover:shadow-[0_14px_36px_-12px_rgba(163,38,79,0.45)] transition-shadow"
+              className="w-full flex items-center gap-4 py-3 text-left cursor-pointer group"
             >
               {!certImageError && (
-                <div className="w-20 aspect-[16/10] shrink-0 overflow-hidden rounded-[10px] bg-[#FAFAFA]">
+                <span className="w-16 aspect-[4/3] shrink-0 overflow-hidden rounded-[8px] bg-[#FFFFFF]">
                   <img
                     src={CERTIFICATE_CONTENT.imageUrl}
                     alt={`Certificado de conclusão do ${CERTIFICATE_CONTENT.course.toLowerCase()}`}
@@ -142,34 +91,42 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings }
                     onError={() => setCertImageError(true)}
                     className="w-full h-full object-cover object-center"
                   />
-                </div>
+                </span>
               )}
-              <div className="min-w-0 flex-1">
-                <p className="text-[15px] font-semibold text-[#2B1620]">{CERTIFICATE_CONTENT.shortLabel}</p>
-                <p className="mt-0.5 text-[14px] font-medium text-[#A3264F] underline underline-offset-4">
+              <span className="min-w-0 flex-1">
+                <span className="block text-[16px] font-semibold text-[#2B1620]">{CERTIFICATE_CONTENT.shortLabel}</span>
+                <span className="block text-[15px] text-[#A3264F] underline underline-offset-4 group-hover:text-[#2B1620]">
                   {CERTIFICATE_CONTENT.actionLabel}
-                </p>
-              </div>
-            </motion.button>
+                </span>
+              </span>
+            </button>
 
             {instagramUrl && (
               <a
                 href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-[44px] text-[15px] font-medium text-[#2B1620] underline underline-offset-4 hover:text-[#A3264F] transition-colors"
+                className="flex items-center justify-between gap-3 py-4 text-[16px] font-semibold text-[#2B1620] hover:text-[#A3264F] transition-colors"
               >
                 <span>
-                  Meu Instagram:{' '}
-                  {settings.instagramHandle.startsWith('@')
-                    ? settings.instagramHandle
-                    : `@${settings.instagramHandle}`}
+                  Instagram{' '}
+                  <span className="font-normal text-[#6B4A57]">
+                    {settings.instagramHandle.startsWith('@')
+                      ? settings.instagramHandle
+                      : `@${settings.instagramHandle}`}
+                  </span>
                 </span>
-                <ArrowUpRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                <ArrowUpRight className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
               </a>
             )}
-          </EditorialReveal>
-        </div>
+          </div>
+
+          {onStartBooking && (
+            <PrimaryButton onClick={onStartBooking} full className="mt-8 sm:w-auto">
+              {PRIMARY_CTA_LABEL}
+            </PrimaryButton>
+          )}
+        </EditorialReveal>
       </div>
 
       {/* Janela do certificado */}

@@ -37,7 +37,7 @@ export const AtendimentosSection: React.FC = () => (
             transition={{ duration: 0.55, delay: idx * 0.08, ease: ATELIER_EASE }}
             className="snap-start shrink-0 w-[66%] sm:w-auto"
           >
-            <div className="relative rounded-[22px] overflow-hidden shadow-[0_18px_40px_-20px_rgba(163,38,79,0.55)] ring-1 ring-[#F3C4D3]">
+            <div className="relative rounded-[16px] overflow-hidden">
               <AutoVideo
                 src={item.video.src}
                 poster={item.video.poster}
