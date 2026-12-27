@@ -44,7 +44,7 @@ export const ATENDIMENTOS_CONTENT = {
   title: 'Atendimentos',
   titleAccent: 'de verdade',
   items: [
-    { label: 'Extração, máscara e massagem', alt: 'Vídeo da Julia fazendo máscara, extração de cravos e massagem numa cliente' },
+    { label: 'Extração, máscara e vapor de ozônio', alt: 'Vídeo da Julia fazendo extração de cravos, máscara e vapor de ozônio numa cliente' },
     { label: 'Alta frequência depois dos cravos', alt: 'Vídeo de perto do aparelho de alta frequência passando no rosto de uma cliente' },
     { label: 'Atendimento masculino', alt: 'Vídeo da Julia fazendo massagem e limpeza no rosto de um cliente homem' },
   ],
@@ -97,8 +97,10 @@ export const PROTOCOL_SECTION_CONTENT = {
 export interface ProtocolStep {
   /** O que a cliente ganha, como título. */
   plain: string;
-  /** Etapas do curso que entram neste momento. */
+  /** Etapas do curso que entram neste momento (só para referência no código). */
   technical: string;
+  /** O que a cliente ganha, em poucas palavras, embaixo do título. */
+  short: string;
   gain: string;
   craft: string;
   feel: string;
@@ -116,6 +118,7 @@ export const PROTOCOL_STEPS: readonly ProtocolStep[] = [
   {
     plain: 'Anamnese facial e assepsia',
     technical: 'Higienização e esfoliação',
+    short: 'Uma sessão feita para a sua pele',
     gain: 'Uma sessão montada para a sua pele, e não uma receita pronta igual para todo mundo.',
     craft:
       'Anamnese facial (a conversa e a análise de perto que mostram o tipo e o momento da sua pele), assepsia (limpeza profissional que tira resíduos, protetor e oleosidade) e esfoliação com ativos escolhidos para o seu tipo de pele (produtos que soltam a camada de células mortas).',
@@ -124,24 +127,27 @@ export const PROTOCOL_STEPS: readonly ProtocolStep[] = [
   {
     plain: 'Emoliência e extração de comedões',
     technical: 'Emoliente e extração',
-    gain: 'Poros limpos por dentro, inclusive os que o sabonete e a esfoliação de casa não alcançam.',
+    short: 'Poros mais limpos por dentro',
+    gain: 'Poros mais limpos por dentro, onde o sabonete e a esfoliação de casa não chegam. Em peles mais resistentes, alguns cravos saem ao longo das sessões, com o tratamento.',
     craft:
-      'Emoliência (um produto que amolece o sebo endurecido dentro do poro) e extração manual de comedões (os cravos) com técnica de pressão controlada aprendida no curso, usando material limpo e separado só para você.',
+      'Vapor de ozônio (vapor morno que prepara a pele para a extração), emoliência (um produto que amolece o sebo endurecido dentro do poro) e extração manual de comedões (os cravos) com técnica de pressão controlada aprendida no curso, usando material limpo e separado só para você.',
     feel: 'É a parte que pode incomodar um pouco. Eu vou devagar e paro sempre que você pedir.',
     note: 'Espremer cravo em casa, sem emoliência e sem técnica, pode marcar e inflamar a pele. Por isso essa parte é só minha.',
   },
   {
     plain: 'Eletroterapia de alta frequência',
     technical: 'Alta frequência',
+    short: 'Pele mais calma depois da extração',
     gain: 'Os pontos onde tirei os cravos ficam mais calmos depois da extração.',
     craft:
       'Aparelho de alta frequência (uma corrente elétrica de uso estético que, ao passar sobre a pele, libera ozônio), aplicado só nos pontos da extração. Na estética, ele é conhecido pela ação bactericida (ajuda a higienizar a pele nesses pontos).',
-    feel: 'Um formigamento leve e um cheiro parecido com o de chuva.',
-    note: 'Usa marca-passo ou está grávida? Me avisa antes, que eu deixo essa etapa de fora.',
+    feel: 'Um formigamento leve na pele.',
+    note: 'Usa marca-passo, aparelho nos dentes, implante dentário, pino ou placa de metal no corpo, piercing, ou está grávida? Me avisa antes, que eu deixo essa etapa de fora.',
   },
   {
     plain: 'Máscara e fotoproteção',
     technical: 'Máscara, proteção e orientação',
+    short: 'Pele macia e protegida para os próximos dias',
     gain: 'Pele macia, confortável e protegida para os próximos dias.',
     craft:
       'Máscara calmante ou hidratante escolhida pela análise do dia, para cuidar da barreira cutânea (a camada que protege a pele e segura a hidratação), e fotoproteção (protetor solar), porque logo depois da limpeza a pele fica mais sensível ao sol. Você sai com orientação de como cuidar em casa.',
@@ -156,7 +162,7 @@ export const BEFORE_BOOKING_CONTENT = {
     'usa algum ácido ou remédio para espinha',
     'está com a pele irritada, queimada de sol ou com algum machucado no rosto',
     'tem pele muito sensível ou alergia a algum produto',
-    'está grávida ou usa marca-passo',
+    'está grávida ou usa marca-passo, aparelho nos dentes, implante dentário, pino ou placa de metal no corpo, ou piercing',
   ],
   note: 'Não é para te barrar. É para eu adaptar a limpeza ou a gente combinar outro dia.',
 } as const;

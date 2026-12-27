@@ -94,7 +94,7 @@ export const ProtocolSection: React.FC<ProtocolSectionProps> = ({
                       <span className="block font-display text-[23px] sm:text-[27px] font-medium leading-[1.2] text-[#FFFFFF] group-hover:text-[#E9D5B0] transition-colors">
                         {step.plain}
                       </span>
-                      <span className="mt-1.5 block text-[14px] text-[#A8A39A]">Etapas do curso: {step.technical}</span>
+                      <span className="mt-1.5 block text-[15px] text-[#A8A39A]">{step.short}</span>
                     </span>
                     <Plus
                       className={`mt-1.5 w-6 h-6 shrink-0 text-[#C9A46A] transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
