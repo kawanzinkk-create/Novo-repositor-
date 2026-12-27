@@ -10,9 +10,10 @@ import {
   getDayAvailability,
   getUpcomingAvailabilityDays,
   validateBookingForm,
+  BookingField,
 } from '../../services/booking';
 import { SlotAlreadyBookedError, toSlotId } from '../../services/database';
-import { buildConfirmationMessage } from '../../services/whatsapp';
+import { buildClientToStudioWhatsAppUrl, buildConfirmationMessage } from '../../services/whatsapp';
 import { Appointment, BookedSlot, StudioSettings, Treatment } from '../../types';
 import {
   formatCurrencyBRL,
@@ -41,6 +42,29 @@ interface BookingSectionProps {
   onCreateAppointment: (appointment: Appointment) => Promise<void>;
   prefilledSkinNotes?: { text: string; id: number } | null;
 }
+
+type ProblemField = BookingField | 'lgpd' | 'skin';
+
+/** Onde cada problema mora na tela: a etapa ou o campo que a cliente precisa arrumar. */
+const PROBLEM_TARGET: Record<ProblemField, string> = {
+  data: 'passo-data',
+  horario: 'passo-horario',
+  name: 'client-name',
+  phone: 'client-phone',
+  address: 'client-address',
+  neighborhood: 'client-neighborhood',
+  lgpd: 'client-lgpd',
+  skin: 'client-skin-consent',
+};
+
+const ERROR_RING = ' !border-[#E0A3A3]';
+
+const FieldHint: React.FC<{ show: boolean; message?: string }> = ({ show, message }) =>
+  show && message ? (
+    <p role="alert" className="mt-1.5 text-[13px] font-medium text-[#F2B8B8]">
+      {message}
+    </p>
+  ) : null;
 
 export const BookingSection: React.FC<BookingSectionProps> = ({
   settings,
@@ -104,6 +128,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
   const [mapImported, setMapImported] = useState(false);
   const [showSkinNotes, setShowSkinNotes] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [fieldError, setFieldError] = useState<{ field: ProblemField; message: string } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRequest, setSubmittedRequest] = useState<Appointment | null>(null);
   const [copiedMessage, setCopiedMessage] = useState(false);
@@ -260,10 +285,30 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     return slotStatuses.find((s) => s.available)?.time || '';
   }, [slotStatuses, selectedTime]);
 
+  // Quando a cliente mexe no que faltava, o aviso some.
+  useEffect(() => {
+    setFieldError(null);
+  }, [clientName, clientPhone, clientAddress, clientNeighborhood, lgpdConsent, skinConsent, effectiveDate, effectiveTime]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
     setFormError(null);
+    setFieldError(null);
+
+    const showProblem = (field: ProblemField, message: string) => {
+      setFieldError({ field, message });
+      setFormError(message);
+      requestAnimationFrame(() => {
+        const el = document.getElementById(PROBLEM_TARGET[field]);
+        if (!el) return;
+        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
+          el.focus({ preventScroll: true });
+        }
+      });
+    };
 
     const validationError = validateBookingForm({
       treatmentId: selectedTreatment?.id,
@@ -277,7 +322,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     });
 
     if (validationError) {
-      setFormError(validationError);
+      showProblem(validationError.field, validationError.message);
       if (bookedTimesForDate.has(effectiveTime)) {
         setSelectedTime('');
       }
@@ -290,19 +335,19 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
       const [sh, smin] = effectiveTime.split(':').map(Number);
       const slotMs = new Date(sy, (sm || 1) - 1, sd || 1, sh || 0, smin || 0).getTime();
       if (slotMs - Date.now() <= SITE_CONFIG.schedule.minLeadMinutesToday * 60 * 1000) {
-        setFormError('Esse horário acabou de passar. Escolha outro.');
+        showProblem('horario', 'Esse horário acabou de passar. Escolha outro.');
         setSelectedTime('');
         return;
       }
     }
 
     if (!lgpdConsent) {
-      setFormError('Marque a caixinha de autorização para eu poder te responder.');
+      showProblem('lgpd', 'Marque a caixinha de autorização para eu poder te responder.');
       return;
     }
 
     if (skinNotes.trim().length > 0 && !skinConsent) {
-      setFormError('Marque também a caixinha sobre a sua pele, ou apague o que escreveu.');
+      showProblem('skin', 'Marque também a caixinha sobre a sua pele, ou apague o que escreveu.');
       return;
     }
 
@@ -336,6 +381,17 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
       setSelectedTime('');
       setCopiedMessage(false);
       requestAnimationFrame(() => reviewRef.current?.focus());
+      // No celular, abre o WhatsApp sozinho com a mensagem pronta para a Julia.
+      // O site não consegue enviar pela cliente: ela ainda precisa tocar em Enviar.
+      // O pedido já está guardado no painel antes disso.
+      const isPhone =
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(pointer: coarse)').matches &&
+        window.innerWidth < 900;
+      if (isPhone) {
+        const url = buildClientToStudioWhatsAppUrl(settings, newAppointment);
+        window.setTimeout(() => window.location.assign(url), 700);
+      }
     } catch (error) {
       if (error instanceof SlotAlreadyBookedError) {
         setFormError(error.message);
@@ -446,6 +502,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               onSelectTime={setSelectedTime}
               groupedSlots={groupedSlots}
               freeSlotsCount={freeSlotsCount}
+              problem={fieldError}
             />
 
             {/* Right 5 Cols: Dados & Resumo (sticky for balanced desktop layout) */}
@@ -472,8 +529,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
                     placeholder="Ex.: Maria da Silva"
-                    className="w-full min-h-[50px] px-4 py-2 border border-[#2B2823] bg-[#141317] text-base sm:text-[15px] text-[#F3EFE7] placeholder:text-[#8A857C] focus:border-[#C9A46A] focus:ring-2 focus:ring-[#2B2823] focus:outline-none transition-colors"
+                    aria-invalid={fieldError?.field === 'name' || undefined}
+                    className={`w-full min-h-[50px] px-4 py-2 border border-[#2B2823] bg-[#141317] text-base sm:text-[15px] text-[#F3EFE7] placeholder:text-[#8A857C] focus:border-[#C9A46A] focus:ring-2 focus:ring-[#2B2823] focus:outline-none transition-colors${fieldError?.field === 'name' ? ERROR_RING : ''}`}
                   />
+                  <FieldHint show={fieldError?.field === 'name'} message={fieldError?.message} />
                 </div>
 
                 <div>
@@ -492,8 +551,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     value={clientPhone}
                     onChange={(e) => setClientPhone(formatPhoneMask(e.target.value))}
                     placeholder="(11) 90000-0000"
-                    className="w-full min-h-[50px] px-4 py-2 border border-[#2B2823] bg-[#141317] text-base sm:text-[15px] text-[#F3EFE7] tabular-nums placeholder:text-[#8A857C] focus:border-[#C9A46A] focus:ring-2 focus:ring-[#2B2823] focus:outline-none transition-colors"
+                    aria-invalid={fieldError?.field === 'phone' || undefined}
+                    className={`w-full min-h-[50px] px-4 py-2 border border-[#2B2823] bg-[#141317] text-base sm:text-[15px] text-[#F3EFE7] tabular-nums placeholder:text-[#8A857C] focus:border-[#C9A46A] focus:ring-2 focus:ring-[#2B2823] focus:outline-none transition-colors${fieldError?.field === 'phone' ? ERROR_RING : ''}`}
                   />
+                  <FieldHint show={fieldError?.field === 'phone'} message={fieldError?.message} />
                 </div>
 
                 <div>
@@ -511,8 +572,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     value={clientAddress}
                     onChange={(e) => setClientAddress(e.target.value)}
                     placeholder="Ex.: Rua das Flores, 120"
-                    className="w-full min-h-[50px] px-4 py-2 border border-[#2B2823] bg-[#141317] text-base sm:text-[15px] text-[#F3EFE7] placeholder:text-[#8A857C] focus:border-[#C9A46A] focus:ring-2 focus:ring-[#2B2823] focus:outline-none transition-colors"
+                    aria-invalid={fieldError?.field === 'address' || undefined}
+                    className={`w-full min-h-[50px] px-4 py-2 border border-[#2B2823] bg-[#141317] text-base sm:text-[15px] text-[#F3EFE7] placeholder:text-[#8A857C] focus:border-[#C9A46A] focus:ring-2 focus:ring-[#2B2823] focus:outline-none transition-colors${fieldError?.field === 'address' ? ERROR_RING : ''}`}
                   />
+                  <FieldHint show={fieldError?.field === 'address'} message={fieldError?.message} />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -530,8 +593,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       value={clientNeighborhood}
                       onChange={(e) => setClientNeighborhood(e.target.value)}
                       placeholder="Ex.: Penha"
-                      className="w-full min-h-[50px] px-4 py-2 border border-[#2B2823] bg-[#141317] text-base sm:text-[15px] text-[#F3EFE7] placeholder:text-[#8A857C] focus:border-[#C9A46A] focus:ring-2 focus:ring-[#2B2823] focus:outline-none transition-colors"
+                      aria-invalid={fieldError?.field === 'neighborhood' || undefined}
+                    className={`w-full min-h-[50px] px-4 py-2 border border-[#2B2823] bg-[#141317] text-base sm:text-[15px] text-[#F3EFE7] placeholder:text-[#8A857C] focus:border-[#C9A46A] focus:ring-2 focus:ring-[#2B2823] focus:outline-none transition-colors${fieldError?.field === 'neighborhood' ? ERROR_RING : ''}`}
                     />
+                  <FieldHint show={fieldError?.field === 'neighborhood'} message={fieldError?.message} />
                   </div>
 
                   <div>
@@ -629,6 +694,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                 {skinNotes.trim().length > 0 && (
                   <label className="flex items-start gap-2.5 p-3.5 border border-[#2B2823] bg-[#0C0B0E] text-[14px] text-[#D9D4CA] leading-relaxed cursor-pointer">
                     <input
+                      id="client-skin-consent"
                       type="checkbox"
                       checked={skinConsent}
                       onChange={(e) => setSkinConsent(e.target.checked)}
@@ -640,9 +706,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     </span>
                   </label>
                 )}
+                {skinNotes.trim().length > 0 && (
+                  <FieldHint show={fieldError?.field === 'skin'} message={fieldError?.message} />
+                )}
 
                 <label className="flex items-start gap-2.5 pt-1 text-[14px] text-[#D9D4CA] leading-relaxed cursor-pointer">
                   <input
+                    id="client-lgpd"
                     type="checkbox"
                     checked={lgpdConsent}
                     onChange={(e) => setLgpdConsent(e.target.checked)}
@@ -652,6 +722,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     Pode usar esses dados só para confirmar meu horário e me responder no WhatsApp.
                   </span>
                 </label>
+                <FieldHint show={fieldError?.field === 'lgpd'} message={fieldError?.message} />
               </div>
 
               {/* Resumo */}
@@ -691,16 +762,17 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                 </div>
               )}
 
+
+              <BeforeBookingCard tone="dark" />
+
               {formError && (
                 <div
-                  role="alert"
+                  role={fieldError ? undefined : 'alert'}
                   className="p-3.5 bg-[#2A1414] border border-[#8C2D2D] text-[15px] font-medium text-[#F2B8B8]"
                 >
                   {formError}
                 </div>
               )}
-
-              <BeforeBookingCard tone="dark" />
 
               <div className="space-y-2.5 pt-1">
                 <p className="text-[14px] text-[#A8A39A] text-center leading-relaxed">

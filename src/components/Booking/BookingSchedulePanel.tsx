@@ -40,7 +40,16 @@ interface BookingSchedulePanelProps {
   onSelectTime: (time: string) => void;
   groupedSlots: BookingSlotGroup[];
   freeSlotsCount: number;
+  /** Problema achado no envio: a etapa mostra o aviso logo embaixo do título. */
+  problem?: { field: string; message: string } | null;
 }
+
+const StepProblem: React.FC<{ message?: string }> = ({ message }) =>
+  message ? (
+    <p role="alert" className="border-l-2 border-[#E0A3A3] bg-[#2A1414] px-4 py-3 text-[14px] font-medium text-[#F2B8B8]">
+      {message}
+    </p>
+  ) : null;
 
 export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
   settings,
@@ -60,6 +69,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
   onSelectTime,
   groupedSlots,
   freeSlotsCount,
+  problem,
 }) => {
   const [showMobileCalendar, setShowMobileCalendar] = useState(false);
 
@@ -132,7 +142,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
       )}
 
       {/* Passo 1: dia */}
-      <div className="space-y-7">
+      <div id="passo-data" className="space-y-7 scroll-mt-24">
         <StepTitle
           number="01"
           title="Escolha a data"
@@ -145,6 +155,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
             ) : undefined
           }
         />
+        {problem?.field === 'data' && <StepProblem message={problem.message} />}
 
         {/* Atalho rápido: próximas datas com vaga */}
         {quickDates.length > 0 && (
@@ -340,7 +351,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
       </div>
 
       {/* Passo 2: horário */}
-      <div className="space-y-7 pt-2">
+      <div id="passo-horario" className="space-y-7 pt-2 scroll-mt-24">
         <StepTitle
           number="02"
           title="Escolha o horário"
@@ -355,6 +366,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
             ) : undefined
           }
         />
+        {problem?.field === 'horario' && <StepProblem message={problem.message} />}
 
         {settings.timeSlots.length === 0 ? (
           <p className="text-[15px] text-[#A8A39A] py-2">
