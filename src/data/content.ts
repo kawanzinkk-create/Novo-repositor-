@@ -91,7 +91,7 @@ export const BEFORE_BOOKING_CONTENT = {
     'tem pele muito sensível ou alergia a algum produto',
     'está grávida ou usa marca-passo, aparelho nos dentes, implante dentário, pino ou placa de metal no corpo, ou piercing',
   ],
-  note: 'Não é para te barrar. É para eu adaptar a limpeza ou a gente combinar outro dia.',
+  note: 'Peço que me conte qualquer alergia ou irritação na pele, para eu adaptar a melhor limpeza para a sua pele.',
 } as const;
 
 /** Indicação: no bairro, quem fecha serviço é a amiga que indica. */
