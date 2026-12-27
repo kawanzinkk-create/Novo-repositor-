@@ -5,6 +5,7 @@ import { formatNeighborhoodList, JULIA_INFO } from '../../config/juliaInfo';
 import { HERO_CONTENT, HERO_FACTS } from '../../data/content';
 import { buildDirectContactWhatsAppUrl } from '../../services/whatsapp';
 import { StudioSettings, Treatment } from '../../types';
+import { formatCurrencyBRL } from '../../utils/formatters';
 import { ButterflyMark } from '../ButterflyMark';
 import { PrimaryButton } from '../Layout/PrimaryButton';
 import { Watermark } from '../Layout/SectionHeading';
@@ -33,7 +34,7 @@ const FACT_ICONS = { clock: Clock, home: Home, shield: ShieldCheck, wallet: Wall
  * com uma palavra em itálico dourado. Sem foto: a força está na tipografia,
  * como nas capas de revista e nas lojas de moda.
  */
-export const HeroSection: React.FC<HeroSectionProps> = ({ settings, onStartBooking, onSeeSteps }) => (
+export const HeroSection: React.FC<HeroSectionProps> = ({ settings, primaryTreatment, onStartBooking, onSeeSteps }) => (
   <section id="inicio" className="relative bg-[#F8F6F1] text-[#111012] pt-[72px] overflow-hidden">
     <Watermark className="-left-24 top-16 w-[520px] h-[520px] sm:left-auto sm:-right-20 sm:top-10 sm:w-[640px] sm:h-[640px]" />
 
@@ -63,7 +64,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ settings, onStartBooki
           return (
             <li key={fact.title} className="flex items-center gap-3 text-[15px] leading-snug text-[#111012]">
               <Icon className="w-5 h-5 shrink-0 text-[#B8935A]" strokeWidth={1.5} aria-hidden="true" />
-              <span>{fact.title}</span>
+              <span>
+                {fact.icon === 'wallet' ? `${formatCurrencyBRL(primaryTreatment?.price ?? 70)}, pago só no dia` : fact.title}
+              </span>
             </li>
           );
         })}
@@ -76,7 +79,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ settings, onStartBooki
         <div className="flex items-center justify-center gap-8">
           {onSeeSteps && (
             <button type="button" onClick={onSeeSteps} className="jb-link text-[16px] cursor-pointer">
-              Ver como é a sessão
+              Ver antes e depois
             </button>
           )}
           <a

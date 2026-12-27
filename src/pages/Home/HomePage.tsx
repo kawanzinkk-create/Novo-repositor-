@@ -4,7 +4,6 @@ import { Header } from '../../components/Header/Header';
 import { AtendimentosSection } from '../../components/Sections/AtendimentosSection';
 import { FaqSection } from '../../components/Sections/FaqSection';
 import { HeroSection } from '../../components/Sections/HeroSection';
-import { ProtocolSection } from '../../components/Sections/ProtocolSection';
 import { ReferralSection } from '../../components/Sections/ReferralSection';
 import { RealResultsSection } from '../../components/Sections/RealResultsSection';
 import { StudioNoteSection } from '../../components/Sections/StudioNoteSection';
@@ -68,18 +67,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           settings={settings}
           primaryTreatment={primaryTreatment}
           onStartBooking={() => onNavigateSection('agendamento')}
-          onSeeSteps={() => onNavigateSection('tratamentos')}
+          onSeeSteps={() => onNavigateSection('resultados')}
         />
 
-        {/* 2. A sessão em 4 momentos (o coração do site) */}
-        <ProtocolSection
-          treatments={treatments}
-          selectedTreatmentId={selectedTreatmentId}
-          onSelectTreatment={onSelectTreatmentAndScroll}
-          onStartBooking={() => onNavigateSection('agendamento')}
-        />
-
-        {/* 3. Atendimentos reais em vídeo */}
+        {/* 2. Atendimentos reais em vídeo */}
         <AtendimentosSection />
 
         {/* 4. Antes e depois */}

@@ -85,7 +85,7 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = () => {
     <section id="resultados" className={`scroll-mt-20 ${SECTION_PADDING} bg-[#F8F6F1] text-[#111012]`}>
       <div className="max-w-4xl mx-auto px-6 sm:px-8">
         <SectionHeading
-          index="03"
+          index="02"
           label={REAL_RESULTS_CONTENT.chapter}
           title={REAL_RESULTS_CONTENT.title}
           accent={REAL_RESULTS_CONTENT.titleAccent}
