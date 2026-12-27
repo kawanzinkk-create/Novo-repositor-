@@ -15,6 +15,49 @@ import {
  * Coloca o endereço do site (um só, em src/config/publicSite.ts ou na
  * variável SITE_URL) no index.html e gera robots.txt e sitemap.xml.
  */
+/**
+ * Texto da página inicial já pronto dentro do <div id="root">. Quem não roda
+ * JavaScript (Google na primeira leitura, ChatGPT e outras IAs, prévia de link)
+ * lê isto. Quando o site abre no navegador, o React troca este bloco pela
+ * página de verdade. Mantenha os textos alinhados com src/data/content.ts.
+ */
+function buildPrerenderHtml(siteUrl: string): string {
+  const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const p = PUBLIC_SITE;
+  const wa = `https://wa.me/${p.whatsappNumber}`;
+  const ig = `https://instagram.com/${p.instagramHandle.replace(/^@/, '')}`;
+  const where = p.serviceNeighborhoods.length ? `${p.serviceNeighborhoods.join(', ')}, em ${p.city}` : `${p.city}`;
+  const faq: [string, string][] = [
+    ['O horário já fica marcado quando eu envio?', 'O pedido fica guardado na agenda. A Julia confirma pelo WhatsApp se consegue ir até você nesse horário.'],
+    ['Como eu pago?', `No dia do atendimento, R$ ${p.mainServicePrice}, no Pix ou em dinheiro. Nada antes.`],
+    ['Precisa preparar alguma coisa em casa?', 'Só um lugar para deitar e uma tomada. O resto a Julia leva.'],
+    ['Atende homens?', 'Sim. Um dos vídeos do site é de um atendimento masculino.'],
+  ];
+  return `<div id="root"><main class="jb-prerender max-w-3xl mx-auto px-6 py-16 text-[#111012]">
+      <p>${esc(p.professionalName)} / ${esc(p.professionalRole)}</p>
+      <h1 class="font-display text-5xl mt-4">Pele limpa de verdade, sem sair de casa.</h1>
+      <p class="mt-6 text-lg">Limpeza de pele profunda feita por esteticista formada, com técnica de curso e material separado para cada cliente. Tudo no conforto da sua casa, em ${esc(where)}.</p>
+      <h2 class="mt-10 font-display text-2xl">${esc(p.mainServiceName)}</h2>
+      <ul class="mt-3 list-disc pl-5">
+        <li>R$ ${p.mainServicePrice}, pago só no dia, no Pix ou em dinheiro</li>
+        <li>Cerca de 1 hora</li>
+        <li>A Julia vai até a sua casa</li>
+        <li>Material separado para cada cliente</li>
+      </ul>
+      <h2 class="mt-10 font-display text-2xl">Como marcar</h2>
+      <p class="mt-3">Escolha o dia e o horário na agenda do site (<a href="${esc(siteUrl)}/#/agendar">marcar horário</a>) ou fale direto no <a href="${wa}">WhatsApp (11) 96637-8008</a>. Instagram: <a href="${ig}">${esc(p.instagramHandle)}</a>.</p>
+      <h2 class="mt-10 font-display text-2xl">Antes de marcar, conte para a Julia se você</h2>
+      <ul class="mt-3 list-disc pl-5">
+        <li>usa algum ácido ou remédio para espinha</li>
+        <li>está com a pele irritada, queimada de sol ou com algum machucado no rosto</li>
+        <li>tem pele muito sensível ou alergia a algum produto</li>
+        <li>está grávida ou usa marca-passo, aparelho nos dentes, implante dentário, pino ou placa de metal no corpo, ou piercing</li>
+      </ul>
+      <h2 class="mt-10 font-display text-2xl">Dúvidas</h2>
+      <dl class="mt-3">${faq.map(([q, a]) => `<dt class="mt-4 font-semibold">${esc(q)}</dt><dd>${esc(a)}</dd>`).join('')}</dl>
+    </main></div>`;
+}
+
 function publicSitePlugin(siteUrl: string): Plugin {
   const escapeAttr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const jsonLd = JSON.stringify(buildStructuredData(siteUrl), null, 2).replace(/</g, '\\u003c');
@@ -27,6 +70,7 @@ function publicSitePlugin(siteUrl: string): Plugin {
       handler(html) {
         return html
           .replaceAll('__SITE_URL__', siteUrl)
+          .replace('<div id="root"></div>', buildPrerenderHtml(siteUrl))
           .replace(
             '<!--SEO_STRUCTURED_DATA-->',
             `<script type="application/ld+json">\n${jsonLd}\n    </script>`

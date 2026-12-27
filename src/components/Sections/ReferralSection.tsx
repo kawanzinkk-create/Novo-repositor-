@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { JULIA_INFO } from '../../config/juliaInfo';
 import { SHARE_CONTENT } from '../../data/content';
-import { buildReferralShareUrl } from '../../services/referral';
+import { buildReferralLink, buildReferralMessage, buildReferralShareUrl, referralFirstName } from '../../services/referral';
+import { drawReferralCard } from '../../services/referralCard';
 import { ButterflyMark } from '../ButterflyMark';
 
 /**
@@ -14,7 +15,48 @@ import { ButterflyMark } from '../ButterflyMark';
 export const ReferralSection: React.FC = () => {
   const [name, setName] = useState('');
   const reward = JULIA_INFO.referralReward.trim();
-  const shownName = name.trim().split(/\s+/)[0] || '';
+  const shownName = referralFirstName(name);
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState('');
+
+  // Gera a imagem e abre o menu de compartilhar do celular. No computador,
+  // baixa a imagem e copia o link.
+  const shareCard = async () => {
+    if (busy) return;
+    setBusy(true);
+    setStatus('');
+    try {
+      const blob = await drawReferralCard(shownName, buildReferralLink(name));
+      const file = new File([blob], 'indicacao-julia-beauty.png', { type: 'image/png' });
+      const text = buildReferralMessage(name);
+      if (navigator.canShare?.({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], text });
+        } catch (err) {
+          if ((err as Error)?.name !== 'AbortError') throw err;
+        }
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = file.name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      try {
+        await navigator.clipboard.writeText(buildReferralLink(name));
+        setStatus('Cartão baixado e link copiado. É só mandar para a sua amiga.');
+      } catch {
+        setStatus('Cartão baixado. Mande a imagem para a sua amiga.');
+      }
+    } catch {
+      setStatus('Não deu para criar o cartão agora. Use o botão do WhatsApp.');
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
     <section id="indicar" className="scroll-mt-20 py-[72px] sm:py-[120px] bg-[#F8F6F1] text-[#111012]">
@@ -50,10 +92,21 @@ export const ReferralSection: React.FC = () => {
               placeholder="Seu primeiro nome (opcional)"
               className="min-h-[56px] flex-1 border border-[#D9D2C4] bg-[#FFFFFF] px-4 text-[16px] placeholder:text-[#74706A] focus:border-[#111012] focus:outline-none"
             />
-            <button type="submit" className="jb-btn">
+            <button type="submit" className="jb-btn jb-btn--outline">
               {SHARE_CONTENT.button}
             </button>
           </form>
+          <button
+            type="button"
+            onClick={shareCard}
+            disabled={busy}
+            className="jb-btn mt-3 w-full max-w-lg disabled:opacity-60"
+          >
+            {busy ? 'Criando o cartão...' : 'Compartilhar meu cartão'}
+          </button>
+          <p className="mt-2 text-[14px] text-[#66625B] max-w-lg" aria-live="polite">
+            {status || 'Seu nome vai no cartão e no link, para a Julia saber que foi você que indicou.'}
+          </p>
         </div>
 
         {/* Cartão de indicação */}
@@ -69,7 +122,7 @@ export const ReferralSection: React.FC = () => {
               <span className="block text-[13px] text-[#C9A46A]">Cartão de indicação</span>
               <span className="mt-1 block font-display text-[30px] leading-tight break-words">
                 Indicação{' '}
-                <span className="text-[#C9A46A]">{shownName ? `da ${shownName}` : 'de uma amiga'}</span>
+                <span className="text-[#C9A46A]">{shownName ? `de ${shownName}` : 'de uma amiga'}</span>
               </span>
             </span>
           </div>

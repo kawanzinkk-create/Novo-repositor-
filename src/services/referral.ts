@@ -38,11 +38,26 @@ export function getReferrerName(): string {
   }
 }
 
-/** Endereço do WhatsApp para a cliente mandar o site para uma amiga (sem número: ela escolhe o contato). */
-export function buildReferralShareUrl(referrerName: string): string {
+/** Primeiro nome limpo, como vai no cartão e no endereço. */
+export function referralFirstName(raw: string): string {
+  return cleanName(raw).split(' ')[0] || '';
+}
+
+/** Endereço do site com o nome de quem indicou (ex.: .../?indicacao=Ana). */
+export function buildReferralLink(referrerName: string): string {
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
   const name = cleanName(referrerName);
-  const link = name ? `${origin}/?indicacao=${encodeURIComponent(name)}` : `${origin}/`;
-  const intro = name ? `${SHARE_CONTENT.message} (fala que foi a ${name} que indicou)` : SHARE_CONTENT.message;
-  return `https://wa.me/?text=${encodeURIComponent(`${intro}\n${link}`)}`;
+  return name ? `${origin}/?indicacao=${encodeURIComponent(name)}` : `${origin}/`;
+}
+
+/** Texto que vai junto do cartão ou do link. */
+export function buildReferralMessage(referrerName: string): string {
+  const name = cleanName(referrerName);
+  const intro = name ? `${SHARE_CONTENT.message} (fala que foi ${name} que indicou)` : SHARE_CONTENT.message;
+  return `${intro}\n${buildReferralLink(referrerName)}`;
+}
+
+/** Endereço do WhatsApp para a cliente mandar o site para uma amiga (sem número: ela escolhe o contato). */
+export function buildReferralShareUrl(referrerName: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(buildReferralMessage(referrerName))}`;
 }
