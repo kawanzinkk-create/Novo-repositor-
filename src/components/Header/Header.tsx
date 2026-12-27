@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
+import { ButterflyMark } from '../ButterflyMark';
 import { ATELIER_EASE } from '../MotionPrimitives';
 
 interface HeaderProps {
@@ -30,7 +31,7 @@ export const Header: React.FC<HeaderProps> = ({ studioName, heroDark = false, on
 
   useEffect(() => {
     const onScroll = () => {
-      const threshold = heroDark ? Math.min(window.innerHeight * 0.8, 620) : 24;
+      const threshold = 16;
       setScrolled(window.scrollY > threshold);
     };
     onScroll();
@@ -61,24 +62,15 @@ export const Header: React.FC<HeaderProps> = ({ studioName, heroDark = false, on
     onNavigateSection(sectionId);
   };
 
-  const dark = heroDark && !scrolled;
-  const name = studioName.trim() || 'Julia Beauty';
-  const titleCase = name
-    .toLowerCase()
-    .split(' ')
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
 
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${
-          dark
-            ? 'bg-[#1E332C] text-[#FFFFFF] border-b border-white/10'
-            : 'bg-[#FFFFFF]/95 backdrop-blur-md text-[#17201C] border-b border-[#DCD3C4]'
+        className={`fixed top-0 inset-x-0 z-40 bg-[#FFFFFF] text-[#111012] border-b transition-colors duration-300 ${
+          scrolled ? 'border-[#E2DCD0]' : 'border-transparent'
         }`}
       >
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-[60px] flex items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 h-[72px] flex items-center justify-between gap-4">
           <a
             href="#inicio"
             onClick={(e) => {
@@ -86,17 +78,13 @@ export const Header: React.FC<HeaderProps> = ({ studioName, heroDark = false, on
               go('inicio');
             }}
             className="flex items-center gap-2.5 shrink-0"
+            aria-label="Julia Beauty, voltar ao início"
           >
-            <span
-              aria-hidden="true"
-              className="w-8 h-8 rounded-[9px] bg-[#A8461F] text-[#FFFFFF] inline-flex items-center justify-center font-display text-[17px] font-bold"
-            >
-              J
-            </span>
-            <span className="font-display text-[19px] font-semibold tracking-[-0.02em]">{titleCase}</span>
+            <ButterflyMark className="w-[22px] h-[22px] text-[#B8935A]" />
+            <span className="font-display text-[19px] sm:text-[21px] font-medium tracking-[0.2em] uppercase">Julia Beauty</span>
           </a>
 
-          <nav aria-label="Seções" className="hidden lg:flex items-center gap-7">
+          <nav aria-label="Seções" className="hidden lg:flex items-center gap-8">
             {MENU_ITEMS.map((item) => (
               <a
                 key={item.id}
@@ -105,24 +93,20 @@ export const Header: React.FC<HeaderProps> = ({ studioName, heroDark = false, on
                   e.preventDefault();
                   go(item.id);
                 }}
-                className={`text-[15px] font-semibold transition-colors ${
-                  dark ? 'text-[#D5DDD7] hover:text-[#FFFFFF]' : 'text-[#39443E] hover:text-[#A8461F]'
-                }`}
+                className="text-[15px] text-[#3D3A35] hover:text-[#8A6A32] transition-colors"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => go('agendamento')}
-              className={`min-h-[40px] px-4 rounded-[10px] text-[15px] font-bold cursor-pointer transition-colors ${
-                dark ? 'bg-[#F3EEE5] text-[#17201C] hover:bg-[#FFFFFF]' : 'bg-[#A8461F] text-[#FFFFFF] hover:bg-[#9A3F1B]'
-              }`}
+              className="min-h-[44px] px-5 bg-[#111012] text-[#FFFFFF] text-[15px] font-medium hover:bg-[#2A2826] transition-colors cursor-pointer"
             >
-              Marcar
+              Agendar
             </button>
             <button
               type="button"
@@ -130,11 +114,11 @@ export const Header: React.FC<HeaderProps> = ({ studioName, heroDark = false, on
               aria-label="Abrir menu"
               aria-expanded={menuOpen}
               aria-controls="menu-principal"
-              className="lg:hidden min-h-[44px] min-w-[44px] -mr-2 inline-flex flex-col items-center justify-center gap-[5px] cursor-pointer"
+              className="lg:hidden min-h-[44px] min-w-[44px] -mr-2 inline-flex flex-col items-center justify-center gap-[6px] cursor-pointer"
             >
-              <span className="block w-5 h-[2px] rounded bg-current" />
-              <span className="block w-5 h-[2px] rounded bg-current" />
-              <span className="block w-3.5 h-[2px] rounded bg-current self-end mr-[12px]" />
+              <span className="block w-6 h-[1.5px] bg-current" />
+              <span className="block w-6 h-[1.5px] bg-current" />
+              <span className="block w-6 h-[1.5px] bg-current" />
             </button>
           </div>
         </div>
@@ -147,7 +131,7 @@ export const Header: React.FC<HeaderProps> = ({ studioName, heroDark = false, on
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-[#17201C]/50"
+            className="fixed inset-0 z-50 bg-[#111012]/50"
             onClick={() => setMenuOpen(false)}
           >
             <motion.nav
@@ -158,42 +142,41 @@ export const Header: React.FC<HeaderProps> = ({ studioName, heroDark = false, on
               exit={{ y: '-100%' }}
               transition={{ duration: 0.32, ease: ATELIER_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full bg-[#1E332C] text-[#FFFFFF] px-5 pt-3 pb-8 rounded-b-[20px]"
+              className="w-full min-h-[70svh] jb-night text-[#FFFFFF] px-6 pt-3 pb-10"
             >
-              <div className="flex items-center justify-between h-[48px]">
-                <span className="font-display text-[19px] font-semibold tracking-[-0.02em]">{titleCase}</span>
+              <div className="flex items-center justify-between h-[60px]">
+                <span className="flex items-center gap-2.5 font-display text-[19px] tracking-[0.2em] uppercase">
+                  <ButterflyMark className="w-5 h-5 text-[#C9A46A]" />
+                  Julia Beauty
+                </span>
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}
                   aria-label="Fechar menu"
                   className="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center cursor-pointer"
                 >
-                  <X className="w-6 h-6" strokeWidth={1.8} aria-hidden="true" />
+                  <X className="w-6 h-6" strokeWidth={1.3} aria-hidden="true" />
                 </button>
               </div>
               <ul className="mt-2">
                 {MENU_ITEMS.map((item, i) => (
-                  <li key={item.id} className="border-b border-white/12">
+                  <li key={item.id} className="border-b border-white/10">
                     <a
                       href={`#${item.id}`}
                       onClick={(e) => {
                         e.preventDefault();
                         go(item.id);
                       }}
-                      className="flex items-center gap-4 min-h-[60px] font-display text-[24px] font-semibold tracking-[-0.02em] hover:text-[#E9A57F] transition-colors"
+                      className="flex items-center gap-5 min-h-[64px] font-display text-[26px] hover:text-[#C9A46A] transition-colors"
                     >
-                      <span className="text-[14px] text-[#E9A57F] tabular-nums w-6">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="font-display text-[16px] text-[#C9A46A] tabular-nums w-6">{String(i + 1).padStart(2, '0')}</span>
                       {item.label}
                     </a>
                   </li>
                 ))}
               </ul>
-              <button
-                type="button"
-                onClick={() => go('agendamento')}
-                className="jb-btn jb-btn--bone w-full mt-6"
-              >
-                <span className="jb-btn__label">Marcar horário</span>
+              <button type="button" onClick={() => go('agendamento')} className="jb-btn jb-btn--gold w-full mt-8">
+                Marcar horário
               </button>
             </motion.nav>
           </motion.div>

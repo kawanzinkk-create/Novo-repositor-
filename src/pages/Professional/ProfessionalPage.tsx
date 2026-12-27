@@ -498,21 +498,21 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#F3EEE5] text-[#17201C]">
-      <header className="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#DCD3C4]">
+    <div className="min-h-screen bg-[#F8F6F1] text-[#111012]">
+      <header className="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E7E2D8]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-2 min-h-[44px] px-2 -ml-2 text-[13px] font-medium text-[#17201C] hover:text-[#8F3A18] cursor-pointer transition-colors"
+            className="inline-flex items-center gap-2 min-h-[44px] px-2 -ml-2 text-[13px] font-medium text-[#111012] hover:text-[#7E5F2C] cursor-pointer transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Voltar para o site</span>
           </button>
 
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-2 font-display text-base sm:text-lg font-semibold tracking-[0.12em] uppercase text-[#17201C] truncate">
-              <ButterflyMark className="w-4 h-4 text-[#8F3A18] shrink-0" />
+            <span className="inline-flex items-center gap-2 font-display text-base sm:text-lg font-semibold tracking-[0.12em] uppercase text-[#111012] truncate">
+              <ButterflyMark className="w-4 h-4 text-[#7E5F2C] shrink-0" />
               <span>Área Profissional</span>
             </span>
 
@@ -520,7 +520,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
               type="button"
               onClick={onSignOut}
               aria-label="Sair da conta"
-              className="min-h-[38px] px-3 py-1.5 border border-[#DCD3C4] bg-[#F3EEE5] text-xs font-medium text-[#59635D] hover:text-[#17201C] hover:border-[#17201C] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="min-h-[38px] px-3 py-1.5 border border-[#E7E2D8] bg-[#F8F6F1] text-xs font-medium text-[#66625B] hover:text-[#111012] hover:border-[#111012] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Sair</span>
@@ -550,12 +550,12 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
         )}
 
         {savedNotice && (
-          <div className="bg-[#17201C] border border-[#8F3A18]/45 text-[#E9A57F] px-4 py-3 text-xs font-medium flex items-center justify-between gap-3">
+          <div className="bg-[#111012] border border-[#7E5F2C]/45 text-[#C9A46A] px-4 py-3 text-xs font-medium flex items-center justify-between gap-3">
             <span>{savedNotice}</span>
             <button
               type="button"
               onClick={() => setSavedNotice(null)}
-              className="text-[#E9A57F] hover:text-[#FFFFFF] cursor-pointer shrink-0"
+              className="text-[#C9A46A] hover:text-[#FFFFFF] cursor-pointer shrink-0"
               aria-label="Fechar aviso"
             >
               <X className="w-4 h-4" />
@@ -564,35 +564,35 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
         )}
 
         {/* Summary KPI Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#DCD3C4] border border-[#DCD3C4]">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#E7E2D8] border border-[#E7E2D8]">
           <div className="bg-[#FFFFFF] p-4 sm:p-5">
-            <p className="text-xs text-[#59635D] mb-1">Solicitações pendentes</p>
-            <p className="font-display text-3xl font-semibold text-[#8F3A18] tabular-nums">
+            <p className="text-xs text-[#66625B] mb-1">Solicitações pendentes</p>
+            <p className="font-display text-3xl font-semibold text-[#7E5F2C] tabular-nums">
               {pendingCount}
             </p>
           </div>
           <div className="bg-[#FFFFFF] p-4 sm:p-5">
-            <p className="text-xs text-[#59635D] mb-1">Agendamentos confirmados</p>
-            <p className="font-display text-3xl font-semibold text-[#17201C] tabular-nums">
+            <p className="text-xs text-[#66625B] mb-1">Agendamentos confirmados</p>
+            <p className="font-display text-3xl font-semibold text-[#111012] tabular-nums">
               {confirmedCount}
             </p>
           </div>
           <div className="bg-[#FFFFFF] p-4 sm:p-5">
-            <p className="text-xs text-[#59635D] mb-1">Atendimentos concluídos</p>
-            <p className="font-display text-3xl font-semibold text-[#17201C] tabular-nums">
+            <p className="text-xs text-[#66625B] mb-1">Atendimentos concluídos</p>
+            <p className="font-display text-3xl font-semibold text-[#111012] tabular-nums">
               {completedAppointments.length}
             </p>
           </div>
           <div className="bg-[#FFFFFF] p-4 sm:p-5">
-            <p className="text-xs text-[#59635D] mb-1">Receita concluída</p>
-            <p className="font-display text-3xl font-semibold text-[#17201C] tabular-nums">
+            <p className="text-xs text-[#66625B] mb-1">Receita concluída</p>
+            <p className="font-display text-3xl font-semibold text-[#111012] tabular-nums">
               {formatCurrencyBRL(completedRevenue)}
             </p>
           </div>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-1 p-1 bg-[#F3EEE5] rounded-none overflow-x-auto">
+        <div className="flex items-center gap-1 p-1 bg-[#F8F6F1] rounded-none overflow-x-auto">
           {(
             [
               { key: 'agenda', label: `Agenda (${pendingCount + confirmedCount})` },
@@ -607,8 +607,8 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
               onClick={() => setActiveTab(tab.key)}
               className={`flex-1 min-h-[44px] px-4 py-2 rounded-none text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === tab.key
-                  ? 'bg-[#FFFFFF] text-[#17201C] border border-[#DCD3C4]'
-                  : 'text-[#59635D] hover:text-[#17201C]'
+                  ? 'bg-[#FFFFFF] text-[#111012] border border-[#E7E2D8]'
+                  : 'text-[#66625B] hover:text-[#111012]'
               }`}
             >
               {tab.label}
@@ -622,9 +622,9 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
             {alerts.lastNewCode && (
               <div
                 role="status"
-                className="border border-[#8F3A18] bg-[#F3EEE5] p-4 flex items-center justify-between gap-3"
+                className="border border-[#7E5F2C] bg-[#F8F6F1] p-4 flex items-center justify-between gap-3"
               >
-                <p className="text-[13px] text-[#17201C]">
+                <p className="text-[13px] text-[#111012]">
                   Pedido novo chegou: <strong>{alerts.lastNewCode}</strong>. Ele está na lista de
                   pendentes abaixo.
                 </p>
@@ -632,7 +632,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                   type="button"
                   onClick={alerts.clearLastNew}
                   aria-label="Fechar aviso de pedido novo"
-                  className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center border border-[#DCD3C4] cursor-pointer"
+                  className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center border border-[#E7E2D8] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -646,13 +646,13 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
               onToggleSound={alerts.toggleSound}
             />
             {/* Mapa privado de horários do dia (nome da cliente abaixo do horário reservado) */}
-            <div className="bg-[#FFFFFF] border border-[#DCD3C4] p-5 sm:p-6 space-y-4">
+            <div className="bg-[#FFFFFF] border border-[#E7E2D8] p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8F3A18]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7E5F2C]">
                     Visão interna privada
                   </p>
-                  <h3 className="font-display text-xl font-semibold text-[#17201C]">
+                  <h3 className="font-display text-xl font-semibold text-[#111012]">
                     Horários do dia
                   </h3>
                 </div>
@@ -661,7 +661,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                   value={dayOverviewDate}
                   onChange={(e) => setDayOverviewDate(e.target.value)}
                   aria-label="Escolher data para visualizar horários"
-                  className="min-h-[40px] px-3 border border-[#DCD3C4] bg-[#F3EEE5] text-[13px] text-[#17201C]"
+                  className="min-h-[40px] px-3 border border-[#E7E2D8] bg-[#F8F6F1] text-[13px] text-[#111012]"
                 />
               </div>
 
@@ -696,12 +696,12 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                       className={`p-3 border flex flex-col justify-between min-h-[78px] text-left transition-colors cursor-pointer ${
                         apt
                           ? apt.status === 'pendente'
-                            ? 'bg-[#F3EEE5] border-[#8F3A18] text-[#17201C]'
-                            : 'bg-[#17201C] border-[#8F3A18]/55 text-[#F3EEE5]'
+                            ? 'bg-[#F8F6F1] border-[#7E5F2C] text-[#111012]'
+                            : 'bg-[#111012] border-[#7E5F2C]/55 text-[#F8F6F1]'
                           : blocked
-                          ? 'bg-[#F3EEE5] border-[#DCD3C4] text-[#59635D]'
-                          : 'bg-[#FFFFFF] border-[#DCD3C4] text-[#17201C] hover:border-[#8F3A18]'
-                      } ${isFocused ? 'ring-2 ring-[#8F3A18]' : ''}`}
+                          ? 'bg-[#F8F6F1] border-[#E7E2D8] text-[#66625B]'
+                          : 'bg-[#FFFFFF] border-[#E7E2D8] text-[#111012] hover:border-[#7E5F2C]'
+                      } ${isFocused ? 'ring-2 ring-[#7E5F2C]' : ''}`}
                     >
                       <div className="flex items-center justify-between gap-2 w-full">
                         <span className="text-sm font-semibold tabular-nums">{slot}</span>
@@ -709,11 +709,11 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                           className={`text-[10px] uppercase tracking-wider font-semibold ${
                             apt
                               ? apt.status === 'pendente'
-                                ? 'text-[#8F3A18]'
-                                : 'text-[#E9A57F]'
+                                ? 'text-[#7E5F2C]'
+                                : 'text-[#C9A46A]'
                               : blocked
-                              ? 'text-[#59635D]'
-                              : 'text-[#8F3A18]'
+                              ? 'text-[#66625B]'
+                              : 'text-[#7E5F2C]'
                           }`}
                         >
                           {apt
@@ -732,9 +732,9 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                         className={`text-xs mt-2 truncate w-full ${
                           apt
                             ? apt.status === 'pendente'
-                              ? 'text-[#17201C] font-medium'
-                              : 'text-[#E9A57F] font-medium'
-                            : 'text-[#59635D]'
+                              ? 'text-[#111012] font-medium'
+                              : 'text-[#C9A46A] font-medium'
+                            : 'text-[#66625B]'
                         }`}
                         title={apt?.clientName}
                       >
@@ -757,12 +757,12 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                 if (!focusedApt) return null;
                 const busy = updatingAptId === focusedApt.id;
                 return (
-                  <div className="p-4 border border-[#8F3A18] bg-[#F3EEE5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="p-4 border border-[#7E5F2C] bg-[#F8F6F1] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-1 text-xs sm:text-[13px]">
-                      <p className="font-semibold text-[#17201C]">
+                      <p className="font-semibold text-[#111012]">
                         {focusedApt.time} · {focusedApt.clientName} ({statusLabelMap[focusedApt.status]})
                       </p>
-                      <p className="text-[#59635D] tabular-nums">
+                      <p className="text-[#66625B] tabular-nums">
                         {focusedApt.treatmentName} · {focusedApt.clientPhone}
                         {focusedApt.clientNeighborhood ? ` · ${focusedApt.clientNeighborhood}` : ''}
                       </p>
@@ -773,9 +773,9 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                           href={buildStudioToClientWhatsAppUrl(settings, focusedApt)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="min-h-[40px] px-3.5 py-2 border border-[#8F3A18] bg-[#FFFFFF] text-[#17201C] text-xs font-medium inline-flex items-center gap-1.5"
+                          className="min-h-[40px] px-3.5 py-2 border border-[#7E5F2C] bg-[#FFFFFF] text-[#111012] text-xs font-medium inline-flex items-center gap-1.5"
                         >
-                          <MessageCircle className="w-3.5 h-3.5 text-[#8F3A18]" />
+                          <MessageCircle className="w-3.5 h-3.5 text-[#7E5F2C]" />
                           <span>WhatsApp</span>
                         </a>
                       )}
@@ -784,7 +784,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                           type="button"
                           disabled={busy}
                           onClick={() => void handleStatusChange(focusedApt, 'confirmado')}
-                          className="min-h-[40px] px-4 py-2 bg-[#17201C] text-[#E9A57F] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#8F3A18] hover:text-[#FFFFFF] disabled:opacity-60 cursor-pointer"
+                          className="min-h-[40px] px-4 py-2 bg-[#111012] text-[#C9A46A] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#7E5F2C] hover:text-[#FFFFFF] disabled:opacity-60 cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
                           <span>{busy ? 'Confirmando...' : 'Aceitar e confirmar'}</span>
@@ -795,7 +795,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                           type="button"
                           disabled={busy}
                           onClick={() => void handleStatusChange(focusedApt, 'concluido')}
-                          className="min-h-[40px] px-4 py-2 bg-[#17201C] text-[#E9A57F] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#8F3A18] hover:text-[#FFFFFF] disabled:opacity-60 cursor-pointer"
+                          className="min-h-[40px] px-4 py-2 bg-[#111012] text-[#C9A46A] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#7E5F2C] hover:text-[#FFFFFF] disabled:opacity-60 cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
                           <span>{busy ? 'Salvando...' : 'Concluir'}</span>
@@ -805,7 +805,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                         type="button"
                         disabled={busy}
                         onClick={() => void handleStatusChange(focusedApt, 'cancelado')}
-                        className="min-h-[40px] px-3.5 py-2 border border-[#DCD3C4] bg-[#FFFFFF] text-[#59635D] text-xs font-medium hover:bg-[#F3EEE5] disabled:opacity-60 cursor-pointer"
+                        className="min-h-[40px] px-3.5 py-2 border border-[#E7E2D8] bg-[#FFFFFF] text-[#66625B] text-xs font-medium hover:bg-[#F8F6F1] disabled:opacity-60 cursor-pointer"
                       >
                         Cancelar
                       </button>
@@ -816,7 +816,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-1 p-1 bg-[#F3EEE5] rounded-none self-start overflow-x-auto max-w-full">
+              <div className="flex items-center gap-1 p-1 bg-[#F8F6F1] rounded-none self-start overflow-x-auto max-w-full">
                 {(
                   [
                     { key: 'pendente', label: `Pendentes (${pendingCount})` },
@@ -832,8 +832,8 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                     onClick={() => setStatusFilter(item.key)}
                     className={`min-h-[38px] px-3 py-1.5 rounded-none text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                       statusFilter === item.key
-                        ? 'bg-[#FFFFFF] text-[#17201C] border border-[#DCD3C4]'
-                        : 'text-[#59635D] hover:text-[#17201C]'
+                        ? 'bg-[#FFFFFF] text-[#111012] border border-[#E7E2D8]'
+                        : 'text-[#66625B] hover:text-[#111012]'
                     }`}
                   >
                     {item.label}
@@ -856,7 +856,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowManualForm((prev) => !prev)}
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-none bg-[#17201C] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#8F3A18] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-none bg-[#111012] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#7E5F2C] transition-colors cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Registrar horário manual</span>
@@ -876,7 +876,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                     type="button"
                     disabled={resettingBookings}
                     onClick={() => setConfirmResetOpen(false)}
-                    className="min-h-[40px] px-4 border border-[#DCD3C4] bg-[#FFFFFF] text-xs font-medium text-[#17201C] cursor-pointer"
+                    className="min-h-[40px] px-4 border border-[#E7E2D8] bg-[#FFFFFF] text-xs font-medium text-[#111012] cursor-pointer"
                   >
                     Cancelar
                   </button>
@@ -906,7 +906,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
             {showManualForm && (
               <form
                 onSubmit={handleAddManualAppointment}
-                className="bg-[#FFFFFF] border border-[#DCD3C4] rounded-none p-6 space-y-4"
+                className="bg-[#FFFFFF] border border-[#E7E2D8] rounded-none p-6 space-y-4"
               >
                 <div className="flex items-center justify-between">
                   <h3 className="font-display text-xl font-semibold">
@@ -916,7 +916,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                     type="button"
                     onClick={() => setShowManualForm(false)}
                     aria-label="Fechar formulário"
-                    className="p-2 text-[#59635D] hover:text-[#17201C] cursor-pointer"
+                    className="p-2 text-[#66625B] hover:text-[#111012] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -924,7 +924,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1">
+                    <label className="block text-xs font-medium text-[#66625B] mb-1">
                       Nome da cliente
                     </label>
                     <input
@@ -933,11 +933,11 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                       value={manualName}
                       onChange={(e) => setManualName(e.target.value)}
                       placeholder="Nome completo"
-                      className="w-full min-h-[44px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[44px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1">
+                    <label className="block text-xs font-medium text-[#66625B] mb-1">
                       WhatsApp (opcional)
                     </label>
                     <input
@@ -945,11 +945,11 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                       value={manualPhone}
                       onChange={(e) => setManualPhone(formatPhoneMask(e.target.value))}
                       placeholder="(00) 00000-0000"
-                      className="w-full min-h-[44px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px] tabular-nums"
+                      className="w-full min-h-[44px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px] tabular-nums"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1">
+                    <label className="block text-xs font-medium text-[#66625B] mb-1">
                       Endereço (domicílio)
                     </label>
                     <input
@@ -957,35 +957,35 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                       value={manualAddress}
                       onChange={(e) => setManualAddress(e.target.value)}
                       placeholder="Rua e número"
-                      className="w-full min-h-[44px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[44px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1">Bairro</label>
+                    <label className="block text-xs font-medium text-[#66625B] mb-1">Bairro</label>
                     <input
                       type="text"
                       value={manualNeighborhood}
                       onChange={(e) => setManualNeighborhood(e.target.value)}
                       placeholder="Bairro"
-                      className="w-full min-h-[44px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[44px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1">Data</label>
+                    <label className="block text-xs font-medium text-[#66625B] mb-1">Data</label>
                     <input
                       type="date"
                       required
                       value={manualDate}
                       onChange={(e) => setManualDate(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[44px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1">Horário</label>
+                    <label className="block text-xs font-medium text-[#66625B] mb-1">Horário</label>
                     <select
                       value={manualTime}
                       onChange={(e) => setManualTime(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[44px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     >
                       {settings.timeSlots.map((s) => (
                         <option key={s} value={s}>
@@ -998,13 +998,13 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
 
                 {treatments.length > 1 && (
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1">
+                    <label className="block text-xs font-medium text-[#66625B] mb-1">
                       Procedimento
                     </label>
                     <select
                       value={manualTreatmentId}
                       onChange={(e) => setManualTreatmentId(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[44px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     >
                       {treatments.map((t) => (
                         <option key={t.id} value={t.id}>
@@ -1024,7 +1024,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                 <button
                   type="submit"
                   disabled={savingManual}
-                  className="min-h-[44px] px-6 py-2 rounded-none bg-[#17201C] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#8F3A18] disabled:opacity-60 cursor-pointer"
+                  className="min-h-[44px] px-6 py-2 rounded-none bg-[#111012] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#7E5F2C] disabled:opacity-60 cursor-pointer"
                 >
                   {savingManual ? 'Salvando...' : 'Salvar na agenda'}
                 </button>
@@ -1032,45 +1032,45 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
             )}
 
             {filteredAppointments.length === 0 ? (
-              <div className="bg-[#FFFFFF] border border-[#DCD3C4] rounded-none p-10 text-center">
-                <Calendar className="w-5 h-5 text-[#8F3A18] mx-auto mb-3" />
-                <p className="text-base font-medium text-[#17201C] mb-1">
+              <div className="bg-[#FFFFFF] border border-[#E7E2D8] rounded-none p-10 text-center">
+                <Calendar className="w-5 h-5 text-[#7E5F2C] mx-auto mb-3" />
+                <p className="text-base font-medium text-[#111012] mb-1">
                   Nenhum atendimento nesta fila
                 </p>
-                <p className="text-[13px] text-[#59635D]">
+                <p className="text-[13px] text-[#66625B]">
                   As solicitações enviadas pelo site ou registradas manualmente aparecem aqui em
                   tempo real.
                 </p>
               </div>
             ) : (
-              <div className="bg-[#FFFFFF] border border-[#DCD3C4] divide-y divide-[#F3EEE5]">
+              <div className="bg-[#FFFFFF] border border-[#E7E2D8] divide-y divide-[#F8F6F1]">
                 {filteredAppointments.map((apt) => (
                   <div
                     key={apt.id}
                     className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
                   >
                     <div className="space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#59635D]">
-                        <span className="font-semibold text-[#17201C] tabular-nums">{apt.code}</span>
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#66625B]">
+                        <span className="font-semibold text-[#111012] tabular-nums">{apt.code}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="tabular-nums font-medium text-[#17201C]">
+                        <span className="tabular-nums font-medium text-[#111012]">
                           {formatDateReadable(apt.date)} às {apt.time}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span className="font-semibold text-[#8F3A18]">
+                        <span className="font-semibold text-[#7E5F2C]">
                           {statusLabelMap[apt.status]}
                         </span>
                       </div>
 
-                      <h3 className="text-base font-semibold text-[#17201C]">{apt.clientName}</h3>
+                      <h3 className="text-base font-semibold text-[#111012]">{apt.clientName}</h3>
 
-                      <p className="text-[13px] text-[#59635D]">
+                      <p className="text-[13px] text-[#66625B]">
                         {apt.treatmentName} · {formatCurrencyBRL(apt.treatmentPrice)} ·{' '}
                         <span className="tabular-nums">{apt.clientPhone}</span>
                       </p>
 
                       {(apt.clientAddress || apt.clientNeighborhood || apt.clientComplement) && (
-                        <p className="text-xs text-[#59635D]">
+                        <p className="text-xs text-[#66625B]">
                           Endereço:{' '}
                           {[
                             apt.clientAddress,
@@ -1083,7 +1083,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                       )}
 
                       {apt.skinNotes && (
-                        <p className="text-xs text-[#59635D]">Observação: {apt.skinNotes}</p>
+                        <p className="text-xs text-[#66625B]">Observação: {apt.skinNotes}</p>
                       )}
                     </div>
 
@@ -1093,7 +1093,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                           href={buildStudioToClientWhatsAppUrl(settings, apt)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="min-h-[40px] px-3.5 py-2 rounded-none border border-[#DCD3C4] bg-[#FFFFFF] text-[#17201C] text-xs font-medium inline-flex items-center gap-1.5 hover:border-[#17201C] transition-colors"
+                          className="min-h-[40px] px-3.5 py-2 rounded-none border border-[#E7E2D8] bg-[#FFFFFF] text-[#111012] text-xs font-medium inline-flex items-center gap-1.5 hover:border-[#111012] transition-colors"
                         >
                           <MessageCircle className="w-3.5 h-3.5" />
                           <span>WhatsApp</span>
@@ -1106,7 +1106,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                             type="button"
                             disabled={updatingAptId === apt.id}
                             onClick={() => void handleStatusChange(apt, 'confirmado')}
-                            className="min-h-[40px] px-4 py-2 rounded-none bg-[#17201C] text-[#E9A57F] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#8F3A18] hover:text-[#FFFFFF] disabled:opacity-60 cursor-pointer"
+                            className="min-h-[40px] px-4 py-2 rounded-none bg-[#111012] text-[#C9A46A] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#7E5F2C] hover:text-[#FFFFFF] disabled:opacity-60 cursor-pointer"
                           >
                             <Check className="w-3.5 h-3.5" />
                             <span>
@@ -1117,7 +1117,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                             type="button"
                             disabled={updatingAptId === apt.id}
                             onClick={() => void handleStatusChange(apt, 'cancelado')}
-                            className="min-h-[40px] px-3.5 py-2 rounded-none bg-[#F3EEE5] border border-[#DCD3C4] text-[#59635D] text-xs font-medium hover:bg-[#F3EEE5] disabled:opacity-60 cursor-pointer"
+                            className="min-h-[40px] px-3.5 py-2 rounded-none bg-[#F8F6F1] border border-[#E7E2D8] text-[#66625B] text-xs font-medium hover:bg-[#F8F6F1] disabled:opacity-60 cursor-pointer"
                           >
                             Cancelar
                           </button>
@@ -1130,7 +1130,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                             type="button"
                             disabled={updatingAptId === apt.id}
                             onClick={() => void handleStatusChange(apt, 'concluido')}
-                            className="min-h-[40px] px-3.5 py-2 rounded-none bg-[#17201C] text-[#E9A57F] text-xs font-medium inline-flex items-center gap-1.5 hover:bg-[#8F3A18] hover:text-[#FFFFFF] disabled:opacity-60 cursor-pointer"
+                            className="min-h-[40px] px-3.5 py-2 rounded-none bg-[#111012] text-[#C9A46A] text-xs font-medium inline-flex items-center gap-1.5 hover:bg-[#7E5F2C] hover:text-[#FFFFFF] disabled:opacity-60 cursor-pointer"
                           >
                             <Check className="w-3.5 h-3.5" />
                             <span>
@@ -1141,7 +1141,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                             type="button"
                             disabled={updatingAptId === apt.id}
                             onClick={() => void handleStatusChange(apt, 'cancelado')}
-                            className="min-h-[40px] px-3.5 py-2 rounded-none bg-[#F3EEE5] border border-[#DCD3C4] text-[#59635D] text-xs font-medium hover:bg-[#F3EEE5] disabled:opacity-60 cursor-pointer"
+                            className="min-h-[40px] px-3.5 py-2 rounded-none bg-[#F8F6F1] border border-[#E7E2D8] text-[#66625B] text-xs font-medium hover:bg-[#F8F6F1] disabled:opacity-60 cursor-pointer"
                           >
                             Cancelar
                           </button>
@@ -1154,7 +1154,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                           disabled={updatingAptId === apt.id}
                           onClick={() => void handleDeleteSafe(apt)}
                           aria-label="Excluir registro"
-                          className="min-h-[40px] min-w-[40px] px-3 py-2 rounded-none bg-[#FFFFFF] border border-[#DCD3C4] text-[#8C2D2D] text-xs font-medium inline-flex items-center justify-center hover:bg-[#FDF2F2] disabled:opacity-60 cursor-pointer"
+                          className="min-h-[40px] min-w-[40px] px-3 py-2 rounded-none bg-[#FFFFFF] border border-[#E7E2D8] text-[#8C2D2D] text-xs font-medium inline-flex items-center justify-center hover:bg-[#FDF2F2] disabled:opacity-60 cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -1200,10 +1200,10 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
           <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h3 className="font-display text-2xl font-semibold text-[#17201C]">
+                <h3 className="font-display text-2xl font-semibold text-[#111012]">
                   Tratamentos, valores e etapas
                 </h3>
-                <p className="text-xs text-[#59635D]">
+                <p className="text-xs text-[#66625B]">
                   Edite preço, duração, descrição e cada etapa do protocolo (incluindo a Etapa 02).
                 </p>
               </div>
@@ -1211,7 +1211,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowNewTreatment((prev) => !prev)}
-                  className="min-h-[42px] px-4 py-2 rounded-none border border-[#17201C] text-[#17201C] text-xs font-medium inline-flex items-center gap-2 hover:bg-[#17201C] hover:text-[#FFFFFF] cursor-pointer"
+                  className="min-h-[42px] px-4 py-2 rounded-none border border-[#111012] text-[#111012] text-xs font-medium inline-flex items-center gap-2 hover:bg-[#111012] hover:text-[#FFFFFF] cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Novo tratamento</span>
@@ -1220,7 +1220,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                   type="button"
                   disabled={savingTreatments}
                   onClick={() => void handleSaveAllTreatments()}
-                  className="min-h-[42px] px-5 py-2 rounded-none bg-[#17201C] text-[#FFFFFF] text-xs font-medium inline-flex items-center gap-2 hover:bg-[#8F3A18] disabled:opacity-60 cursor-pointer"
+                  className="min-h-[42px] px-5 py-2 rounded-none bg-[#111012] text-[#FFFFFF] text-xs font-medium inline-flex items-center gap-2 hover:bg-[#7E5F2C] disabled:opacity-60 cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   <span>{savingTreatments ? 'Salvando...' : 'Salvar alterações'}</span>
@@ -1231,11 +1231,11 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
             {showNewTreatment && (
               <form
                 onSubmit={handleAddTreatment}
-                className="bg-[#FFFFFF] border border-[#DCD3C4] rounded-none p-6 space-y-4"
+                className="bg-[#FFFFFF] border border-[#E7E2D8] rounded-none p-6 space-y-4"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1">
+                    <label className="block text-xs font-medium text-[#66625B] mb-1">
                       Nome do tratamento
                     </label>
                     <input
@@ -1244,17 +1244,17 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                       value={newTreatName}
                       onChange={(e) => setNewTreatName(e.target.value)}
                       placeholder="Ex: Hidratação Facial"
-                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1">
+                    <label className="block text-xs font-medium text-[#66625B] mb-1">
                       Categoria
                     </label>
                     <select
                       value={newTreatCategory}
                       onChange={(e) => setNewTreatCategory(e.target.value as TreatmentCategory)}
-                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     >
                       <option value="Limpeza">Limpeza</option>
                       <option value="Hidratação">Hidratação</option>
@@ -1262,7 +1262,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1">
+                    <label className="block text-xs font-medium text-[#66625B] mb-1">
                       Duração (min)
                     </label>
                     <input
@@ -1270,11 +1270,11 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                       min={15}
                       value={newTreatDuration}
                       onChange={(e) => setNewTreatDuration(e.target.value)}
-                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px] tabular-nums"
+                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px] tabular-nums"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1">
+                    <label className="block text-xs font-medium text-[#66625B] mb-1">
                       Valor (R$)
                     </label>
                     <input
@@ -1282,24 +1282,24 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                       min={1}
                       value={newTreatPrice}
                       onChange={(e) => setNewTreatPrice(e.target.value)}
-                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px] tabular-nums"
+                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px] tabular-nums"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#59635D] mb-1">
+                  <label className="block text-xs font-medium text-[#66625B] mb-1">
                     Descrição comercial
                   </label>
                   <textarea
                     rows={2}
                     value={newTreatDesc}
                     onChange={(e) => setNewTreatDesc(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                    className="w-full px-3.5 py-2 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="min-h-[42px] px-6 py-2 rounded-none bg-[#17201C] text-[#FFFFFF] text-xs font-medium cursor-pointer"
+                  className="min-h-[42px] px-6 py-2 rounded-none bg-[#111012] text-[#FFFFFF] text-xs font-medium cursor-pointer"
                 >
                   Adicionar tratamento
                 </button>
@@ -1310,22 +1310,22 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
               {draftTreatments.map((t) => (
                 <div
                   key={t.id}
-                  className="bg-[#FFFFFF] border border-[#DCD3C4] rounded-none p-6 space-y-5"
+                  className="bg-[#FFFFFF] border border-[#E7E2D8] rounded-none p-6 space-y-5"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#F3EEE5]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#F8F6F1]">
                     <div>
-                      <span className="text-xs text-[#8F3A18] font-semibold uppercase tracking-[0.12em]">
+                      <span className="text-xs text-[#7E5F2C] font-semibold uppercase tracking-[0.12em]">
                         {t.category}
                       </span>
-                      <h4 className="font-display text-xl font-semibold text-[#17201C]">{t.name}</h4>
+                      <h4 className="font-display text-xl font-semibold text-[#111012]">{t.name}</h4>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleDraftTreatmentChange(t.id, 'active', !t.active)}
                       className={`min-h-[38px] px-4 py-1.5 rounded-none text-xs font-medium cursor-pointer self-start ${
                         t.active
-                          ? 'bg-[#17201C] text-[#FFFFFF]'
-                          : 'bg-[#F3EEE5] text-[#59635D]'
+                          ? 'bg-[#111012] text-[#FFFFFF]'
+                          : 'bg-[#F8F6F1] text-[#66625B]'
                       }`}
                     >
                       {t.active ? 'Ativo no site' : 'Pausado'}
@@ -1334,16 +1334,16 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-[#59635D] mb-1">Nome</label>
+                      <label className="block text-xs font-medium text-[#66625B] mb-1">Nome</label>
                       <input
                         type="text"
                         value={t.name}
                         onChange={(e) => handleDraftTreatmentChange(t.id, 'name', e.target.value)}
-                        className="w-full min-h-[42px] px-3 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                        className="w-full min-h-[42px] px-3 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#59635D] mb-1">
+                      <label className="block text-xs font-medium text-[#66625B] mb-1">
                         Duração (min)
                       </label>
                       <input
@@ -1357,11 +1357,11 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                             Number(e.target.value) || 30
                           )
                         }
-                        className="w-full min-h-[42px] px-3 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px] tabular-nums"
+                        className="w-full min-h-[42px] px-3 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px] tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#59635D] mb-1">
+                      <label className="block text-xs font-medium text-[#66625B] mb-1">
                         Valor (R$)
                       </label>
                       <input
@@ -1371,14 +1371,14 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                         onChange={(e) =>
                           handleDraftTreatmentChange(t.id, 'price', Number(e.target.value) || 50)
                         }
-                        className="w-full min-h-[42px] px-3 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px] tabular-nums"
+                        className="w-full min-h-[42px] px-3 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px] tabular-nums"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-[#59635D] mb-1">
+                      <label className="block text-xs font-medium text-[#66625B] mb-1">
                         Descrição comercial
                       </label>
                       <textarea
@@ -1387,11 +1387,11 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                         onChange={(e) =>
                           handleDraftTreatmentChange(t.id, 'shortDescription', e.target.value)
                         }
-                        className="w-full px-3 py-2 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                        className="w-full px-3 py-2 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#59635D] mb-1">
+                      <label className="block text-xs font-medium text-[#66625B] mb-1">
                         Indicado para
                       </label>
                       <textarea
@@ -1400,21 +1400,21 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                         onChange={(e) =>
                           handleDraftTreatmentChange(t.id, 'idealFor', e.target.value)
                         }
-                        className="w-full px-3 py-2 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                        className="w-full px-3 py-2 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                       />
                     </div>
                   </div>
 
-                  <div className="space-y-3 pt-2 border-t border-[#F3EEE5]">
+                  <div className="space-y-3 pt-2 border-t border-[#F8F6F1]">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#8F3A18]">
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#7E5F2C]">
                         Etapas do protocolo (use Título::Descrição)
                       </p>
                       {t.steps.length < 12 && (
                         <button
                           type="button"
                           onClick={() => handleAddStep(t.id)}
-                          className="text-xs font-medium text-[#17201C] hover:text-[#8F3A18] inline-flex items-center gap-1 cursor-pointer"
+                          className="text-xs font-medium text-[#111012] hover:text-[#7E5F2C] inline-flex items-center gap-1 cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Adicionar etapa</span>
@@ -1423,21 +1423,21 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                     </div>
                     {t.steps.map((step, sIdx) => (
                       <div key={sIdx} className="flex items-start gap-3">
-                        <span className="font-display text-sm font-semibold text-[#8F3A18] pt-2.5 w-6 tabular-nums">
+                        <span className="font-display text-sm font-semibold text-[#7E5F2C] pt-2.5 w-6 tabular-nums">
                           {String(sIdx + 1).padStart(2, '0')}
                         </span>
                         <textarea
                           rows={2}
                           value={step}
                           onChange={(e) => handleStepChange(t.id, sIdx, e.target.value)}
-                          className="flex-1 px-3 py-2 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-xs leading-relaxed"
+                          className="flex-1 px-3 py-2 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-xs leading-relaxed"
                         />
                         {t.steps.length > 1 && (
                           <button
                             type="button"
                             onClick={() => handleRemoveStep(t.id, sIdx)}
                             aria-label={`Remover etapa ${sIdx + 1}`}
-                            className="mt-1.5 min-h-[34px] min-w-[34px] border border-[#DCD3C4] text-[#59635D] hover:text-[#8C2D2D] inline-flex items-center justify-center cursor-pointer"
+                            className="mt-1.5 min-h-[34px] min-w-[34px] border border-[#E7E2D8] text-[#66625B] hover:text-[#8C2D2D] inline-flex items-center justify-center cursor-pointer"
                           >
                             <X className="w-3.5 h-3.5" />
                           </button>
@@ -1456,15 +1456,15 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
           <div className="space-y-6">
             <form
               onSubmit={handleSaveStudio}
-              className="bg-[#FFFFFF] border border-[#DCD3C4] rounded-none p-6 sm:p-8 space-y-6"
+              className="bg-[#FFFFFF] border border-[#E7E2D8] rounded-none p-6 sm:p-8 space-y-6"
             >
-              <h3 className="font-display text-2xl font-semibold text-[#17201C]">
+              <h3 className="font-display text-2xl font-semibold text-[#111012]">
                 Marca, contatos e perfil profissional
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#59635D] mb-1.5">
+                  <label className="block text-xs font-medium text-[#66625B] mb-1.5">
                     Nome da marca
                   </label>
                   <input
@@ -1474,11 +1474,11 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                     onChange={(e) =>
                       setDraftSettings((prev) => ({ ...prev, studioName: e.target.value }))
                     }
-                    className="w-full min-h-[44px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                    className="w-full min-h-[44px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#59635D] mb-1.5">
+                  <label className="block text-xs font-medium text-[#66625B] mb-1.5">
                     Nome da profissional
                   </label>
                   <input
@@ -1488,11 +1488,11 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                     onChange={(e) =>
                       setDraftSettings((prev) => ({ ...prev, professionalName: e.target.value }))
                     }
-                    className="w-full min-h-[44px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                    className="w-full min-h-[44px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#59635D] mb-1.5">
+                  <label className="block text-xs font-medium text-[#66625B] mb-1.5">
                     WhatsApp oficial (55 + DDD + número)
                   </label>
                   <input
@@ -1505,11 +1505,11 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                         whatsappNumber: e.target.value.replace(/\D/g, ''),
                       }))
                     }
-                    className="w-full min-h-[44px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px] tabular-nums"
+                    className="w-full min-h-[44px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px] tabular-nums"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#59635D] mb-1.5">
+                  <label className="block text-xs font-medium text-[#66625B] mb-1.5">
                     Instagram (ex: @juliabeauty)
                   </label>
                   <input
@@ -1519,11 +1519,11 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                       setDraftSettings((prev) => ({ ...prev, instagramHandle: e.target.value }))
                     }
                     placeholder="@seuinstagram"
-                    className="w-full min-h-[44px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                    className="w-full min-h-[44px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-[#59635D] mb-1.5">
+                  <label className="block text-xs font-medium text-[#66625B] mb-1.5">
                     Região de atendimento
                   </label>
                   <input
@@ -1533,18 +1533,18 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                       setDraftSettings((prev) => ({ ...prev, serviceArea: e.target.value }))
                     }
                     placeholder="Ex: Atendimento a domicílio em..."
-                    className="w-full min-h-[44px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                    className="w-full min-h-[44px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                   />
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#F3EEE5] space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#8F3A18]">
+              <div className="pt-4 border-t border-[#F8F6F1] space-y-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#7E5F2C]">
                   Seção Sobre a Profissional (editável)
                 </p>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#59635D] mb-1.5">
+                  <label className="block text-xs font-medium text-[#66625B] mb-1.5">
                     Apresentação pessoal
                   </label>
                   <textarea
@@ -1553,12 +1553,12 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                     onChange={(e) =>
                       setDraftSettings((prev) => ({ ...prev, professionalBio: e.target.value }))
                     }
-                    className="w-full px-3.5 py-2.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                    className="w-full px-3.5 py-2.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#59635D] mb-1.5">
+                  <label className="block text-xs font-medium text-[#66625B] mb-1.5">
                     Filosofia de atendimento
                   </label>
                   <textarea
@@ -1570,13 +1570,13 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                         professionalPhilosophy: e.target.value,
                       }))
                     }
-                    className="w-full px-3.5 py-2.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                    className="w-full px-3.5 py-2.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1.5">
+                    <label className="block text-xs font-medium text-[#66625B] mb-1.5">
                       Formação
                     </label>
                     <input
@@ -1589,11 +1589,11 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                         }))
                       }
                       placeholder="Informe sua formação real"
-                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1.5">Cursos</label>
+                    <label className="block text-xs font-medium text-[#66625B] mb-1.5">Cursos</label>
                     <input
                       type="text"
                       value={draftSettings.professionalCourses}
@@ -1604,11 +1604,11 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                         }))
                       }
                       placeholder="Informe seus cursos realizados"
-                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1.5">
+                    <label className="block text-xs font-medium text-[#66625B] mb-1.5">
                       Especializações
                     </label>
                     <input
@@ -1621,11 +1621,11 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                         }))
                       }
                       placeholder="Informe suas especializações"
-                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1.5">
+                    <label className="block text-xs font-medium text-[#66625B] mb-1.5">
                       Experiência
                     </label>
                     <input
@@ -1638,17 +1638,17 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                         }))
                       }
                       placeholder="Descreva sua trajetória"
-                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[42px] px-3.5 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#F3EEE5] flex justify-end">
+              <div className="pt-4 border-t border-[#F8F6F1] flex justify-end">
                 <button
                   type="submit"
                   disabled={savingSettings}
-                  className="min-h-[44px] px-6 py-2.5 rounded-none bg-[#17201C] text-[#FFFFFF] text-[13px] font-medium inline-flex items-center justify-center gap-2 hover:bg-[#8F3A18] disabled:opacity-60 cursor-pointer"
+                  className="min-h-[44px] px-6 py-2.5 rounded-none bg-[#111012] text-[#FFFFFF] text-[13px] font-medium inline-flex items-center justify-center gap-2 hover:bg-[#7E5F2C] disabled:opacity-60 cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   <span>{savingSettings ? 'Salvando...' : 'Salvar perfil e marca'}</span>
@@ -1657,20 +1657,20 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
             </form>
 
             {/* Real Authorized Testimonials Management */}
-            <div className="bg-[#FFFFFF] border border-[#DCD3C4] rounded-none p-6 sm:p-8 space-y-5">
+            <div className="bg-[#FFFFFF] border border-[#E7E2D8] rounded-none p-6 sm:p-8 space-y-5">
               <div className="space-y-1">
-                <h3 className="font-display text-2xl font-semibold text-[#17201C]">
+                <h3 className="font-display text-2xl font-semibold text-[#111012]">
                   Depoimentos autorizados de clientes
                 </h3>
-                <p className="text-xs text-[#59635D]">
+                <p className="text-xs text-[#66625B]">
                   Cadastre somente avaliações reais e autorizadas pelas clientes atendidas.
                 </p>
               </div>
 
-              <form onSubmit={handleAddTestimonial} className="space-y-4 pb-6 border-b border-[#F3EEE5]">
+              <form onSubmit={handleAddTestimonial} className="space-y-4 pb-6 border-b border-[#F8F6F1]">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1">
+                    <label className="block text-xs font-medium text-[#66625B] mb-1">
                       Nome ou identificação autorizada
                     </label>
                     <input
@@ -1679,17 +1679,17 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                       value={revName}
                       onChange={(e) => setRevName(e.target.value)}
                       placeholder="Ex: Mariana S."
-                      className="w-full min-h-[42px] px-3.5 border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[42px] px-3.5 border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1">
+                    <label className="block text-xs font-medium text-[#66625B] mb-1">
                       Avaliação (1 a 5)
                     </label>
                     <select
                       value={revRating}
                       onChange={(e) => setRevRating(e.target.value)}
-                      className="w-full min-h-[42px] px-3.5 border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[42px] px-3.5 border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     >
                       <option value="5">5 estrelas</option>
                       <option value="4">4 estrelas</option>
@@ -1697,7 +1697,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#59635D] mb-1">
+                    <label className="block text-xs font-medium text-[#66625B] mb-1">
                       Data (opcional)
                     </label>
                     <input
@@ -1705,12 +1705,12 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                       value={revDateLabel}
                       onChange={(e) => setRevDateLabel(e.target.value)}
                       placeholder="Ex: Dezembro 2026"
-                      className="w-full min-h-[42px] px-3.5 border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                      className="w-full min-h-[42px] px-3.5 border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#59635D] mb-1">
+                  <label className="block text-xs font-medium text-[#66625B] mb-1">
                     Comentário autorizado
                   </label>
                   <textarea
@@ -1719,38 +1719,38 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                     value={revComment}
                     onChange={(e) => setRevComment(e.target.value)}
                     placeholder="Relato real da cliente"
-                    className="w-full px-3.5 py-2 border border-[#DCD3C4] bg-[#F3EEE5] text-[13px]"
+                    className="w-full px-3.5 py-2 border border-[#E7E2D8] bg-[#F8F6F1] text-[13px]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={savingTestimonial}
-                  className="min-h-[42px] px-5 py-2 bg-[#17201C] text-[#FFFFFF] text-xs font-medium hover:bg-[#8F3A18] cursor-pointer"
+                  className="min-h-[42px] px-5 py-2 bg-[#111012] text-[#FFFFFF] text-xs font-medium hover:bg-[#7E5F2C] cursor-pointer"
                 >
                   {savingTestimonial ? 'Publicando...' : 'Publicar depoimento'}
                 </button>
               </form>
 
               {testimonials.length > 0 && (
-                <div className="divide-y divide-[#F3EEE5]">
+                <div className="divide-y divide-[#F8F6F1]">
                   {testimonials.map((rev) => (
                     <div key={rev.id} className="py-4 flex items-start justify-between gap-4">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 text-xs">
-                          <span className="font-semibold text-[#17201C]">{rev.clientName}</span>
-                          <span className="inline-flex items-center gap-0.5 text-[#8F3A18]">
-                            <Star className="w-3 h-3 fill-[#8F3A18]" />
+                          <span className="font-semibold text-[#111012]">{rev.clientName}</span>
+                          <span className="inline-flex items-center gap-0.5 text-[#7E5F2C]">
+                            <Star className="w-3 h-3 fill-[#7E5F2C]" />
                             <span>{rev.rating}</span>
                           </span>
-                          {rev.dateLabel && <span className="text-[#59635D]">{rev.dateLabel}</span>}
+                          {rev.dateLabel && <span className="text-[#66625B]">{rev.dateLabel}</span>}
                         </div>
-                        <p className="text-xs text-[#59635D]">“{rev.comment}”</p>
+                        <p className="text-xs text-[#66625B]">“{rev.comment}”</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => void onDeleteTestimonial(rev.id)}
                         aria-label="Excluir depoimento"
-                        className="min-h-[36px] min-w-[36px] border border-[#DCD3C4] text-[#8C2D2D] inline-flex items-center justify-center hover:bg-[#FDF2F2] cursor-pointer"
+                        className="min-h-[36px] min-w-[36px] border border-[#E7E2D8] text-[#8C2D2D] inline-flex items-center justify-center hover:bg-[#FDF2F2] cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -1762,10 +1762,10 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
 
             {/* Admin Access Management */}
             {canManageAccess && (
-              <div className="bg-[#FFFFFF] border border-[#DCD3C4] rounded-none p-6 sm:p-8 space-y-4">
+              <div className="bg-[#FFFFFF] border border-[#E7E2D8] rounded-none p-6 sm:p-8 space-y-4">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#8F3A18]" />
-                  <h3 className="text-base font-semibold text-[#17201C]">
+                  <ShieldCheck className="w-4 h-4 text-[#7E5F2C]" />
+                  <h3 className="text-base font-semibold text-[#111012]">
                     Contas Google liberadas na Área Profissional
                   </h3>
                 </div>
@@ -1776,27 +1776,27 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                   onRevokeOwner={onRevokeOwner}
                 />
 
-                <h4 className="text-sm font-semibold text-[#17201C]">Ajudantes (acesso à agenda)</h4>
-                <p className="text-xs text-[#59635D] leading-relaxed">
+                <h4 className="text-sm font-semibold text-[#111012]">Ajudantes (acesso à agenda)</h4>
+                <p className="text-xs text-[#66625B] leading-relaxed">
                   Para liberar uma conta que cuida só da agenda, peça para a pessoa acessar a Área
                   Profissional, entrar com o Google e copiar o UID exibido.
                 </p>
 
                 {adminsList.length > 0 && (
-                  <div className="divide-y divide-[#F3EEE5] border-y border-[#F3EEE5]">
+                  <div className="divide-y divide-[#F8F6F1] border-y border-[#F8F6F1]">
                     {adminsList.map((adm) => (
                       <div
                         key={adm.uid}
                         className="py-3 flex items-center justify-between gap-3 text-xs"
                       >
                         <div>
-                          <p className="font-medium text-[#17201C]">{adm.email}</p>
-                          <p className="font-mono text-[11px] text-[#59635D]">{adm.uid}</p>
+                          <p className="font-medium text-[#111012]">{adm.email}</p>
+                          <p className="font-mono text-[11px] text-[#66625B]">{adm.uid}</p>
                         </div>
                         <button
                           type="button"
                           onClick={() => void onRevokeAdmin(adm.uid)}
-                          className="min-h-[34px] px-3 border border-[#DCD3C4] text-[#8C2D2D] hover:bg-[#FDF2F2] cursor-pointer"
+                          className="min-h-[34px] px-3 border border-[#E7E2D8] text-[#8C2D2D] hover:bg-[#FDF2F2] cursor-pointer"
                         >
                           Remover
                         </button>
@@ -1811,23 +1811,23 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                     value={newAdminUid}
                     onChange={(e) => setNewAdminUid(e.target.value)}
                     placeholder="Código UID da conta Google"
-                    className="min-h-[40px] px-3 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-xs font-mono"
+                    className="min-h-[40px] px-3 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-xs font-mono"
                   />
                   <input
                     type="email"
                     value={newAdminEmail}
                     onChange={(e) => setNewAdminEmail(e.target.value)}
                     placeholder="E-mail Google da profissional"
-                    className="min-h-[40px] px-3 rounded-none border border-[#DCD3C4] bg-[#F3EEE5] text-xs"
+                    className="min-h-[40px] px-3 rounded-none border border-[#E7E2D8] bg-[#F8F6F1] text-xs"
                   />
                 </div>
 
-                {adminActionMsg && <p className="text-xs text-[#8F3A18]">{adminActionMsg}</p>}
+                {adminActionMsg && <p className="text-xs text-[#7E5F2C]">{adminActionMsg}</p>}
 
                 <button
                   type="button"
                   onClick={handleGrantAdminSubmit}
-                  className="min-h-[40px] px-5 bg-[#17201C] text-[#FFFFFF] text-xs font-medium cursor-pointer"
+                  className="min-h-[40px] px-5 bg-[#111012] text-[#FFFFFF] text-xs font-medium cursor-pointer"
                 >
                   Liberar acesso
                 </button>

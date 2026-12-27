@@ -107,14 +107,14 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
   )}`;
 
   return (
-    <section id="duvidas" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#FFFFFF] text-[#17201C]`}>
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
+    <section id="duvidas" className={`scroll-mt-20 ${SECTION_PADDING} bg-[#FFFFFF] text-[#111012]`}>
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
         <div className="lg:col-span-4">
-          <SectionHeading index="05" title={`${FAQ_CONTENT.title} ${FAQ_CONTENT.titleAccent}`} />
+          <SectionHeading index="05" label={FAQ_CONTENT.kicker} title={FAQ_CONTENT.title} accent={FAQ_CONTENT.titleAccent} />
         </div>
         <div className="lg:col-span-8">
 
-        <div className="border-t-2 border-[#17201C] border-b border-b-[#DCD3C4] divide-y divide-[#DCD3C4]">
+        <div className="border-y border-[#E2DCD0] divide-y divide-[#E2DCD0]">
           {items.map((item) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
@@ -126,19 +126,16 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenId(isOpen ? null : item.id)}
-                    className="w-full min-h-[64px] py-4 flex items-center justify-between gap-4 text-left cursor-pointer group"
+                    className="w-full min-h-[72px] py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
                   >
-                    <span className="font-display text-[18px] sm:text-[20px] font-semibold tracking-[-0.01em] text-[#17201C] group-hover:text-[#A8461F] transition-colors leading-snug">
+                    <span className="font-display text-[20px] sm:text-[23px] font-medium text-[#111012] group-hover:text-[#8A6A32] transition-colors leading-snug">
                       {item.question}
                     </span>
-                    <span
-                      className={`w-9 h-9 shrink-0 rounded-[10px] border inline-flex items-center justify-center transition-all duration-200 ${
-                        isOpen ? 'bg-[#17201C] border-[#17201C] text-[#FFFFFF] rotate-45' : 'border-[#CFC4B2] text-[#17201C]'
-                      }`}
+                    <Plus
+                      className={`w-6 h-6 shrink-0 text-[#B8935A] transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
+                      strokeWidth={1.2}
                       aria-hidden="true"
-                    >
-                      <Plus className="w-[18px] h-[18px]" strokeWidth={2} />
-                    </span>
+                    />
                   </button>
                 </h3>
                 <AnimatePresence initial={false}>
@@ -151,7 +148,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
                       transition={{ duration: 0.22, ease: ATELIER_EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-5 pr-10 text-[16px] leading-[1.65] text-[#39443E]">{item.answer}</p>
+                      <p className="pb-5 pr-10 text-[16px] leading-[1.65] text-[#3D3A35]">{item.answer}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -164,19 +161,19 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
           <button
             type="button"
             onClick={() => setShowAll(true)}
-            className="mt-4 jb-link text-[15px] text-[#A8461F] cursor-pointer"
+            className="mt-6 jb-link text-[15px] cursor-pointer"
           >
             {FAQ_CONTENT.moreLabel} ({allItems.length - items.length})
           </button>
         )}
 
-        <p className="mt-6 text-[16px] text-[#17201C]">
+        <p className="mt-8 text-[16px] text-[#111012]">
           Ficou alguma dúvida?{' '}
           <a
             href={askUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="jb-link text-[#A8461F]"
+            className="jb-link ml-1"
           >
             {FAQ_CONTENT.askLabel}
           </a>

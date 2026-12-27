@@ -59,26 +59,24 @@ export const StickyActions: React.FC<StickyActionsProps> = ({ settings, price, o
             animate={{ y: 0 }}
             exit={{ y: 80 }}
             transition={{ duration: 0.25 }}
-            className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FFFFFF]/96 backdrop-blur-md border-t border-[#DCD3C4] px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))] flex items-center gap-3"
+            className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FFFFFF] border-t border-[#E2DCD0] px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))] flex items-center gap-3"
           >
             <button
               type="button"
               onClick={onStartBooking}
-              className="jb-btn flex-1 min-h-[52px]"
+              className="jb-btn flex-1 min-h-[52px] !justify-between !px-5"
             >
-              <span className="jb-btn__label justify-between">
-                <span>{PRIMARY_CTA_LABEL}</span>
-                <span className="tabular-nums opacity-90">{formatCurrencyBRL(price)}</span>
-              </span>
+              <span>{PRIMARY_CTA_LABEL}</span>
+              <span className="font-display text-[18px] text-[#C9A46A] tabular-nums">{formatCurrencyBRL(price)}</span>
             </button>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Falar com a Julia no WhatsApp"
-              className="w-[52px] h-[52px] shrink-0 rounded-[12px] border-2 border-[#17201C] bg-[#FFFFFF] text-[#17201C] inline-flex items-center justify-center active:scale-[0.95] transition-transform"
+              className="w-[52px] h-[52px] shrink-0 border border-[#111012] bg-[#FFFFFF] text-[#111012] inline-flex items-center justify-center active:scale-[0.95] transition-transform"
             >
-              <MessageCircle className="w-6 h-6" strokeWidth={1.8} aria-hidden="true" />
+              <MessageCircle className="w-6 h-6" strokeWidth={1.4} aria-hidden="true" />
             </a>
           </motion.div>
 
@@ -93,7 +91,7 @@ export const StickyActions: React.FC<StickyActionsProps> = ({ settings, price, o
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.2 }}
-            className="hidden sm:inline-flex fixed bottom-6 right-6 z-30 w-14 h-14 rounded-[14px] bg-[#17201C] hover:bg-[#2A443B] text-[#FFFFFF] items-center justify-center shadow-[0_6px_20px_rgba(0,0,0,0.25)] transition-colors"
+            className="hidden sm:inline-flex fixed bottom-6 right-6 z-30 w-14 h-14 bg-[#111012] hover:bg-[#2A2826] text-[#FFFFFF] items-center justify-center shadow-[0_6px_20px_rgba(0,0,0,0.25)] transition-colors"
           >
             <MessageCircle className="w-7 h-7" strokeWidth={1.8} aria-hidden="true" />
           </motion.a>

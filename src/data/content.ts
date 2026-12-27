@@ -18,9 +18,10 @@ const PRIMARY_PRICE_LABEL = formatCurrencyBRL(SITE_CONFIG.primaryOffer.price);
 export const PRIMARY_CTA_LABEL = 'Marcar horário';
 
 export const HERO_CONTENT = {
-  eyebrow: 'Julia Sbampato, esteticista facial',
-  title: 'Pele limpa de verdade,',
-  titleAccent: 'sem sair de casa.',
+  eyebrow: 'Julia Sbampato / Esteticista facial',
+  title: 'Pele limpa',
+  titleAccent: 'de verdade',
+  titleAfter: ', sem sair de casa.',
   description:
     'Limpeza de pele profunda em 7 etapas, feita por mim no conforto da sua casa. Antes de começar, eu te explico cada passo.',
   payLine: 'Você só paga no dia, no Pix ou em dinheiro',
@@ -28,20 +29,20 @@ export const HERO_CONTENT = {
   primaryCta: PRIMARY_CTA_LABEL,
   secondaryCta: 'Tirar dúvida no WhatsApp',
   photoCaption: 'Atendimento real da Julia',
-  seal: 'Esteticista formada · Julia Beauty · ',
 } as const;
 
 /** Três fatos curtos logo abaixo da capa. Só coisas que já são verdade hoje. */
 export const HERO_FACTS = [
-  { title: 'Vou até você', text: 'Atendo na sua casa. Você só precisa de um lugar para deitar e uma tomada.' },
-  { title: 'Material separado', text: 'Levo tudo limpo e separado para cada cliente.' },
-  { title: 'Paga só no dia', text: 'Nada adiantado. No dia, no Pix ou em dinheiro.' },
+  { icon: 'clock', title: 'Cerca de 1 hora' },
+  { icon: 'home', title: 'Vou até a sua casa' },
+  { icon: 'shield', title: 'Material separado por cliente' },
+  { icon: 'wallet', title: 'Você paga só no dia' },
 ] as const;
 
 export const ATENDIMENTOS_CONTENT = {
-  kicker: 'Atendimentos reais',
-  title: 'Atendimentos de verdade',
-  titleAccent: '',
+  kicker: 'Vídeos',
+  title: 'Atendimentos',
+  titleAccent: 'de verdade',
   items: [
     { label: 'Extração, máscara e massagem', alt: 'Vídeo da Julia fazendo máscara, extração de cravos e massagem numa cliente' },
     { label: 'Alta frequência depois dos cravos', alt: 'Vídeo de perto do aparelho de alta frequência passando no rosto de uma cliente' },
@@ -52,7 +53,8 @@ export const ATENDIMENTOS_CONTENT = {
 
 export const REAL_RESULTS_CONTENT = {
   chapter: 'Antes e depois',
-  title: 'Antes e depois, na mesma luz',
+  title: 'Antes e depois,',
+  titleAccent: 'na mesma luz',
   honestNote: 'Fotos de duas clientes reais, com autorização e sem filtro. Cada pele responde de um jeito, então o seu resultado pode ser diferente.',
   pairs: [
     {
@@ -85,11 +87,11 @@ export const REAL_RESULTS_CONTENT = {
 } as const;
 
 export const PROTOCOL_SECTION_CONTENT = {
-  chapter: 'Etapas',
-  title: 'O que acontece em cada etapa',
-  titleAccent: '',
+  chapter: 'As etapas',
+  title: 'O que acontece em',
+  titleAccent: 'cada etapa',
   intro:
-    'Limpeza de pele não é só "tirar cravo". São 7 etapas, cada uma com um motivo. Toque em uma para ver o que é, para que serve e o que você sente.',
+    'Limpeza de pele não é só tirar cravo. São 7 etapas, e cada uma tem um motivo. Toque em uma para ver o que é, para que serve e o que você sente.',
   ctaLabel: PRIMARY_CTA_LABEL,
   mirrorHeading: 'Para quem tem',
   responsibilityNote:
@@ -176,7 +178,8 @@ export const BEFORE_BOOKING_CONTENT = {
 
 /** Indicação: no bairro, quem fecha serviço é a amiga que indica. */
 export const SHARE_CONTENT = {
-  title: 'Conhece alguém que ia gostar?',
+  title: 'Conhece alguém que',
+  titleAccent: 'ia gostar?',
   text: 'Manda o meu site para ela pelo WhatsApp. Leva dois toques.',
   button: 'Indicar para uma amiga',
   message: 'Olha que legal: a Julia faz limpeza de pele em casa e explica cada etapa. Dá uma olhada:',
@@ -224,9 +227,9 @@ export const SKIN_SIGNS_CONTENT = {
 } as const;
 
 export const ABOUT_PROFESSIONAL_CONTENT = {
-  kicker: 'Quem é a Julia',
-  title: 'Prazer, eu sou a Julia',
-  titleAccent: '',
+  kicker: 'Quem atende',
+  title: 'Prazer, eu sou a',
+  titleAccent: 'Julia',
   defaultBio:
     'Comecei a atender em casa para caber na rotina de quem quase nunca acha tempo para se cuidar. Levo todo o material limpo e separado para cada cliente.',
   defaultPhilosophy: 'Você fala direto comigo do primeiro oi até o final da visita.',

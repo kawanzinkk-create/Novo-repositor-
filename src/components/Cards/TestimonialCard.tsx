@@ -17,20 +17,20 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial })
             <Star
               key={index}
               className={`w-4 h-4 ${
-                index < stars ? 'text-[#A8461F] fill-[#A8461F]' : 'text-[#DCD3C4]'
+                index < stars ? 'text-[#7E5F2C] fill-[#7E5F2C]' : 'text-[#E7E2D8]'
               }`}
               aria-hidden="true"
             />
           ))}
         </div>
 
-        <p className="text-[14px] sm:text-[15px] leading-[1.8] text-[#17201C]">
+        <p className="text-[14px] sm:text-[15px] leading-[1.8] text-[#111012]">
           “{testimonial.comment}”
         </p>
       </div>
 
-      <div className="pt-4 border-t border-[#F3EEE5] flex items-center justify-between gap-3 text-[14px] text-[#59635D]">
-        <span className="font-semibold text-[#17201C]">{testimonial.clientName}</span>
+      <div className="pt-4 border-t border-[#F8F6F1] flex items-center justify-between gap-3 text-[14px] text-[#66625B]">
+        <span className="font-semibold text-[#111012]">{testimonial.clientName}</span>
         {testimonial.dateLabel && <span className="tabular-nums">{testimonial.dateLabel}</span>}
       </div>
     </article>

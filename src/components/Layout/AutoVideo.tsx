@@ -75,7 +75,7 @@ export const AutoVideo: React.FC<AutoVideoProps> = ({ src, poster, label, classN
           aria-label={`Ver vídeo: ${label}`}
           className="absolute inset-0 flex items-center justify-center bg-black/15 cursor-pointer"
         >
-          <span className="w-14 h-14 rounded-full bg-white/90 text-[#17201C] flex items-center justify-center shadow-lg">
+          <span className="w-14 h-14 rounded-full bg-white/90 text-[#111012] flex items-center justify-center shadow-lg">
             <Play className="w-6 h-6 ml-0.5" strokeWidth={2} aria-hidden="true" />
           </span>
         </button>

@@ -16,21 +16,27 @@ const ITEMS = [
 ] as const;
 
 export const AtendimentosSection: React.FC = () => (
-  <section id="atendimentos" className={`scroll-mt-16 ${SECTION_PADDING} bg-[#FFFFFF] text-[#17201C]`}>
-    <div className="max-w-6xl mx-auto px-5 sm:px-8">
-      <SectionHeading index="02" title={ATENDIMENTOS_CONTENT.title} description={ATENDIMENTOS_CONTENT.note} />
+  <section id="atendimentos" className={`scroll-mt-20 ${SECTION_PADDING} bg-[#FFFFFF] text-[#111012]`}>
+    <div className="max-w-6xl mx-auto px-6 sm:px-8">
+      <SectionHeading
+        index="02"
+        label={ATENDIMENTOS_CONTENT.kicker}
+        title={ATENDIMENTOS_CONTENT.title}
+        accent={ATENDIMENTOS_CONTENT.titleAccent}
+        description={ATENDIMENTOS_CONTENT.note}
+      />
 
-      <div className="mt-8 sm:mt-12 -mx-5 px-5 sm:mx-0 sm:px-0 flex sm:grid sm:grid-cols-3 gap-3 sm:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
+      <div className="mt-8 sm:mt-12 -mx-6 px-6 sm:mx-0 sm:px-0 flex sm:grid sm:grid-cols-3 gap-3 sm:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
         {ITEMS.map((item, idx) => (
           <figure key={item.key} className="snap-start shrink-0 w-[70%] sm:w-auto">
-            <div className="relative rounded-[16px] overflow-hidden bg-[#1E332C]">
+            <div className="relative overflow-hidden bg-[#0C0B0E]">
               <AutoVideo src={item.video.src} poster={item.video.poster} label={item.alt} className="aspect-[4/5]" />
             </div>
-            <figcaption className="mt-3 flex items-baseline gap-3">
-              <span className="font-display text-[14px] font-semibold text-[#A8461F] tabular-nums">
+            <figcaption className="mt-4 flex items-baseline gap-3">
+              <span className="font-display text-[18px] text-[#8A6A32] tabular-nums">
                 {String(idx + 1).padStart(2, '0')}
               </span>
-              <span className="text-[16px] font-semibold leading-snug">{item.label}</span>
+              <span className="text-[16px] font-medium leading-snug">{item.label}</span>
             </figcaption>
           </figure>
         ))}
