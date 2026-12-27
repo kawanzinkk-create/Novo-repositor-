@@ -114,7 +114,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
           <SectionHeading index="04" label={FAQ_CONTENT.kicker} title={FAQ_CONTENT.title} accent={FAQ_CONTENT.titleAccent} />
         </div>
         <div className="lg:col-span-8">
-          <BeforeBookingCard tone="light" className="mb-10" />
+          <BeforeBookingCard tone="light" wide className="mb-12" />
 
         <div className="border-y border-[#E2DCD0] divide-y divide-[#E2DCD0]">
           {items.map((item) => {
