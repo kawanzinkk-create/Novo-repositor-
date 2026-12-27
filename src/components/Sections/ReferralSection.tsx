@@ -69,7 +69,7 @@ export const ReferralSection: React.FC = () => {
               <span className="block text-[13px] text-[#C9A46A]">Cartão de indicação</span>
               <span className="mt-1 block font-display text-[30px] leading-tight break-words">
                 Indicação{' '}
-                <em className="jb-accent jb-accent--light">{shownName ? `da ${shownName}` : 'de uma amiga'}</em>
+                <span className="text-[#C9A46A]">{shownName ? `da ${shownName}` : 'de uma amiga'}</span>
               </span>
             </span>
           </div>

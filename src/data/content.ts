@@ -55,17 +55,13 @@ export const REAL_RESULTS_CONTENT = {
   chapter: 'Antes e depois',
   title: 'Antes e depois,',
   titleAccent: 'na mesma luz',
-  honestNote: 'Fotos de duas clientes reais, com autorização e sem filtro. Cada pele responde de um jeito, então o seu resultado pode ser diferente.',
+  honestNote: 'Foto de uma cliente real, com autorização. Cada pele responde de um jeito, então o seu resultado pode ser diferente.',
   pairs: [
     {
-      tab: 'Cliente 1',
-      heading: 'Menos brilho, poros mais limpos',
-      caption: 'A pele chegou oleosa e com os poros carregados. A foto do depois foi tirada assim que terminei.',
-    },
-    {
-      tab: 'Cliente 2',
-      heading: 'Nariz sem cravos',
-      caption: 'Mesma cliente, mesma luz, sem filtro. A foto do depois foi tirada logo depois da limpeza.',
+      tab: 'Cliente',
+      heading: 'Nariz sem cravos, poros livres',
+      caption:
+        'Mesma cliente, mesma luz, sem filtro. A foto do depois foi tirada logo depois da limpeza: a pele ainda está um pouco vermelha, o que é normal nessa hora e passa.',
     },
   ],
   points: [

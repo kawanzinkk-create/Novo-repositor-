@@ -16,6 +16,8 @@ export const REAL_MEDIA = {
   pairBefore: '/assets/aistudio/IMG-20261207-WA0162_2c60e3fd.webp',
   pairAfter: '/assets/aistudio/IMG-20261217-WA0109_af2a4e34.webp',
   // Segunda cliente (autorizou o uso da imagem em 27/12/2026)
+  noseBefore: '/assets/julia/nariz-antes.webp',
+  noseAfter: '/assets/julia/nariz-depois.webp',
   pair2Before: '/assets/julia/cliente2-antes.webp',
   pair2After: '/assets/julia/cliente2-depois.webp',
 } as const;

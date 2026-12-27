@@ -70,6 +70,7 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings, 
             label={ABOUT_PROFESSIONAL_CONTENT.kicker}
             title={ABOUT_PROFESSIONAL_CONTENT.title}
             accent={ABOUT_PROFESSIONAL_CONTENT.titleAccent}
+            accentUpright
             tone="dark"
           />
 
