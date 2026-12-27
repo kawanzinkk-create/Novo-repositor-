@@ -34,47 +34,24 @@ const PAIRS: readonly Pair[] = [
   {
     ...REAL_RESULTS_CONTENT.pairs[0],
     before: {
-      id: 'c1-antes',
+      id: 'nariz-antes',
       label: 'Antes',
-      caption: 'Pele oleosa, com brilho e poros carregados, antes da limpeza.',
-      src: REAL_MEDIA.pair2Before,
-      alt: 'Antes da limpeza: testa e nariz com brilho de oleosidade e poros carregados',
+      caption: 'Nariz com cravos e poros carregados, antes da limpeza.',
+      src: REAL_MEDIA.noseBefore,
+      alt: 'Antes da limpeza: nariz visto de perto, com poros cheios de cravos e brilho de oleosidade',
       width: 900,
       height: 1200,
-      focus: 'center 85%',
+      focus: 'center 55%',
     },
     after: {
-      id: 'c1-depois',
+      id: 'nariz-depois',
       label: 'Depois',
-      caption: 'Menos brilho e poros mais limpos, logo depois da limpeza.',
-      src: REAL_MEDIA.pair2After,
-      alt: 'Depois da limpeza, mesma cliente: pele sem brilho de oleosidade e poros mais limpos',
+      caption: 'O mesmo nariz logo depois da limpeza, com os poros livres e a pele ainda um pouco vermelha.',
+      src: REAL_MEDIA.noseAfter,
+      alt: 'Depois da limpeza, mesma cliente: nariz com os poros livres e a pele levemente avermelhada',
       width: 900,
       height: 1200,
-      focus: 'center 85%',
-    },
-  },
-  {
-    ...REAL_RESULTS_CONTENT.pairs[1],
-    before: {
-      id: 'c2-antes',
-      label: 'Antes',
-      caption: 'Cravos aparecendo no nariz, antes da limpeza.',
-      src: REAL_MEDIA.pairBefore,
-      alt: 'Antes da limpeza: nariz com cravos e poros carregados',
-      width: 1200,
-      height: 1600,
-      focus: 'center 45%',
-    },
-    after: {
-      id: 'c2-depois',
-      label: 'Depois',
-      caption: 'Nariz limpo e pele mais lisa, logo depois da limpeza.',
-      src: REAL_MEDIA.pairAfter,
-      alt: 'Depois da limpeza, mesma cliente: nariz limpo e pele mais lisa',
-      width: 1324,
-      height: 1600,
-      focus: 'center 45%',
+      focus: 'center 55%',
     },
   },
 ];
@@ -116,6 +93,7 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = () => {
         />
 
         {/* Abas simples, sublinhadas */}
+        {PAIRS.length > 1 && (
         <div role="tablist" aria-label="Escolha a cliente" className="mt-10 flex gap-8 border-b border-[#E2DCD0]">
           {PAIRS.map((p, idx) => (
             <button
@@ -132,6 +110,7 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = () => {
             </button>
           ))}
         </div>
+        )}
 
         <AnimatePresence mode="wait">
           <motion.div

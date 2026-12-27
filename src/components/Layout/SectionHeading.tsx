@@ -13,6 +13,8 @@ interface SectionHeadingProps {
   label?: string;
   title: React.ReactNode;
   accent?: string;
+  /** Palavra de destaque sem itálico (o J maiúsculo do Playfair itálico parece um F). */
+  accentUpright?: boolean;
   description?: React.ReactNode;
   tone?: 'light' | 'dark';
   align?: 'left' | 'center';
@@ -24,6 +26,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   label,
   title,
   accent,
+  accentUpright = false,
   description,
   tone = 'light',
   align = 'left',
@@ -49,7 +52,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         {accent ? (
           <>
             {' '}
-            <em className={`jb-accent ${dark ? 'jb-accent--light' : ''}`}>{accent}</em>
+            <em className={`jb-accent ${dark ? 'jb-accent--light' : ''} ${accentUpright ? '!not-italic !font-medium' : ''}`}>{accent}</em>
           </>
         ) : null}
       </h2>
