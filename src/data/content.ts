@@ -27,17 +27,47 @@ export const HERO_CONTENT = {
   homeNeeds: 'Você só precisa de um lugar para deitar e uma tomada. O resto eu levo.',
   primaryCta: PRIMARY_CTA_LABEL,
   secondaryCta: 'Tirar dúvida no WhatsApp',
-  photoCaption: 'Foto real, logo depois da limpeza',
+  photoCaption: 'Atendimento real da Julia',
+} as const;
+
+export const BENEFITS_STRIP = [
+  `${PRIMARY_PRICE_LABEL} a limpeza completa`,
+  '1 hora de atendimento',
+  'Você só paga no dia',
+  'Pix ou dinheiro',
+  'Eu levo todo o material',
+] as const;
+
+export const ATENDIMENTOS_CONTENT = {
+  kicker: 'Atendimentos reais',
+  title: 'Veja como é',
+  titleAccent: 'o atendimento',
+  items: [
+    { label: 'Máscara, extração e massagem', alt: 'Vídeo da Julia fazendo máscara, extração de cravos e massagem numa cliente' },
+    { label: 'Alta frequência', alt: 'Vídeo de perto do aparelho de alta frequência passando no rosto de uma cliente' },
+    { label: 'Atendimento masculino', alt: 'Vídeo da Julia fazendo massagem e limpeza no rosto de um cliente homem' },
+  ],
+  note: 'Vídeos de clientes reais, que autorizaram mostrar o rosto.',
 } as const;
 
 export const REAL_RESULTS_CONTENT = {
   chapter: 'Antes e depois',
   title: 'Olha a diferença',
   titleAccent: 'de uma sessão só',
-  sameClient: 'Mesma cliente, mesma luz, sem filtro',
-  pairCaption: 'A foto do depois foi tirada assim que terminei a limpeza.',
   dragHint: 'Arraste a linha para ver o antes e o depois',
-  honestNote: 'Esse comparativo é de uma única cliente. Cada pele responde de um jeito.',
+  honestNote: 'Fotos de duas clientes reais, com autorização. Cada pele responde de um jeito.',
+  pairs: [
+    {
+      tab: 'Cliente 1',
+      heading: 'Menos brilho, poros mais limpos',
+      caption: 'A pele chegou oleosa e com os poros carregados. A foto do depois foi tirada assim que terminei.',
+    },
+    {
+      tab: 'Cliente 2',
+      heading: 'Mesma cliente, mesma luz, sem filtro',
+      caption: 'Cravos no nariz antes. Nariz limpo e pele mais lisa logo depois da limpeza.',
+    },
+  ],
   points: [
     {
       title: 'Nariz e queixo limpos',

@@ -14,15 +14,15 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
 }) => {
   const variantClasses: Record<NonNullable<ActionButtonProps['variant']>, string> = {
     primary:
-      'bg-[#111111] text-[#FFFFFF] border border-[#111111] hover:bg-[#FFFFFF] hover:text-[#111111]',
+      'bg-[#2B1620] text-[#FFFFFF] border border-[#2B1620] hover:bg-[#FFFFFF] hover:text-[#2B1620]',
     gold:
-      'bg-[#111111] text-[#FFFFFF] border border-[#111111] hover:bg-[#7A5B24] hover:border-[#7A5B24]',
+      'bg-[#2B1620] text-[#FFFFFF] border border-[#2B1620] hover:bg-[#A3264F] hover:border-[#A3264F]',
     ghost:
-      'bg-transparent text-[#111111] underline underline-offset-6 decoration-[#111111] hover:text-[#7A5B24] hover:decoration-[#7A5B24]',
+      'bg-transparent text-[#2B1620] underline underline-offset-6 decoration-[#2B1620] hover:text-[#A3264F] hover:decoration-[#A3264F]',
     'outline-light':
-      'border border-[#FFFFFF] bg-transparent text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#111111]',
+      'border border-[#FFFFFF] bg-transparent text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#2B1620]',
     'outline-dark':
-      'border border-[#111111] bg-[#FFFFFF] text-[#111111] hover:bg-[#111111] hover:text-[#FFFFFF]',
+      'border border-[#2B1620] bg-[#FFFFFF] text-[#2B1620] hover:bg-[#2B1620] hover:text-[#FFFFFF]',
   };
 
   const sizeClasses: Record<NonNullable<ActionButtonProps['size']>, string> = {

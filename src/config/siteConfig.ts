@@ -15,6 +15,24 @@ export const REAL_MEDIA = {
   beforeCleanse: '/assets/aistudio/IMG-20261220-WA0012_eb20b318.webp',
   pairBefore: '/assets/aistudio/IMG-20261207-WA0162_2c60e3fd.webp',
   pairAfter: '/assets/aistudio/IMG-20261217-WA0109_af2a4e34.webp',
+  // Segunda cliente (autorizou o uso da imagem em 27/12/2026)
+  pair2Before: '/assets/julia/cliente2-antes.webp',
+  pair2After: '/assets/julia/cliente2-depois.webp',
+} as const;
+
+/**
+ * Vídeos curtos de atendimentos reais (clientes autorizaram o uso da imagem).
+ * Cada um tem 8 segundos, sem som, cortado no rosto da cliente e comprimido
+ * para abrir rápido no celular. O poster é a primeira imagem do vídeo.
+ */
+export const REAL_VIDEOS = {
+  cover: { src: '/assets/julia/capa-ambiente.mp4', poster: '/assets/julia/capa-ambiente.webp' },
+  mask: { src: '/assets/julia/atendimento-mascara.mp4', poster: '/assets/julia/atendimento-mascara.webp' },
+  highFrequency: {
+    src: '/assets/julia/atendimento-alta-frequencia.mp4',
+    poster: '/assets/julia/atendimento-alta-frequencia.webp',
+  },
+  men: { src: '/assets/julia/atendimento-masculino.mp4', poster: '/assets/julia/atendimento-masculino.webp' },
 } as const;
 
 export const SOCIAL_PREVIEW_IMAGE_PATH = PUBLIC_SITE.socialImagePath;

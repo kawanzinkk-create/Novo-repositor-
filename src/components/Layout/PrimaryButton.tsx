@@ -32,8 +32,8 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
 }) => {
   const look =
     variant === 'gold'
-      ? 'jb-gold-bg jb-shine text-[#111111] shadow-[0_10px_28px_-10px_rgba(184,137,47,0.85)]'
-      : 'bg-[#111111] text-[#FFFFFF] hover:bg-[#2A2A2A] shadow-[0_10px_24px_-12px_rgba(0,0,0,0.6)]';
+      ? 'jb-rose-bg jb-shine text-[#FFFFFF] shadow-[0_12px_28px_-10px_rgba(184,29,87,0.65)]'
+      : 'bg-[#2B1620] text-[#FFFFFF] hover:bg-[#3E2230] shadow-[0_10px_24px_-12px_rgba(0,0,0,0.6)]';
 
   return (
     <motion.button

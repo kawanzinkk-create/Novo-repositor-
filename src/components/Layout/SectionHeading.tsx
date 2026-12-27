@@ -35,7 +35,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     >
       <p
         className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold tracking-[0.1em] uppercase ${
-          dark ? 'bg-white/10 text-[#E7D8B8]' : 'bg-[#F3E6CC] text-[#6B4F1D]'
+          dark ? 'bg-white/10 text-[#F7B6CB]' : 'bg-[#FBE3EA] text-[#8E1F47]'
         }`}
       >
         <Sparkles className="w-3.5 h-3.5" strokeWidth={1.8} aria-hidden="true" />
@@ -43,19 +43,19 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       </p>
       <h2
         className={`mt-3 font-display text-[30px] sm:text-[44px] font-medium leading-[1.15] tracking-[-0.01em] ${
-          dark ? 'text-[#FFFFFF]' : 'text-[#111111]'
+          dark ? 'text-[#FFFFFF]' : 'text-[#2B1620]'
         }`}
       >
         {title}
         {accent && (
           <>
             {' '}
-            <em className={`italic ${dark ? 'jb-gold-text' : 'text-[#7A5B24]'}`}>{accent}</em>
+            <em className={`italic ${dark ? 'jb-rose-text' : 'text-[#A3264F]'}`}>{accent}</em>
           </>
         )}
       </h2>
       {description && (
-        <p className={`mt-3 text-[16px] leading-[1.6] ${dark ? 'text-[#D4D4D4]' : 'text-[#5C5C5C]'}`}>
+        <p className={`mt-3 text-[16px] leading-[1.6] ${dark ? 'text-[#F1DCE4]' : 'text-[#6B4A57]'}`}>
           {description}
         </p>
       )}
