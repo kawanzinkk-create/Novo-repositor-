@@ -177,7 +177,7 @@ export function validateBookingForm(
     return { field: 'horario', message: 'Escolha um horário livre.' };
   }
   if (input.isTimeBooked) {
-    return { field: 'horario', message: 'Esse horário acabou de ser pego. Escolha outro.' };
+    return { field: 'horario', message: 'Esse horário acabou de ser reservado. Escolha outro.' };
   }
   if (input.clientName.trim().length < 2) {
     return { field: 'name', message: 'Escreva seu nome completo.' };

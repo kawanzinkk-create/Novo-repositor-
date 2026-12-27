@@ -63,7 +63,7 @@ function buildFaqItems(): FaqItem[] {
       id: 'dor',
       question: 'Dói?',
       answer:
-        'Na hora de tirar os cravos pode incomodar um pouco. Eu vou devagar e paro sempre que você pedir.',
+        'Na hora de tirar os cravos, pode incomodar um pouco. Eu vou devagar e paro sempre que você pedir.',
     },
     {
       id: 'vermelhidao',

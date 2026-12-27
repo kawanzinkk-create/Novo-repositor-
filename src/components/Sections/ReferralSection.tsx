@@ -105,7 +105,7 @@ export const ReferralSection: React.FC = () => {
             {busy ? 'Criando o cartão...' : 'Compartilhar meu cartão'}
           </button>
           <p className="mt-2 text-[14px] text-[#66625B] max-w-lg" aria-live="polite">
-            {status || 'Seu nome vai no cartão e no link, para a Julia saber que foi você que indicou.'}
+            {status || 'Seu nome vai no cartão e no link, para a Julia saber que foi você quem indicou.'}
           </p>
         </div>
 

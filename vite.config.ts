@@ -36,7 +36,7 @@ function buildPrerenderHtml(siteUrl: string): string {
   return `<div id="root"><main class="jb-prerender max-w-3xl mx-auto px-6 py-16 text-[#111012]">
       <p>${esc(p.professionalName)} / ${esc(p.professionalRole)}</p>
       <h1 class="font-display text-5xl mt-4">Pele limpa de verdade, sem sair de casa.</h1>
-      <p class="mt-6 text-lg">Limpeza de pele profunda feita por esteticista formada, com técnica de curso e material separado para cada cliente. Tudo no conforto da sua casa, em ${esc(where)}.</p>
+      <p class="mt-6 text-lg">Limpeza de pele profunda, feita por esteticista formada, com a técnica aprendida no curso e material separado para cada cliente. Tudo no conforto da sua casa, em ${esc(where)}.</p>
       <h2 class="mt-10 font-display text-2xl">${esc(p.mainServiceName)}</h2>
       <ul class="mt-3 list-disc pl-5">
         <li>R$ ${p.mainServicePrice}, pago só no dia, no Pix ou em dinheiro</li>
