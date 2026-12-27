@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 /** Shared silky deceleration curve calibrated for skincare / editorial calm */
 export const ATELIER_EASE = [0.22, 1, 0.36, 1] as const;
@@ -16,20 +15,10 @@ interface EditorialRevealProps {
   className?: string;
 }
 
-/** Smooth compositor-only entrance for secondary blocks below the fold */
-export const EditorialReveal: React.FC<EditorialRevealProps> = ({
-  children,
-  delay = 0,
-  y = 20,
-  className = '',
-}) => (
-  <motion.div
-    initial={{ opacity: 0, y }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={ATELIER_VIEWPORT}
-    transition={{ duration: 0.65, delay, ease: ATELIER_EASE }}
-    className={className}
-  >
-    {children}
-  </motion.div>
+/**
+ * Antes as seções "apareciam" ao rolar. Em celular fraco, print de tela inteira
+ * e leitor de tela, o conteúdo ficava invisível. Agora o conteúdo já está lá.
+ */
+export const EditorialReveal: React.FC<EditorialRevealProps> = ({ children, className = '' }) => (
+  <div className={className}>{children}</div>
 );

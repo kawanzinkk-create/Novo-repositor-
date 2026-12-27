@@ -50,8 +50,17 @@ export const JULIA_INFO = {
    * Perguntas que dependem só da resposta dela. Pergunta com resposta vazia
    * não aparece no site. Escreva a resposta em uma ou duas frases.
    */
+  /**
+   * O que a cliente ganha quando indica uma amiga. Vazio = o site só convida
+   * a indicar, sem prometer nada. Só preencha depois que a Julia aprovar.
+   * Proposta (ainda não aprovada): 'Cada amiga que marcar com o seu nome vale
+   * um mimo na sua próxima limpeza, por 30 dias. Na 3ª indicação, sua limpeza
+   * sai de graça.'
+   */
+  referralReward: '',
+
   extraFaq: [
-    { id: 'homem', question: 'Você atende homem?', answer: '' },
+    { id: 'homem', question: 'Você atende homem?', answer: 'Sim. Um dos vídeos aqui em cima é de um atendimento masculino.' },
     { id: 'gravida', question: 'Grávida pode fazer?', answer: '' },
     { id: 'menor', question: 'Atende menor de idade?', answer: '' },
     { id: 'frequencia', question: 'De quanto em quanto tempo devo fazer?', answer: '' },

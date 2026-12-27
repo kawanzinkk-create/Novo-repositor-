@@ -1,19 +1,18 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 /**
- * Botão principal do site.
- * - gold: dourado com brilho passando, texto escuro (contraste 6:1 ou mais).
- *   É o botão de "Marcar horário": o que o dedo deve procurar.
- * - dark: preto, para ações de apoio sobre fundo claro.
- * Afunda um pouco ao tocar, para a pessoa sentir que tocou.
+ * Botão da marca. Bloco de argila com a seta num quadro próprio à direita.
+ * - clay: o principal ("Marcar horário"), um por tela.
+ * - ink: verde quase preto, para ações de apoio em fundo claro.
+ * - bone: claro, para usar em cima do fundo verde.
+ * O nome "gold"/"dark" continua aceito para não quebrar quem já usa.
  */
 interface PrimaryButtonProps {
   children: React.ReactNode;
   onClick?: () => void;
   type?: 'button' | 'submit';
-  variant?: 'gold' | 'dark';
+  variant?: 'clay' | 'ink' | 'bone' | 'gold' | 'dark';
   full?: boolean;
   arrow?: boolean;
   disabled?: boolean;
@@ -24,27 +23,28 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
   children,
   onClick,
   type = 'button',
-  variant = 'gold',
+  variant = 'clay',
   full = false,
   arrow = true,
   disabled = false,
   className = '',
 }) => {
   const look =
-    variant === 'gold'
-      ? 'jb-rose-bg text-[#FFFFFF]'
-      : 'bg-[#2B1620] text-[#FFFFFF] hover:bg-[#3E2230]';
+    variant === 'ink' || variant === 'dark' ? 'jb-btn--ink' : variant === 'bone' ? 'jb-btn--bone' : '';
 
   return (
-    <motion.button
+    <button
       type={type}
       onClick={onClick}
       disabled={disabled}
-      whileTap={{ scale: 0.97 }}
-      className={`${full ? 'w-full' : ''} min-h-[54px] px-8 rounded-full text-[16px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${look} ${className}`}
+      className={`jb-btn ${look} ${full ? 'w-full' : ''} ${className}`}
     >
-      <span>{children}</span>
-      {arrow && <ArrowRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />}
-    </motion.button>
+      <span className={`jb-btn__label ${arrow ? '' : 'justify-center'}`}>{children}</span>
+      {arrow && (
+        <span className="jb-btn__icon" aria-hidden="true">
+          <ArrowRight className="w-5 h-5" strokeWidth={2.2} />
+        </span>
+      )}
+    </button>
   );
 };

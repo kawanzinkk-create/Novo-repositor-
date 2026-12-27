@@ -14,7 +14,7 @@
  */
 export const PUBLIC_SITE = {
   /** Endereço atual (temporário, do Google AI Studio). Sem barra no final. */
-  url: 'https://ais-pre-rogfyy4eqdzayld34yexx6-556428617062.us-east5.run.app',
+  url: 'https://julia-beauty-estetica.ai.studio',
 
   businessName: 'JULIA BEAUTY',
   professionalName: 'Julia Sbampato',

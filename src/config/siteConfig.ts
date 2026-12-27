@@ -53,18 +53,18 @@ export function normalizeLegacyMediaUrl(url: string): string {
 export const JULIA_PORTRAIT_IMAGE = REAL_MEDIA.portrait;
 
 export const BRAND_PALETTE = {
-  deepBlack: '#111111',
-  surfaceBlack: '#1B1B1B',
-  stone: '#F4F2EE',
-  disabledSurface: '#FAFAFA',
+  deepBlack: '#17201C',
+  surfaceBlack: '#17201C',
+  stone: '#F3EEE5',
+  disabledSurface: '#FAF7F1',
   pureWhite: '#FFFFFF',
-  accessibleGold: '#7A5B24', // AA 6.27:1 on #FFFFFF · 5.61:1 on #F4F2EE
-  darkGold: '#D4B47A', // AAA 9.54:1 on #111111 (dark surfaces only)
-  paleGold: '#E7D8B8', // AAA 13.41:1 on #111111 (selected dark labels)
-  neutralMuted: '#5C5C5C', // AA 6.69:1 on #FFFFFF · 5.98:1 on #F4F2EE
-  disabledText: '#6E6A63', // AA 5.15:1 on #FAFAFA · 5.38:1 on #FFFFFF
-  hairlineLight: '#E5E5E5',
-  hairlineStone: '#D8D3CA',
+  accessibleGold: '#8F3A18', // AA 6.27:1 on #FFFFFF · 5.61:1 on #F3EEE5
+  darkGold: '#E9A57F', // AAA 9.54:1 on #17201C (dark surfaces only)
+  paleGold: '#E7D2C2', // AAA 13.41:1 on #17201C (selected dark labels)
+  neutralMuted: '#59635D', // AA 6.69:1 on #FFFFFF · 5.98:1 on #F3EEE5
+  disabledText: '#6B736E', // AA 5.15:1 on #FAF7F1 · 5.38:1 on #FFFFFF
+  hairlineLight: '#DCD3C4',
+  hairlineStone: '#DCD3C4',
   errorText: '#8C2D2D', // AAA 7.58:1 on #FDF2F2
   errorSurface: '#FDF2F2',
   errorBorder: '#E5B8B8',

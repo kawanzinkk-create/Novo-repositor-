@@ -105,12 +105,12 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = () => {
   }, [zoom]);
 
   return (
-    <section id="resultados" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#FFFFFF] text-[#2B1620]`}>
+    <section id="resultados" className={`scroll-mt-16 ${SECTION_PADDING} bg-[#F3EEE5] text-[#17201C]`}>
       <div className="max-w-4xl mx-auto px-5 sm:px-8">
-        <SectionHeading kicker={REAL_RESULTS_CONTENT.chapter} title={REAL_RESULTS_CONTENT.title} />
+        <SectionHeading index="03" title={REAL_RESULTS_CONTENT.title} description={REAL_RESULTS_CONTENT.honestNote} />
 
         {/* Abas simples, sublinhadas */}
-        <div role="tablist" aria-label="Escolha a cliente" className="mt-5 flex gap-6 border-b border-[#F3DDE4]">
+        <div role="tablist" aria-label="Escolha a cliente" className="mt-8 inline-flex p-1 gap-1 rounded-[12px] bg-[#E7DFD2]">
           {PAIRS.map((p, idx) => (
             <button
               key={p.tab}
@@ -118,8 +118,8 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = () => {
               role="tab"
               aria-selected={pairIdx === idx}
               onClick={() => setPairIdx(idx)}
-              className={`min-h-[44px] -mb-px border-b-2 text-[16px] font-semibold transition-colors cursor-pointer ${
-                pairIdx === idx ? 'border-[#B81D57] text-[#2B1620]' : 'border-transparent text-[#6B4A57] hover:text-[#2B1620]'
+              className={`min-h-[44px] px-5 rounded-[9px] text-[15px] font-semibold transition-colors cursor-pointer ${
+                pairIdx === idx ? 'bg-[#17201C] text-[#FFFFFF]' : 'text-[#39443E] hover:text-[#17201C]'
               }`}
             >
               {p.tab}
@@ -142,7 +142,7 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = () => {
                   type="button"
                   onClick={() => setZoom(photo)}
                   aria-label={`Ampliar foto: ${photo.label.toLowerCase()}`}
-                  className="relative aspect-square overflow-hidden rounded-[12px] bg-[#FBEFF3] cursor-zoom-in"
+                  className="relative aspect-square overflow-hidden rounded-[14px] bg-[#E7DFD2] cursor-zoom-in"
                 >
                   <img
                     src={photo.src}
@@ -155,8 +155,8 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = () => {
                     className="w-full h-full object-cover"
                   />
                   <span
-                    className={`absolute left-2 top-2 rounded-full px-2.5 py-0.5 text-[13px] font-semibold ${
-                      photo.label === 'Depois' ? 'bg-[#B81D57] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#2B1620]'
+                    className={`absolute left-0 bottom-0 rounded-tr-[10px] px-3 py-1.5 text-[13px] font-bold ${
+                      photo.label === 'Depois' ? 'bg-[#A8461F] text-[#FFFFFF]' : 'bg-[#17201C] text-[#FFFFFF]'
                     }`}
                   >
                     {photo.label}
@@ -165,14 +165,13 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = () => {
               ))}
             </div>
 
-            <p className="mt-5 font-display text-[22px] sm:text-[26px] font-medium leading-snug text-[#2B1620]">
+            <p className="mt-6 font-display text-[23px] sm:text-[28px] font-semibold tracking-[-0.02em] leading-snug text-[#17201C]">
               {pair.heading}
             </p>
-            <p className="mt-2 text-[16px] leading-[1.6] text-[#4A2E3A] max-w-[56ch]">{pair.caption}</p>
+            <p className="mt-2 text-[16px] leading-[1.6] text-[#39443E] max-w-[56ch]">{pair.caption}</p>
           </motion.div>
         </AnimatePresence>
 
-        <p className="mt-3 text-[14px] text-[#6B4A57]">{REAL_RESULTS_CONTENT.honestNote}</p>
       </div>
 
       {/* Foto inteira */}
@@ -186,7 +185,7 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = () => {
             role="dialog"
             aria-modal="true"
             aria-label={zoom.caption}
-            className="fixed inset-0 z-50 bg-[#2B1620]/90 flex flex-col items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#17201C]/90 flex flex-col items-center justify-center p-4"
             onClick={() => setZoom(null)}
           >
             <button
@@ -207,7 +206,7 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = () => {
               onClick={(e) => e.stopPropagation()}
               className="max-h-[78vh] w-auto max-w-full rounded-[12px] object-contain"
             />
-            <p className="mt-3 max-w-md text-center text-[15px] text-[#F1DCE4]">{zoom.caption}</p>
+            <p className="mt-3 max-w-md text-center text-[15px] text-[#D5DDD7]">{zoom.caption}</p>
           </motion.div>
         )}
       </AnimatePresence>

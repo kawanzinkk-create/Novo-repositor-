@@ -1,16 +1,13 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { REAL_VIDEOS } from '../../config/siteConfig';
 import { ATENDIMENTOS_CONTENT } from '../../data/content';
 import { AutoVideo } from '../Layout/AutoVideo';
 import { SECTION_PADDING, SectionHeading } from '../Layout/SectionHeading';
-import { ATELIER_EASE } from '../MotionPrimitives';
 
 /**
- * Atendimentos reais em vídeo, logo depois da capa.
- * É a prova que os sites de referência põem no topo (avaliações, fotos de
- * clientes, vídeos). No celular, os vídeos ficam lado a lado e a pessoa
- * arrasta para o lado, como nos stories.
+ * Atendimentos reais em vídeo. No celular os vídeos ficam lado a lado e a
+ * pessoa arrasta para o lado, como nos stories. Cada vídeo leva o nome da
+ * etapa que aparece nele, ligando com a seção de etapas logo acima.
  */
 const ITEMS = [
   { key: 'mask', video: REAL_VIDEOS.mask, ...ATENDIMENTOS_CONTENT.items[0] },
@@ -19,44 +16,25 @@ const ITEMS = [
 ] as const;
 
 export const AtendimentosSection: React.FC = () => (
-  <section id="atendimentos" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#FFF5F7] text-[#2B1620]`}>
+  <section id="atendimentos" className={`scroll-mt-16 ${SECTION_PADDING} bg-[#FFFFFF] text-[#17201C]`}>
     <div className="max-w-6xl mx-auto px-5 sm:px-8">
-      <SectionHeading
-        kicker={ATENDIMENTOS_CONTENT.kicker}
-        title={ATENDIMENTOS_CONTENT.title}
-        accent={ATENDIMENTOS_CONTENT.titleAccent}
-      />
+      <SectionHeading index="02" title={ATENDIMENTOS_CONTENT.title} description={ATENDIMENTOS_CONTENT.note} />
 
-      <div className="mt-6 sm:mt-10 -mx-5 px-5 sm:mx-0 sm:px-0 flex sm:grid sm:grid-cols-3 gap-3 sm:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
+      <div className="mt-8 sm:mt-12 -mx-5 px-5 sm:mx-0 sm:px-0 flex sm:grid sm:grid-cols-3 gap-3 sm:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
         {ITEMS.map((item, idx) => (
-          <motion.figure
-            key={item.key}
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.55, delay: idx * 0.08, ease: ATELIER_EASE }}
-            className="snap-start shrink-0 w-[66%] sm:w-auto"
-          >
-            <div className="relative rounded-[16px] overflow-hidden">
-              <AutoVideo
-                src={item.video.src}
-                poster={item.video.poster}
-                label={item.alt}
-                className="aspect-[4/5] bg-[#2B1620]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent"
-              />
-              <figcaption className="absolute left-3 right-3 bottom-3 text-[15px] font-semibold text-[#FFFFFF] leading-tight">
-                {item.label}
-              </figcaption>
+          <figure key={item.key} className="snap-start shrink-0 w-[70%] sm:w-auto">
+            <div className="relative rounded-[16px] overflow-hidden bg-[#1E332C]">
+              <AutoVideo src={item.video.src} poster={item.video.poster} label={item.alt} className="aspect-[4/5]" />
             </div>
-          </motion.figure>
+            <figcaption className="mt-3 flex items-baseline gap-3">
+              <span className="font-display text-[14px] font-semibold text-[#A8461F] tabular-nums">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className="text-[16px] font-semibold leading-snug">{item.label}</span>
+            </figcaption>
+          </figure>
         ))}
       </div>
-
-      <p className="mt-3 text-[14px] text-[#6B4A57]">{ATENDIMENTOS_CONTENT.note}</p>
     </div>
   </section>
 );
