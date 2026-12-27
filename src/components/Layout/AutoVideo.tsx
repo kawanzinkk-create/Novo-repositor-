@@ -48,6 +48,13 @@ export const AutoVideo: React.FC<AutoVideoProps> = ({ src, poster, label, classN
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // O iPhone só deixa tocar sozinho se o vídeo estiver mudo de verdade, com o atributo
+    // "muted" no HTML. O React liga só a propriedade, então marcamos as duas aqui.
+    el.muted = true;
+    el.defaultMuted = true;
+    el.setAttribute('muted', '');
+    el.setAttribute('playsinline', '');
+    el.setAttribute('webkit-playsinline', '');
     const shouldPlay = visible && (!reduced || manualPlay);
     if (shouldPlay) {
       el.play()
