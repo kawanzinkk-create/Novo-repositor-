@@ -1,0 +1,242 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSlotId(slotId) {
+      return slotId is string && slotId.size() == 16 && slotId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser()
+        && request.auth.token.email in ['kawancardozokk@gmail.com', 'kawanzinkk@gmail.com'];
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidStudioConfig(data) {
+      return data.keys().hasAll([
+        'studioName', 'professionalName', 'professionalRole', 'whatsappNumber',
+        'instagramHandle', 'neighborhood', 'serviceArea', 'addressNote',
+        'openingDays', 'timeSlots', 'blockedDates', 'heroImage',
+        'professionalBio', 'professionalEducation', 'professionalCourses',
+        'professionalSpecializations', 'professionalExperience', 'professionalPhilosophy',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'studioName', 'professionalName', 'professionalRole', 'whatsappNumber',
+        'instagramHandle', 'neighborhood', 'serviceArea', 'addressNote',
+        'openingDays', 'timeSlots', 'blockedDates', 'heroImage',
+        'professionalBio', 'professionalEducation', 'professionalCourses',
+        'professionalSpecializations', 'professionalExperience', 'professionalPhilosophy',
+        'updatedAt'
+      ])
+      && data.studioName is string && data.studioName.size() >= 2 && data.studioName.size() <= 80
+      && data.professionalName is string && data.professionalName.size() >= 2 && data.professionalName.size() <= 80
+      && data.professionalRole is string && data.professionalRole.size() >= 2 && data.professionalRole.size() <= 80
+      && data.whatsappNumber is string && data.whatsappNumber.size() >= 10 && data.whatsappNumber.size() <= 20 && data.whatsappNumber.matches('^[0-9]{10,20}$')
+      && data.instagramHandle is string && data.instagramHandle.size() <= 80
+      && data.neighborhood is string && data.neighborhood.size() >= 2 && data.neighborhood.size() <= 120
+      && data.serviceArea is string && data.serviceArea.size() <= 180
+      && data.addressNote is string && data.addressNote.size() <= 250
+      && data.heroImage is string && data.heroImage.size() >= 1 && data.heroImage.size() <= 300
+      && data.professionalBio is string && data.professionalBio.size() <= 1200
+      && data.professionalEducation is string && data.professionalEducation.size() <= 500
+      && data.professionalCourses is string && data.professionalCourses.size() <= 500
+      && data.professionalSpecializations is string && data.professionalSpecializations.size() <= 500
+      && data.professionalExperience is string && data.professionalExperience.size() <= 500
+      && data.professionalPhilosophy is string && data.professionalPhilosophy.size() <= 600
+      && data.openingDays is list && data.openingDays.size() <= 7 && (data.openingDays.size() == 0 || data.openingDays[0] is int)
+      && data.timeSlots is list && data.timeSlots.size() <= 20 && (data.timeSlots.size() == 0 || data.timeSlots[0] is string)
+      && data.blockedDates is list && data.blockedDates.size() <= 60 && (data.blockedDates.size() == 0 || data.blockedDates[0] is string)
+      && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidTreatment(data) {
+      return data.keys().hasAll([
+        'name', 'category', 'durationMinutes', 'price',
+        'shortDescription', 'idealFor', 'steps', 'image', 'active', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'name', 'category', 'durationMinutes', 'price',
+        'shortDescription', 'idealFor', 'steps', 'image', 'active', 'updatedAt'
+      ])
+      && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+      && data.category in ['Limpeza', 'Hidratação', 'Renovação']
+      && data.durationMinutes is number && data.durationMinutes >= 15 && data.durationMinutes <= 300
+      && data.price is number && data.price >= 1 && data.price <= 10000
+      && data.shortDescription is string && data.shortDescription.size() >= 2 && data.shortDescription.size() <= 500
+      && data.idealFor is string && data.idealFor.size() >= 2 && data.idealFor.size() <= 400
+      && data.steps is list && data.steps.size() <= 12 && (data.steps.size() == 0 || data.steps[0] is string)
+      && data.image is string && data.image.size() >= 1 && data.image.size() <= 300
+      && data.active is bool
+      && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidBookedSlot(data, slotId) {
+      return data.keys().hasAll(['date', 'time', 'status', 'createdAt'])
+      && data.keys().hasOnly(['date', 'time', 'status', 'createdAt'])
+      && data.date is string && data.date.size() == 10 && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+      && data.time is string && data.time.size() == 5 && data.time.matches('^[0-9]{2}:[0-9]{2}$')
+      && data.status in ['pendente', 'confirmado', 'concluido', 'bloqueado']
+      && slotId[0:10] == data.date
+      && slotId[11:13] == data.time[0:2]
+      && slotId[14:16] == data.time[3:5]
+      && data.createdAt is timestamp;
+    }
+
+    function isValidAppointment(data) {
+      return data.keys().hasAll([
+        'slotId', 'code', 'treatmentId', 'treatmentName', 'treatmentPrice',
+        'treatmentDuration', 'date', 'time', 'clientName', 'clientPhone',
+        'clientAddress', 'clientNeighborhood', 'clientComplement', 'skinNotes',
+        'status', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'slotId', 'code', 'treatmentId', 'treatmentName', 'treatmentPrice',
+        'treatmentDuration', 'date', 'time', 'clientName', 'clientPhone',
+        'clientAddress', 'clientNeighborhood', 'clientComplement', 'skinNotes',
+        'status', 'createdAt', 'updatedAt'
+      ])
+      && isValidSlotId(data.slotId)
+      && data.code is string && data.code.size() >= 5 && data.code.size() <= 12 && data.code.matches('^JB-[0-9]{3,6}$')
+      && data.treatmentId is string && data.treatmentId.size() >= 1 && data.treatmentId.size() <= 64
+      && data.treatmentName is string && data.treatmentName.size() >= 2 && data.treatmentName.size() <= 100
+      && data.treatmentPrice is number && data.treatmentPrice >= 1 && data.treatmentPrice <= 10000
+      && data.treatmentDuration is number && data.treatmentDuration >= 15 && data.treatmentDuration <= 300
+      && data.date is string && data.date.size() == 10 && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+      && data.time is string && data.time.size() == 5 && data.time.matches('^[0-9]{2}:[0-9]{2}$')
+      && data.slotId[0:10] == data.date
+      && data.slotId[11:13] == data.time[0:2]
+      && data.slotId[14:16] == data.time[3:5]
+      && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 120
+      && data.clientPhone is string && data.clientPhone.size() >= 8 && data.clientPhone.size() <= 24
+      && data.clientAddress is string && data.clientAddress.size() <= 240
+      && data.clientNeighborhood is string && data.clientNeighborhood.size() <= 120
+      && data.clientComplement is string && data.clientComplement.size() <= 120
+      && data.skinNotes is string && data.skinNotes.size() <= 500
+      && data.status in ['pendente', 'confirmado', 'concluido', 'cancelado']
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidTestimonial(data) {
+      return data.keys().hasAll([
+        'clientName', 'rating', 'comment', 'dateLabel', 'active', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'clientName', 'rating', 'comment', 'dateLabel', 'active', 'createdAt', 'updatedAt'
+      ])
+      && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 80
+      && data.rating is number && data.rating >= 1 && data.rating <= 5
+      && data.comment is string && data.comment.size() >= 4 && data.comment.size() <= 600
+      && data.dateLabel is string && data.dateLabel.size() <= 40
+      && data.active is bool
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+      && data.keys().hasOnly(['email', 'role', 'createdAt'])
+      && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
+      && data.role == 'admin'
+      && data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    match /studio/{docId} {
+      allow get: if isValidId(docId) && docId == 'public';
+      allow list: if false;
+      allow create, update: if isAdmin() && isValidId(docId) && docId == 'public' && isValidStudioConfig(incoming());
+      allow delete: if false;
+    }
+
+    match /treatments/{treatmentId} {
+      allow get: if isValidId(treatmentId);
+      allow list: if request.query.limit <= 50;
+      allow create, update: if isAdmin() && isValidId(treatmentId) && isValidTreatment(incoming());
+      allow delete: if isAdmin() && isValidId(treatmentId);
+    }
+
+    match /bookedSlots/{slotId} {
+      allow get: if isValidSlotId(slotId);
+      allow list: if request.query.limit <= 200;
+      allow create: if isValidSlotId(slotId)
+        && isValidBookedSlot(incoming(), slotId)
+        && (incoming().status == 'pendente' || isAdmin())
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidSlotId(slotId)
+        && isValidBookedSlot(incoming(), slotId)
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidSlotId(slotId);
+    }
+
+    match /appointments/{appointmentId} {
+      allow get: if isAdmin() && isValidId(appointmentId);
+      allow list: if isAdmin() && request.query.limit <= 200;
+      allow create: if isValidId(appointmentId)
+        && isValidAppointment(incoming())
+        && (
+          (incoming().status == 'pendente'
+            && existsAfter(/databases/$(database)/documents/bookedSlots/$(incoming().slotId))
+            && getAfter(/databases/$(database)/documents/bookedSlots/$(incoming().slotId)).data.status == 'pendente')
+          || (isAdmin()
+            && incoming().status in ['pendente', 'confirmado']
+            && existsAfter(/databases/$(database)/documents/bookedSlots/$(incoming().slotId)))
+        )
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(appointmentId)
+        && isValidAppointment(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().slotId == existing().slotId;
+      allow delete: if isAdmin() && isValidId(appointmentId);
+    }
+
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId) && (existing().active == true || isAdmin());
+      allow list: if request.query.limit <= 30 && (resource.data.active == true || isAdmin());
+      allow create: if isAdmin()
+        && isValidId(testimonialId)
+        && isValidTestimonial(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(testimonialId)
+        && isValidTestimonial(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(testimonialId);
+    }
+
+    match /admins/{uid} {
+      allow get: if isVerifiedUser() && isValidId(uid) && (request.auth.uid == uid || isBootstrappedAdmin());
+      allow list: if isBootstrappedAdmin() && request.query.limit <= 50;
+      allow create, update: if isBootstrappedAdmin() && isValidId(uid) && isValidAdminUser(incoming());
+      allow delete: if isBootstrappedAdmin() && isValidId(uid);
+    }
+  }
+}

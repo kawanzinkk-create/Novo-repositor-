@@ -1,0 +1,412 @@
+{
+  "entities": {
+    "StudioPublicConfig": {
+      "title": "StudioPublicConfig",
+      "description": "Public non-PII configuration for Julia Beauty including schedule, branding, contact links, and professional profile.",
+      "type": "object",
+      "properties": {
+        "studioName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "professionalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "professionalRole": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20,
+          "pattern": "^[0-9]{10,20}$"
+        },
+        "instagramHandle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "neighborhood": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "serviceArea": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 180
+        },
+        "addressNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 250
+        },
+        "openingDays": {
+          "type": "array",
+          "description": "Weekday indices 0-6 (max 7 items)"
+        },
+        "timeSlots": {
+          "type": "array",
+          "description": "HH:MM time slots (max 20 items)"
+        },
+        "blockedDates": {
+          "type": "array",
+          "description": "YYYY-MM-DD blocked dates (max 60 items)"
+        },
+        "heroImage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "professionalBio": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1200
+        },
+        "professionalEducation": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "professionalCourses": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "professionalSpecializations": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "professionalExperience": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "professionalPhilosophy": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studioName",
+        "professionalName",
+        "professionalRole",
+        "whatsappNumber",
+        "instagramHandle",
+        "neighborhood",
+        "serviceArea",
+        "addressNote",
+        "openingDays",
+        "timeSlots",
+        "blockedDates",
+        "heroImage",
+        "professionalBio",
+        "professionalEducation",
+        "professionalCourses",
+        "professionalSpecializations",
+        "professionalExperience",
+        "professionalPhilosophy",
+        "updatedAt"
+      ]
+    },
+    "Treatment": {
+      "title": "Treatment",
+      "description": "Facial treatment protocol shown on the site.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Limpeza", "Hidratação", "Renovação"]
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "price": {
+          "type": "number"
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "idealFor": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "steps": {
+          "type": "array",
+          "description": "Step descriptions (max 12 items)"
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "durationMinutes",
+        "price",
+        "shortDescription",
+        "idealFor",
+        "steps",
+        "image",
+        "active",
+        "updatedAt"
+      ]
+    },
+    "BookedSlot": {
+      "title": "BookedSlot",
+      "description": "Non-PII slot lock document preventing double-booking across clients or marking blocked times.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "time": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-9]{2}:[0-9]{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pendente", "confirmado", "concluido", "bloqueado"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["date", "time", "status", "createdAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Private booking record with client PII, readable and editable only by verified admin.",
+      "type": "object",
+      "properties": {
+        "slotId": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 16,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 12,
+          "pattern": "^JB-[0-9]{3,6}$"
+        },
+        "treatmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "treatmentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "treatmentPrice": {
+          "type": "number"
+        },
+        "treatmentDuration": {
+          "type": "number"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "time": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-9]{2}:[0-9]{2}$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "clientPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 24
+        },
+        "clientAddress": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "clientNeighborhood": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "clientComplement": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "skinNotes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pendente", "confirmado", "concluido", "cancelado"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slotId",
+        "code",
+        "treatmentId",
+        "treatmentName",
+        "treatmentPrice",
+        "treatmentDuration",
+        "date",
+        "time",
+        "clientName",
+        "clientPhone",
+        "clientAddress",
+        "clientNeighborhood",
+        "clientComplement",
+        "skinNotes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified client testimonial managed by the professional.",
+      "type": "object",
+      "properties": {
+        "clientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 600
+        },
+        "dateLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "clientName",
+        "rating",
+        "comment",
+        "dateLabel",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized professional admin record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/studio/{docId}": {
+      "schema": { "$ref": "#/entities/StudioPublicConfig" },
+      "description": "Public studio configuration document (id: 'public')."
+    },
+    "/treatments/{treatmentId}": {
+      "schema": { "$ref": "#/entities/Treatment" },
+      "description": "Facial treatment protocols offered by Julia Beauty."
+    },
+    "/bookedSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/BookedSlot" },
+      "description": "Public non-PII slot lock documents ensuring atomic single-reservation per time slot."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Private customer appointment records containing PII, accessible only to verified admin."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Authorized client testimonials managed by the professional."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin users allowed to access the professional area."
+    }
+  }
+}

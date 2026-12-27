@@ -1,0 +1,6 @@
+{
+  "name": "Julia Beauty",
+  "description": "Estética facial a domicílio com Julia Sbampato. Limpeza de pele, hidratação e renovação com valor único de R$ 70 e confirmação direta no WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
