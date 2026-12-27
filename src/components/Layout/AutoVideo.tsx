@@ -27,6 +27,7 @@ export const AutoVideo: React.FC<AutoVideoProps> = ({ src, poster, label, classN
   const [visible, setVisible] = useState(eager);
   const [reduced] = useState(prefersReducedMotion);
   const [manualPlay, setManualPlay] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -57,6 +58,8 @@ export const AutoVideo: React.FC<AutoVideoProps> = ({ src, poster, label, classN
 
   return (
     <div className={`relative overflow-hidden ${className}`}>
+      {/* A capa fica por baixo; o vídeo aparece por cima com um esmaecer suave quando já tem imagem, sem pulo. */}
+      <img src={poster} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover" />
       <video
         ref={ref}
         src={visible || eager ? src : undefined}
@@ -66,7 +69,8 @@ export const AutoVideo: React.FC<AutoVideoProps> = ({ src, poster, label, classN
         playsInline
         preload={eager ? 'auto' : 'none'}
         aria-label={label}
-        className="w-full h-full object-cover"
+        onLoadedData={() => setReady(true)}
+        className={`relative w-full h-full object-cover transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}
       />
       {reduced && !manualPlay && (
         <button
@@ -75,7 +79,7 @@ export const AutoVideo: React.FC<AutoVideoProps> = ({ src, poster, label, classN
           aria-label={`Ver vídeo: ${label}`}
           className="absolute inset-0 flex items-center justify-center bg-black/15 cursor-pointer"
         >
-          <span className="w-14 h-14 rounded-full bg-white/90 text-[#111012] flex items-center justify-center shadow-lg">
+          <span className="w-14 h-14 bg-white/90 text-[#111012] flex items-center justify-center">
             <Play className="w-6 h-6 ml-0.5" strokeWidth={2} aria-hidden="true" />
           </span>
         </button>
