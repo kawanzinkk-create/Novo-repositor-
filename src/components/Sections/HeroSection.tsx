@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Clock, MapPin, Wallet } from 'lucide-react';
-import { normalizeLegacyMediaUrl, REAL_MEDIA } from '../../config/siteConfig';
+import { normalizeLegacyMediaUrl, REAL_VIDEOS } from '../../config/siteConfig';
+import { AutoVideo } from '../Layout/AutoVideo';
 import { formatNeighborhoodList, JULIA_INFO } from '../../config/juliaInfo';
 import { HERO_CONTENT } from '../../data/content';
 import { buildDirectContactWhatsAppUrl } from '../../services/whatsapp';
@@ -47,12 +48,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   ];
 
   return (
-    <section id="inicio" className="relative bg-[#111111] text-[#FFFFFF] pt-14 overflow-hidden">
+    <section id="inicio" className="relative bg-[#2B1620] text-[#FFFFFF] pt-14 overflow-hidden">
       {/* Brilho dourado de fundo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full opacity-40 blur-3xl"
-        style={{ background: 'radial-gradient(circle, rgba(212,180,122,0.55), transparent 65%)' }}
+        className="pointer-events-none absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full opacity-50 blur-3xl"
+        style={{ background: 'radial-gradient(circle, rgba(232,95,140,0.55), transparent 65%)' }}
       />
 
       <div className="relative max-w-6xl mx-auto lg:px-8 lg:py-20 grid grid-cols-1 lg:grid-cols-12 lg:gap-14 items-center">
@@ -63,19 +64,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           transition={{ duration: 0.9, ease: ATELIER_EASE }}
           className="lg:order-2 lg:col-span-5 relative"
         >
-          <div className="relative h-[44svh] min-h-[280px] max-h-[440px] lg:h-auto lg:max-h-none lg:aspect-[4/5] overflow-hidden lg:rounded-[28px] lg:ring-1 lg:ring-[#D4B47A]/50 lg:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]">
-            <img
-              src={REAL_MEDIA.finishedSkin}
-              alt="Foto real, sem filtro, da pele de uma cliente logo depois da limpeza feita pela Julia"
-              width={1200}
-              height={1600}
-              fetchPriority="high"
-              className="w-full h-full object-cover object-[center_45%]"
+          <div className="relative h-[54svh] min-h-[320px] max-h-[520px] lg:h-auto lg:max-h-none lg:aspect-[4/5] overflow-hidden lg:rounded-[28px] lg:ring-1 lg:ring-[#D4B47A]/50 lg:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]">
+            <AutoVideo
+              src={REAL_VIDEOS.cover.src}
+              poster={REAL_VIDEOS.cover.poster}
+              label="Vídeo de um atendimento real da Julia: máscara no rosto da cliente e aparelho passando"
+              eager
+              className="w-full h-full"
             />
             {/* Degradê para o texto entrar por cima no celular */}
             <div
               aria-hidden="true"
-              className="lg:hidden absolute inset-0 bg-gradient-to-b from-black/10 via-black/10 to-[#111111]"
+              className="lg:hidden absolute inset-0 bg-gradient-to-b from-black/10 via-black/10 to-[#2B1620]"
             />
             <span className="absolute bottom-4 right-4 lg:bottom-5 lg:right-5 rounded-full bg-black/55 backdrop-blur-sm px-3 py-1.5 text-[12px] font-medium text-[#FFFFFF]">
               {HERO_CONTENT.photoCaption}
@@ -105,7 +105,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           <h1 className="mt-4 font-display text-[40px] sm:text-[56px] lg:text-[68px] leading-[1.08] tracking-[-0.015em] font-medium text-[#FFFFFF]">
-            {HERO_CONTENT.title} <em className="italic jb-gold-text">{HERO_CONTENT.titleAccent}</em>
+            {HERO_CONTENT.title} <em className="italic jb-rose-text">{HERO_CONTENT.titleAccent}</em>
           </h1>
 
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Preço, duração e pagamento">
@@ -114,7 +114,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 key={label}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[14px] tabular-nums ${
                   strong
-                    ? 'jb-gold-bg text-[#111111] font-bold text-[16px]'
+                    ? 'jb-gold-bg text-[#2B1620] font-bold text-[16px]'
                     : 'bg-white/10 border border-white/15 text-[#FFFFFF] font-medium'
                 }`}
               >
@@ -124,7 +124,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             ))}
           </ul>
 
-          <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.6] text-[#D4D4D4] max-w-[44ch]">
+          <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.6] text-[#F1DCE4] max-w-[44ch]">
             {HERO_CONTENT.description}
           </p>
 
@@ -136,13 +136,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               href={buildDirectContactWhatsAppUrl(settings)}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[48px] inline-flex items-center justify-center text-[15px] font-medium text-[#FFFFFF] underline underline-offset-4 decoration-white/50 hover:text-[#E7D8B8] transition-colors"
+              className="min-h-[48px] inline-flex items-center justify-center text-[15px] font-medium text-[#FFFFFF] underline underline-offset-4 decoration-white/50 hover:text-[#F7B6CB] transition-colors"
             >
               {HERO_CONTENT.secondaryCta}
             </a>
           </div>
 
-          <p className="mt-5 inline-flex items-start gap-2 text-[14px] text-[#D4D4D4]">
+          <p className="mt-5 inline-flex items-start gap-2 text-[14px] text-[#F1DCE4]">
             <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#D4B47A]" strokeWidth={1.8} aria-hidden="true" />
             <span>{buildAreaLine()}</span>
           </p>

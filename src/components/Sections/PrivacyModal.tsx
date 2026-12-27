@@ -56,18 +56,18 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ open, onClose }) => 
       role="dialog"
       aria-modal="true"
       aria-labelledby="privacy-modal-title"
-      className="fixed inset-0 z-50 bg-[#111111]/70 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#2B1620]/70 backdrop-blur-xs flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
         ref={dialogRef}
-        className="bg-[#FFFFFF] border border-[#D8D3CA] max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 space-y-6 text-[#111111]"
+        className="bg-[#FFFFFF] border border-[#F1D3DD] max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 space-y-6 text-[#2B1620]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#F4F2EE]">
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#FBEFF3]">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#7A5B24]">
-              <ButterflyMark className="w-3.5 h-3.5 text-[#7A5B24]" />
+            <div className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#A3264F]">
+              <ButterflyMark className="w-3.5 h-3.5 text-[#A3264F]" />
               <span>Seus dados</span>
             </div>
             <h2 id="privacy-modal-title" className="font-display text-2xl font-semibold">
@@ -80,7 +80,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ open, onClose }) => 
             type="button"
             onClick={onClose}
             aria-label="Fechar política de privacidade"
-            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center text-[#5C5C5C] hover:text-[#111111] cursor-pointer"
+            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center text-[#6B4A57] hover:text-[#2B1620] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -89,18 +89,18 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ open, onClose }) => 
         <div className="space-y-5">
           {PRIVACY_POLICY_CONTENT.sections.map((section) => (
             <div key={section.heading} className="space-y-1.5">
-              <h3 className="font-sans text-[16px] font-semibold text-[#111111]">{section.heading}</h3>
-              <p className="text-[15px] leading-[1.65] text-[#5C5C5C]">{section.body}</p>
+              <h3 className="font-sans text-[16px] font-semibold text-[#2B1620]">{section.heading}</h3>
+              <p className="text-[15px] leading-[1.65] text-[#6B4A57]">{section.body}</p>
             </div>
           ))}
         </div>
 
-        <div className="pt-4 border-t border-[#F4F2EE] flex items-center justify-between gap-4">
-          <span className="text-[13px] text-[#5C5C5C]">{PRIVACY_POLICY_CONTENT.updatedAt}</span>
+        <div className="pt-4 border-t border-[#FBEFF3] flex items-center justify-between gap-4">
+          <span className="text-[13px] text-[#6B4A57]">{PRIVACY_POLICY_CONTENT.updatedAt}</span>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] px-5 py-2 bg-[#111111] text-[#FFFFFF] text-[14px] font-medium hover:bg-[#7A5B24] transition-colors cursor-pointer"
+            className="min-h-[40px] px-5 py-2 bg-[#2B1620] text-[#FFFFFF] text-[14px] font-medium hover:bg-[#A3264F] transition-colors cursor-pointer"
           >
             Entendido
           </button>

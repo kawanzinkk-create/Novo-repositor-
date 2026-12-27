@@ -25,16 +25,16 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F4F2EE] text-[#111111] flex items-center justify-center px-6">
-          <div className="max-w-md w-full bg-[#FFFFFF] border border-[#D8D3CA] p-8 text-center space-y-5">
-            <div className="w-11 h-11 mx-auto bg-[#7A5B24]/10 border border-[#7A5B24]/30 flex items-center justify-center text-[#7A5B24]">
+        <div className="min-h-screen bg-[#FBEFF3] text-[#2B1620] flex items-center justify-center px-6">
+          <div className="max-w-md w-full bg-[#FFFFFF] border border-[#F1D3DD] p-8 text-center space-y-5">
+            <div className="w-11 h-11 mx-auto bg-[#A3264F]/10 border border-[#A3264F]/30 flex items-center justify-center text-[#A3264F]">
               <ButterflyMark className="w-5 h-5" />
             </div>
             <div className="space-y-2">
-              <h1 className="font-display text-2xl font-semibold text-[#111111]">
+              <h1 className="font-display text-2xl font-semibold text-[#2B1620]">
                 Algo saiu do esperado
               </h1>
-              <p className="text-sm text-[#5C5C5C] leading-relaxed">
+              <p className="text-sm text-[#6B4A57] leading-relaxed">
                 Ocorreu uma instabilidade temporária ao carregar a agenda. Toque no botão abaixo
                 para atualizar a página.
               </p>
@@ -42,7 +42,7 @@ export class ErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="w-full min-h-[46px] px-6 py-3 bg-[#111111] text-[#FFFFFF] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#7A5B24] transition-colors cursor-pointer"
+              className="w-full min-h-[46px] px-6 py-3 bg-[#2B1620] text-[#FFFFFF] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#A3264F] transition-colors cursor-pointer"
             >
               Recarregar página
             </button>

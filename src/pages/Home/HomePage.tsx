@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { BookingSection } from '../../components/Booking/BookingSection';
 import { Footer } from '../../components/Footer/Footer';
 import { Header } from '../../components/Header/Header';
+import { AtendimentosSection } from '../../components/Sections/AtendimentosSection';
+import { BenefitsStrip } from '../../components/Layout/BenefitsStrip';
 import { FaqSection } from '../../components/Sections/FaqSection';
 import { HeroSection } from '../../components/Sections/HeroSection';
 import { ProtocolSection } from '../../components/Sections/ProtocolSection';
@@ -53,10 +55,10 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [prefilledSkinNotes] = useState<{ text: string; id: number } | null>(null);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#2B1620]">
       <a
         href="#conteudo-principal"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#111111] focus:text-[#FFFFFF] focus:px-4 focus:py-2.5 focus:text-xs focus:font-medium focus:tracking-[0.14em] focus:uppercase"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#2B1620] focus:text-[#FFFFFF] focus:px-4 focus:py-2.5 focus:text-xs focus:font-medium focus:tracking-[0.14em] focus:uppercase"
       >
         Pular para o conteúdo
       </a>
@@ -76,22 +78,28 @@ export const HomePage: React.FC<HomePageProps> = ({
           onStartBooking={() => onNavigateSection('agendamento')}
         />
 
-        {/* 2. Antes e depois */}
+        {/* Faixa de benefícios correndo */}
+        <BenefitsStrip />
+
+        {/* 2. Atendimentos reais em vídeo (a prova logo no topo) */}
+        <AtendimentosSection />
+
+        {/* 3. Antes e depois */}
         <RealResultsSection onStartBooking={() => onNavigateSection('agendamento')} />
 
-        {/* 3. Como é a limpeza (6 passos) */}
+        {/* 4. Como é a limpeza (6 passos) */}
         <ProtocolSection
           treatments={treatments}
           selectedTreatmentId={selectedTreatmentId}
           onSelectTreatment={onSelectTreatmentAndScroll}
         />
 
-        {/* 4. Quem é a Julia */}
+        {/* 5. Quem é a Julia */}
         <StudioNoteSection settings={settings} />
 
         {hasActiveTestimonials && <TestimonialsSection testimonials={testimonials} />}
 
-        {/* 5. Agenda (com onde atende, taxa e pagamento) */}
+        {/* 6. Agenda (com onde atende, taxa e pagamento) */}
         <BookingSection
           settings={settings}
           treatments={treatments}
@@ -105,7 +113,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           prefilledSkinNotes={prefilledSkinNotes}
         />
 
-        {/* 6. Dúvidas */}
+        {/* 7. Dúvidas */}
         <FaqSection settings={settings} />
       </main>
 

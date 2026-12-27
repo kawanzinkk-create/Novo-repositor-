@@ -12,6 +12,7 @@ interface HeaderProps {
 
 /** Mesmos nomes que aparecem nas etiquetas das seções. */
 const MENU_ITEMS = [
+  { id: 'atendimentos', label: 'Vídeos' },
   { id: 'resultados', label: 'Antes e depois' },
   { id: 'tratamentos', label: 'Como é a limpeza' },
   { id: 'sobre', label: 'Quem é a Julia' },
@@ -74,10 +75,10 @@ export const Header: React.FC<HeaderProps> = ({
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${
           isDarkSurface
-            ? 'bg-[#111111]/92 backdrop-blur-sm text-[#FFFFFF] border-b border-white/10'
+            ? 'bg-[#2B1620]/92 backdrop-blur-sm text-[#FFFFFF] border-b border-white/10'
             : scrolled
-            ? 'bg-[#FFFFFF]/96 backdrop-blur-md text-[#111111] border-b border-[#E5E5E5]'
-            : 'bg-[#FFFFFF] text-[#111111] border-b border-transparent'
+            ? 'bg-[#FFFFFF]/96 backdrop-blur-md text-[#2B1620] border-b border-[#F3DDE4]'
+            : 'bg-[#FFFFFF] text-[#2B1620] border-b border-transparent'
         }`}
       >
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-14 grid grid-cols-3 items-center">
@@ -115,7 +116,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleLinkClick('agendamento')}
-              className="hidden sm:inline-flex min-h-[40px] items-center px-5 rounded-full jb-gold-bg text-[#111111] text-[14px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden sm:inline-flex min-h-[40px] items-center px-5 rounded-full jb-rose-bg text-[#FFFFFF] text-[14px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
               Marcar horário
             </button>
@@ -124,7 +125,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => handleLinkClick('agendamento')}
               aria-label="Marcar horário"
               className={`sm:hidden min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center transition-colors cursor-pointer ${
-                isDarkSurface ? 'hover:text-[#E7D8B8]' : 'hover:text-[#7A5B24]'
+                isDarkSurface ? 'hover:text-[#F7B6CB]' : 'hover:text-[#A3264F]'
               }`}
             >
               <Calendar className="w-[18px] h-[18px]" strokeWidth={1.4} aria-hidden="true" />
@@ -140,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({
           }`}
         >
           <motion.div
-            className="h-full bg-[#7A5B24] origin-left will-change-transform"
+            className="h-full bg-[#A3264F] origin-left will-change-transform"
             style={{ scaleX: smoothProgress }}
           />
         </div>
@@ -154,7 +155,7 @@ export const Header: React.FC<HeaderProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.24 }}
-            className="fixed inset-0 z-50 bg-[#111111]/45 backdrop-blur-xs"
+            className="fixed inset-0 z-50 bg-[#2B1620]/45 backdrop-blur-xs"
             onClick={() => setMenuOpen(false)}
           >
             <motion.nav
@@ -165,10 +166,10 @@ export const Header: React.FC<HeaderProps> = ({
               exit={{ x: '-100%' }}
               transition={{ duration: 0.34, ease: ATELIER_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[360px] h-full bg-[#FFFFFF] text-[#111111] flex flex-col justify-between px-6 sm:px-8 py-6 overflow-y-auto"
+              className="w-full max-w-[360px] h-full bg-[#FFFFFF] text-[#2B1620] flex flex-col justify-between px-6 sm:px-8 py-6 overflow-y-auto"
             >
               <div>
-                <div className="flex items-center justify-between pb-7 border-b border-[#E5E5E5]">
+                <div className="flex items-center justify-between pb-7 border-b border-[#F3DDE4]">
                   <span className="font-display text-[17px] font-semibold tracking-[0.18em] uppercase">
                     {studioName}
                   </span>
@@ -176,13 +177,13 @@ export const Header: React.FC<HeaderProps> = ({
                     type="button"
                     onClick={() => setMenuOpen(false)}
                     aria-label="Fechar menu"
-                    className="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center text-[#111111] hover:text-[#7A5B24] transition-colors cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center text-[#2B1620] hover:text-[#A3264F] transition-colors cursor-pointer"
                   >
                     <X className="w-5 h-5" strokeWidth={1.4} aria-hidden="true" />
                   </button>
                 </div>
 
-                <ul className="divide-y divide-[#E5E5E5]">
+                <ul className="divide-y divide-[#F3DDE4]">
                   {MENU_ITEMS.map((item) => (
                     <li key={item.id}>
                       <a
@@ -191,7 +192,7 @@ export const Header: React.FC<HeaderProps> = ({
                           e.preventDefault();
                           handleLinkClick(item.id);
                         }}
-                        className="flex items-center min-h-[56px] py-3 text-[17px] font-medium text-[#111111] hover:text-[#7A5B24] transition-colors"
+                        className="flex items-center min-h-[56px] py-3 text-[17px] font-medium text-[#2B1620] hover:text-[#A3264F] transition-colors"
                       >
                         <span>{item.label}</span>
                       </a>
@@ -200,8 +201,8 @@ export const Header: React.FC<HeaderProps> = ({
                 </ul>
               </div>
 
-              <div className="pt-6 border-t border-[#E5E5E5]">
-                <p className="text-[14px] text-[#5C5C5C]">Limpeza de pele na sua casa, em São Paulo</p>
+              <div className="pt-6 border-t border-[#F3DDE4]">
+                <p className="text-[14px] text-[#6B4A57]">Limpeza de pele na sua casa, em São Paulo</p>
               </div>
             </motion.nav>
           </motion.div>
