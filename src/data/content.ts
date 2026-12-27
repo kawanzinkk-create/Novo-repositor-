@@ -2,38 +2,67 @@ import { REAL_MEDIA, SITE_CONFIG } from '../config/siteConfig';
 import { SkinSignItem } from '../types';
 import { formatCurrencyBRL } from '../utils/formatters';
 
+/**
+ * TEXTOS DO SITE
+ *
+ * Regras de escrita (para manter o tom da Julia em qualquer texto novo):
+ * - a Julia fala em primeira pessoa, como fala no WhatsApp;
+ * - frases inteiras e curtas, sem travessão e sem frase de efeito picada;
+ * - só a primeira letra maiúscula ("Limpeza de pele completa");
+ * - o botão de agendar é sempre "Marcar horário";
+ * - palavra técnica só com explicação do lado.
+ */
+
 const PRIMARY_PRICE_LABEL = formatCurrencyBRL(SITE_CONFIG.primaryOffer.price);
 
+export const PRIMARY_CTA_LABEL = 'Marcar horário';
+
 export const HERO_CONTENT = {
-  eyebrow: 'Estética facial',
+  eyebrow: 'Julia Sbampato, esteticista',
+  title: 'Limpeza de pele completa',
+  titleAccent: 'na sua casa',
+  payLine: 'Você só paga no dia, no Pix ou em dinheiro',
   description:
-    'Você sai com o rosto leve, macio e descansado — direto no conforto do seu espaço.',
-  primaryCta: 'Reservar meu momento',
-  secondaryCta: 'Falar com a Julia',
-  photoCaption: 'Pele ao final da sessão',
-  photoLinkLabel: 'Ver resultado',
+    'Eu levo todo o material até você. Em uma hora, seu rosto fica limpo, sem cravos e macio.',
+  homeNeeds: 'Você só precisa de um lugar para deitar e uma tomada. O resto eu levo.',
+  primaryCta: PRIMARY_CTA_LABEL,
+  secondaryCta: 'Tirar dúvida no WhatsApp',
+  photoCaption: 'Foto real, logo depois da limpeza',
 } as const;
 
 export const REAL_RESULTS_CONTENT = {
-  chapter: '01 — Antes e depois',
-  title: 'Cravos fora. Poros livres.',
-  description: 'Arraste a linha para comparar.',
-  pairCaption: 'Mesmo ângulo e mesma luz logo ao terminar.',
-  otherHeading: 'Outros registros',
-  honestNote:
-    'O comparativo acima é de uma única cliente. As fotos ao lado são de atendimentos individuais.',
-  ctaLabel: 'Como funciona',
+  chapter: 'Antes e depois',
+  title: 'Olha a diferença de uma sessão só',
+  sameClient: 'Mesma cliente, mesma luz, sem filtro',
+  pairCaption: 'A foto do depois foi tirada assim que terminei a limpeza.',
+  dragHint: 'Arraste a linha para ver o antes e o depois',
+  honestNote: 'Esse comparativo é de uma única cliente. Cada pele responde de um jeito.',
+  points: [
+    {
+      title: 'Nariz e queixo limpos',
+      text: 'Aqueles pontinhos pretos que incomodam no espelho saem.',
+    },
+    {
+      title: 'Pele lisinha',
+      text: 'O rosto fica menos áspero e a maquiagem assenta melhor.',
+    },
+    {
+      title: 'Menos oleosidade',
+      text: 'A pele fica menos oleosa nos dias seguintes, sem ressecar.',
+    },
+  ],
+  otherHeading: 'Outros atendimentos',
+  ctaLabel: PRIMARY_CTA_LABEL,
 } as const;
 
 export const PROTOCOL_SECTION_CONTENT = {
-  chapter: '02 — Como funciona',
-  kicker: 'Como funciona',
-  title: 'Limpeza de Pele Completa',
-  ctaLabel: 'Escolher horário',
-  stepsHeading: 'O que entra na sua sessão',
+  chapter: 'Como é a limpeza',
+  title: 'Seis passos em uma hora',
+  intro: `Tudo isso está nos ${PRIMARY_PRICE_LABEL}.`,
+  ctaLabel: PRIMARY_CTA_LABEL,
+  mirrorHeading: 'Para quem tem',
   responsibilityNote:
-    'Pele sensível? Me avise antes que eu deixo cada passo ainda mais suave.',
-  mirrorHeading: 'Indicado para:',
+    'Tem pele sensível ou usa algum ácido? Me conta antes, que eu adapto a limpeza.',
 } as const;
 
 export const SKIN_SIGNS_CONTENT = {
@@ -54,64 +83,64 @@ export const SKIN_SIGNS_CONTENT = {
       id: 'hiperqueratinizacao',
       number: '02',
       technicalName: 'Rosto áspero',
-      accessibleTitle: 'Textura irregular ou maquiagem marcando.',
-      description: 'Pele pedindo renovação suave.',
+      accessibleTitle: 'Pele grossa ao toque ou maquiagem marcando.',
+      description: 'Pele precisando renovar.',
       iconKey: 'hiperqueratinizacao',
     },
     {
       id: 'oleosidade',
       number: '03',
       technicalName: 'Oleosidade',
-      accessibleTitle: 'Brilho na zona T ao longo do dia.',
-      description: 'Excesso de sebo nos poros.',
+      accessibleTitle: 'Rosto brilhando ao longo do dia.',
+      description: 'Excesso de óleo nos poros.',
       iconKey: 'oleosidade',
     },
     {
       id: 'desidratacao',
       number: '04',
       technicalName: 'Pele cansada',
-      accessibleTitle: 'Sensação de repuxamento ou falta de viço.',
-      description: 'Falta de hidratação e conforto.',
+      accessibleTitle: 'Pele repuxando ou sem brilho.',
+      description: 'Falta de hidratação.',
       iconKey: 'desidratacao',
     },
   ] as SkinSignItem[],
 } as const;
 
 export const ABOUT_PROFESSIONAL_CONTENT = {
-  kicker: '03 — Quem cuida de você',
-  title: 'Julia Sbampato',
+  kicker: 'Quem vai até você',
+  title: 'Prazer, sou a Julia',
   defaultBio:
-    'Comecei a atender em casa para caber na rotina de quem quase nunca acha tempo para si. Levo material higienizado, atenção inteira e mãos cuidadosas.',
-  defaultPhilosophy:
-    'Você fala direto comigo do primeiro oi até o final da visita.',
+    'Comecei a atender em casa para caber na rotina de quem quase nunca acha tempo para se cuidar. Levo todo o material limpo e separado para cada cliente.',
+  defaultPhilosophy: 'Você fala direto comigo do primeiro oi até o final da visita.',
   pendingProfileNotice: 'Perfil atualizado na Área Profissional.',
 } as const;
 
 export const TESTIMONIALS_CONTENT = {
-  kicker: 'Avaliações',
-  title: 'Quem já passou por aqui',
+  kicker: 'O que as clientes dizem',
+  title: 'Quem já fez',
   emptyTitle: 'Espaço reservado para avaliações reais',
   emptyDescription:
     'Este espaço será preenchido apenas com relatos verdadeiros de clientes atendidas por mim.',
 } as const;
 
 export const BOOKING_SECTION_CONTENT = {
-  kicker: '04 — Agendamento',
-  title: 'Escolha seu dia',
-  description: 'Selecione uma vaga livre e informe seu endereço.',
-  paymentNotice: `Acerto no dia · ${PRIMARY_PRICE_LABEL} (Pix ou dinheiro).`,
-  pendingNotice:
-    'Confirmo rapidinho com você assim que checo a distância até o seu bairro.',
-  ctaLabel: 'Confirmar com a Julia',
+  kicker: 'Agenda',
+  title: 'Marque seu horário',
+  description: 'Escolha o dia e a hora e me diga onde você mora. É rápido.',
+  paymentNotice: `Você paga no dia: ${PRIMARY_PRICE_LABEL}, no Pix ou em dinheiro.`,
+  pendingNotice: 'Depois de enviar, a gente combina tudo pelo WhatsApp.',
+  ctaLabel: 'Enviar pedido',
+  areaHeading: 'Antes de marcar',
 } as const;
 
 export const CERTIFICATE_CONTENT = {
-  shortLabel: 'Curso de Estética · 200h (2026)',
-  actionLabel: 'Ver certificado',
-  modalTitle: 'Certificado de Conclusão',
+  shortLabel: 'Curso de estética de 200 horas (2026)',
+  actionLabel: 'Ver meu certificado',
+  modalKicker: 'Certificado',
+  modalTitle: 'Certificado de conclusão',
   studentName: 'Julia Ap. Melo Sbampato',
   course: 'Curso de Estética',
-  workload: '200 horas de formação',
+  workload: '200 horas',
   year: '2026',
   issuer: 'Movimento Organizacional, Vencer, Educar e Realizar',
   project: 'Projeto “Centro Popular de Qualificação Parque Santa Madalena” (Programa Manuel Querino)',
@@ -121,49 +150,30 @@ export const CERTIFICATE_CONTENT = {
 } as const;
 
 export const FAQ_CONTENT = {
-  kicker: '05 — Dúvidas rápidas',
-  title: 'Dúvidas rápidas',
-  items: [
-    {
-      id: 'confirmacao',
-      question: 'O horário já fica fechado ao enviar?',
-      answer:
-        'Eu respondo logo em seguida confirmando a visita ao seu bairro.',
-    },
-    {
-      id: 'regiao',
-      question: 'Tem taxa de deslocamento?',
-      answer:
-        'Depende do bairro — me diga onde você está que aviso na hora.',
-    },
-    {
-      id: 'remarcacao',
-      question: 'E se eu precisar remarcar?',
-      answer:
-        'Tudo bem. Avise antes e escolhemos outra data com calma.',
-    },
-  ],
+  kicker: 'Dúvidas',
+  title: 'Perguntas que sempre me fazem',
+  askLabel: 'Perguntar no WhatsApp',
 } as const;
 
 export const PRIVACY_POLICY_CONTENT = {
-  title: 'Política de Privacidade · JULIA BEAUTY',
-  updatedAt: 'Atendimento autônomo (pessoa física · sem CNPJ no momento)',
+  title: 'Política de privacidade',
+  updatedAt: 'Atualizada em 27 de dezembro de 2026',
   sections: [
     {
-      heading: '1. Responsável e canal oficial',
-      body: `Os atendimentos da JULIA BEAUTY são feitos por ${SITE_CONFIG.professional.name} (pessoa física, sem CNPJ no momento). Dúvidas sobre seus dados: ${SITE_CONFIG.contact.whatsappDisplay}.`,
+      heading: '1. Quem cuida dos seus dados',
+      body: `Quem cuida dos seus dados é ${SITE_CONFIG.professional.name}, da Julia Beauty. Dúvidas sobre seus dados: ${SITE_CONFIG.contact.whatsappDisplay}, no WhatsApp.`,
     },
     {
-      heading: '2. Dados pedidos no agendamento',
-      body: 'Peço apenas nome completo, telefone com DDD, endereço, bairro, complemento (opcional) e observações sobre a pele (opcionais, usadas apenas com sua autorização específica — LGPD, art. 11).',
+      heading: '2. O que eu peço no agendamento',
+      body: 'Só o nome, o telefone com DDD, o endereço, o bairro, o complemento (se quiser) e, se você quiser contar, como está a sua pele. A informação sobre a pele é de saúde e só uso com a sua autorização separada (LGPD, art. 11).',
     },
     {
-      heading: '3. Para que servem',
-      body: 'Uso esses dados apenas para confirmar se consigo atender no horário, ir até o seu endereço e me preparar para a sua pele. Ao enviar o resumo, a mensagem também passa pelo WhatsApp.',
+      heading: '3. Para que eu uso',
+      body: 'Só para confirmar se consigo te atender no horário, chegar até o seu endereço e me preparar para a sua pele. Quando você me manda o resumo, a mensagem passa pelo WhatsApp.',
     },
     {
-      heading: '4. Segurança e exclusão',
-      body: 'Os pedidos ficam protegidos por senha e visíveis só para mim na minha agenda interna — nada pessoal aparece no site público. Você pode pedir para corrigir ou apagar seus dados quando quiser pelo WhatsApp oficial.',
+      heading: '4. Segurança e como apagar',
+      body: 'Os pedidos ficam guardados numa agenda que só eu acesso, com login. Nada pessoal aparece no site. Você pode pedir para corrigir ou apagar seus dados quando quiser, pelo WhatsApp.',
     },
   ],
 } as const;

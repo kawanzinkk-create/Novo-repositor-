@@ -1,144 +1,112 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { REAL_MEDIA } from '../../config/siteConfig';
+import { formatNeighborhoodList, JULIA_INFO } from '../../config/juliaInfo';
 import { HERO_CONTENT } from '../../data/content';
 import { buildDirectContactWhatsAppUrl } from '../../services/whatsapp';
 import { StudioSettings, Treatment } from '../../types';
 import { formatCurrencyBRL } from '../../utils/formatters';
-import { ButterflyMark } from '../ButterflyMark';
 import { ATELIER_EASE } from '../MotionPrimitives';
 
 interface HeroSectionProps {
   settings: StudioSettings;
   primaryTreatment?: Treatment;
   onStartBooking: () => void;
-  onScrollDown?: () => void;
+}
+
+/** Frase de onde ela atende. Só cita bairros ou região depois que a Julia confirmar. */
+function buildAreaLine(): string {
+  if (JULIA_INFO.neighborhoods.length > 0) {
+    return `Atendo em ${formatNeighborhoodList(JULIA_INFO.neighborhoods)}`;
+  }
+  if (JULIA_INFO.region.trim()) return `Atendo na ${JULIA_INFO.region.trim()}`;
+  return 'Atendo na casa da cliente, em São Paulo';
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   settings,
   primaryTreatment,
   onStartBooking,
-  onScrollDown,
 }) => {
   const durationMinutes = primaryTreatment?.durationMinutes ?? 60;
   const price = primaryTreatment?.price ?? 70;
+  const durationLabel = durationMinutes === 60 ? '1 hora' : `${durationMinutes} minutos`;
 
   return (
     <section
       id="inicio"
-      className="relative bg-[#111111] text-[#FFFFFF] min-h-[100svh] pt-14 flex flex-col justify-between overflow-x-clip"
+      className="relative bg-[#111111] text-[#FFFFFF] pt-14 overflow-x-clip"
     >
-      {/* Subtle top hairline coordinate bar */}
-      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 sm:pt-8 flex items-center justify-between gap-4 text-[11px] font-medium tracking-[0.18em] uppercase text-[#D4D4D4]">
-        <span className="inline-flex items-center gap-2">
-          <ButterflyMark className="w-3.5 h-3.5 text-[#D4B47A]" />
-          <span>São Paulo</span>
-        </span>
-        <span className="h-px flex-1 max-w-[180px] bg-white/15 hidden md:block" aria-hidden="true" />
-        <span className="hidden sm:inline tabular-nums">Atendimento individual</span>
-      </div>
-
-      {/* Flagship asymmetric cover split */}
-      <div className="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-8 pb-12 sm:pt-16 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: ATELIER_EASE }}
-          className="lg:col-span-6 space-y-6 sm:space-y-7 text-center lg:text-left"
+          className="lg:col-span-7"
         >
-          <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#D4B47A]">
-            {HERO_CONTENT.eyebrow} · {settings.professionalName}
+          <p className="text-[12px] font-semibold tracking-[0.12em] uppercase text-[#D4B47A]">
+            {HERO_CONTENT.eyebrow}
           </p>
 
-          <h1 className="font-display text-[clamp(2.85rem,7.2vw,5.6rem)] leading-[0.96] tracking-[-0.02em] font-medium text-[#FFFFFF]">
-            Limpeza de Pele{' '}
-            <span className="italic font-medium text-[#E7D8B8] block sm:inline">Completa</span>
+          <h1 className="mt-3 font-display text-[40px] sm:text-[56px] lg:text-[72px] leading-[1.1] tracking-[-0.015em] font-medium text-[#FFFFFF]">
+            {HERO_CONTENT.title}{' '}
+            <span className="italic text-[#E7D8B8]">{HERO_CONTENT.titleAccent}</span>
           </h1>
 
-          <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 py-4 border-t border-b border-white/15 text-[13px] sm:text-[14px] tabular-nums">
-            <span className="font-semibold text-[#FFFFFF] text-[18px] sm:text-[19px]">
-              {formatCurrencyBRL(price)}
-            </span>
-            <span aria-hidden="true" className="text-white/25">/</span>
-            <span className="text-[#D4D4D4]">{durationMinutes} minutos</span>
-            <span aria-hidden="true" className="text-white/25">/</span>
-            <span className="text-[#E7D8B8]">Sem sinal · Pix ou dinheiro</span>
-          </div>
+          <p className="mt-5 text-[17px] sm:text-[18px] text-[#FFFFFF] tabular-nums">
+            <span className="font-semibold text-[22px] sm:text-[24px]">{formatCurrencyBRL(price)}</span>
+            <span className="mx-2 text-white/40" aria-hidden="true">·</span>
+            <span>{durationLabel}</span>
+          </p>
+          <p className="mt-1 text-[15px] sm:text-[16px] text-[#E7D8B8]">{HERO_CONTENT.payLine}</p>
 
-          <p className="text-[14px] sm:text-[15px] leading-[1.75] text-[#D4D4D4] max-w-[44ch] mx-auto lg:mx-0">
-            {HERO_CONTENT.description}
+          <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.6] text-[#D4D4D4] max-w-[46ch]">
+            {HERO_CONTENT.description} {HERO_CONTENT.homeNeeds}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-6 sm:gap-8 pt-2">
+          <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
             <button
               type="button"
               onClick={onStartBooking}
-              className="min-h-[48px] px-8 bg-[#FFFFFF] text-[#111111] text-[11px] font-medium tracking-[0.18em] uppercase rounded-none inline-flex items-center gap-2.5 hover:bg-[#E7D8B8] transition-colors cursor-pointer"
+              className="min-h-[52px] px-8 bg-[#FFFFFF] text-[#111111] text-[16px] font-semibold inline-flex items-center justify-center hover:bg-[#E7D8B8] transition-colors cursor-pointer"
             >
-              <span>{HERO_CONTENT.primaryCta}</span>
-              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.4} aria-hidden="true" />
+              {HERO_CONTENT.primaryCta}
             </button>
-
             <a
               href={buildDirectContactWhatsAppUrl(settings)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center min-h-[44px] py-2 text-[12px] font-medium tracking-[0.14em] uppercase text-[#FFFFFF] underline underline-offset-6 decoration-white/60 hover:text-[#E7D8B8] hover:decoration-[#E7D8B8] transition-colors"
+              className="min-h-[48px] inline-flex items-center justify-center text-[15px] font-medium text-[#FFFFFF] underline underline-offset-4 decoration-white/60 hover:text-[#E7D8B8] hover:decoration-[#E7D8B8] transition-colors"
             >
               {HERO_CONTENT.secondaryCta}
             </a>
           </div>
+
+          <p className="mt-6 inline-flex items-start gap-2 text-[14px] text-[#D4D4D4]">
+            <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#D4B47A]" strokeWidth={1.6} aria-hidden="true" />
+            <span>{buildAreaLine()}</span>
+          </p>
         </motion.div>
 
-        <motion.div
+        <motion.figure
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.12, ease: ATELIER_EASE }}
-          className="lg:col-span-6 flex justify-center lg:justify-end"
+          className="lg:col-span-5 w-full max-w-[420px] mx-auto lg:mx-0 lg:justify-self-end"
         >
-          <figure className="w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[460px] space-y-3">
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#1B1B1B] border border-white/15">
-              <img
-                src={REAL_MEDIA.finishedSkin}
-                alt="Registro real sem filtro de pele finalizada após limpeza facial feita por Julia Sbampato"
-                width={1200}
-                height={1600}
-                fetchPriority="high"
-                className="w-full h-full object-cover object-center"
-              />
-            </div>
-            <figcaption className="flex items-center justify-between gap-3 text-[11px] font-medium tracking-[0.12em] uppercase text-[#D4D4D4]">
-              <span>{HERO_CONTENT.photoCaption}</span>
-              <button
-                type="button"
-                onClick={() => onScrollDown?.()}
-                className="text-[#E7D8B8] underline underline-offset-4 hover:text-[#FFFFFF] transition-colors cursor-pointer"
-              >
-                {HERO_CONTENT.photoLinkLabel}
-              </button>
-            </figcaption>
-          </figure>
-        </motion.div>
-      </div>
-
-      {/* Minimal vertical scroll cue anchoring transition to light results band */}
-      <div className="w-full pb-6 sm:pb-8 flex justify-center">
-        <button
-          type="button"
-          onClick={() => onScrollDown?.()}
-          aria-label="Rolar para baixo"
-          className="flex flex-col items-center gap-2.5 text-[11px] font-medium tracking-[0.18em] uppercase text-[#D4D4D4] hover:text-[#FFFFFF] transition-colors cursor-pointer min-h-[44px]"
-        >
-          <span>Rolar para baixo</span>
-          <span
-            aria-hidden="true"
-            className="relative block w-px h-9 bg-white/20 overflow-hidden"
-          >
-            <span className="absolute inset-0 bg-[#E7D8B8] jb-scroll-pulse" />
-          </span>
-        </button>
+          <div className="relative aspect-[4/3] lg:aspect-[4/5] w-full overflow-hidden bg-[#1B1B1B] border border-white/15">
+            <img
+              src={REAL_MEDIA.finishedSkin}
+              alt="Foto real, sem filtro, da pele de uma cliente logo depois da limpeza feita pela Julia"
+              width={1200}
+              height={1600}
+              fetchPriority="high"
+              className="w-full h-full object-cover object-[center_40%]"
+            />
+          </div>
+          <figcaption className="mt-2 text-[13px] text-[#D4D4D4]">{HERO_CONTENT.photoCaption}</figcaption>
+        </motion.figure>
       </div>
     </section>
   );

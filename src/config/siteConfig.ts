@@ -57,12 +57,12 @@ export const SITE_CONFIG = {
   brand: {
     name: 'JULIA BEAUTY',
     displayName: 'Julia Beauty',
-    tagline: 'Cuidado facial acolhedor na sua casa em São Paulo, feito com calma por Julia Sbampato.',
+    tagline: 'Limpeza de pele completa na sua casa, com Julia Sbampato.',
     logoSymbol: 'butterfly' as const,
   },
   professional: {
     name: 'Julia Sbampato',
-    role: 'Esteticista Facial',
+    role: 'Esteticista facial',
     modality: 'Atendimento a domicílio',
     portraitUrl: REAL_MEDIA.portrait,
   },
@@ -70,12 +70,12 @@ export const SITE_CONFIG = {
     whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || PUBLIC_SITE.whatsappNumber,
     whatsappDisplay: '(11) 96637-8008',
     instagramHandle: (import.meta.env.VITE_INSTAGRAM_HANDLE as string | undefined) || PUBLIC_SITE.instagramHandle,
-    serviceArea: 'São Paulo · Atendo no conforto da sua casa',
-    homeCareNote: 'Levo tudo o que precisa com material higienizado para você só relaxar.',
+    serviceArea: 'Atendo na casa da cliente, em São Paulo',
+    homeCareNote: 'Levo todo o material. Você só precisa de um lugar para deitar e uma tomada.',
   },
   primaryOffer: {
     id: 'limpeza-completa',
-    name: 'Limpeza de Pele Completa',
+    name: 'Limpeza de pele completa',
     price: 70,
     durationMinutes: 60,
     currency: 'BRL',
@@ -99,8 +99,8 @@ export const SITE_CONFIG = {
     minLeadMinutesToday: 30,
   },
   seo: {
-    title: 'JULIA BEAUTY · Limpeza de Pele a Domicílio em São Paulo',
+    title: 'Julia Beauty · Limpeza de pele na sua casa, em São Paulo',
     description:
-      'Limpeza de pele completa no conforto da sua casa em São Paulo com Julia Sbampato. Seis etapas delicadas, sem sinal — pague no dia em Pix ou dinheiro.',
+      'Limpeza de pele completa na sua casa, em São Paulo, com Julia Sbampato. R$ 70, e você só paga no dia, no Pix ou em dinheiro.',
   },
 } as const;

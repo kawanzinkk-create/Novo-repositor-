@@ -1,47 +1,116 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, MessageCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
+import { formatNeighborhoodList, JULIA_INFO } from '../../config/juliaInfo';
+import { SITE_CONFIG } from '../../config/siteConfig';
 import { FAQ_CONTENT } from '../../data/content';
 import { StudioSettings } from '../../types';
+import { formatCurrencyBRL } from '../../utils/formatters';
+import { SECTION_PADDING, SectionHeading } from '../Layout/SectionHeading';
+import { WhatsAppButton } from '../Layout/WhatsAppButton';
 import { ATELIER_EASE } from '../MotionPrimitives';
 
 interface FaqSectionProps {
   settings: StudioSettings;
 }
 
+interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+/**
+ * Perguntas reais, com resposta que começa com sim ou não.
+ * As respostas que dependem da Julia vêm de src/config/juliaInfo.ts:
+ * enquanto o campo estiver vazio, a resposta fica genérica e honesta,
+ * ou a pergunta nem aparece.
+ */
+function buildFaqItems(): FaqItem[] {
+  const price = formatCurrencyBRL(SITE_CONFIG.primaryOffer.price);
+  const neighborhoods = formatNeighborhoodList(JULIA_INFO.neighborhoods);
+  const reply = JULIA_INFO.replyTime.trim();
+  const notice = JULIA_INFO.rescheduleNotice.trim();
+
+  const items: FaqItem[] = [
+    {
+      id: 'confirmacao',
+      question: 'O horário já fica marcado quando eu envio?',
+      answer: `Ainda não. O horário fica guardado para você e fecha quando eu te respondo no WhatsApp confirmando.${
+        reply ? ` Eu costumo responder ${reply}.` : ''
+      }`,
+    },
+    {
+      id: 'bairros',
+      question: 'Quais bairros você atende?',
+      answer: neighborhoods
+        ? `Atendo em ${neighborhoods}. Mora perto, mas em outro bairro? Me chama no WhatsApp que eu vejo.`
+        : 'Me fala seu bairro no WhatsApp que eu confirmo na hora se consigo ir até você.',
+    },
+    {
+      id: 'taxa',
+      question: 'Tem taxa de deslocamento?',
+      answer:
+        JULIA_INFO.travelFee.trim() ||
+        'Depende da distância. Me fala seu bairro que eu te digo antes de você marcar, sem surpresa no dia.',
+    },
+    {
+      id: 'pagamento',
+      question: 'Como eu pago? Aceita cartão?',
+      answer: `Você paga ${price} no dia do atendimento, no Pix ou em dinheiro. Não precisa pagar nada antes.`,
+    },
+    {
+      id: 'dor',
+      question: 'Dói?',
+      answer:
+        'Na hora de tirar os cravos pode incomodar um pouco. Eu vou devagar e paro sempre que você pedir.',
+    },
+    {
+      id: 'vermelhidao',
+      question: 'A pele fica vermelha depois?',
+      answer:
+        'Pode ficar um pouco vermelha logo depois de tirar os cravos. É normal e passa. Se tiver um compromisso importante, evite marcar em cima da hora.',
+    },
+    {
+      id: 'casa',
+      question: 'O que eu preciso ter em casa?',
+      answer: 'Só um lugar para você deitar, como uma cama ou um sofá, e uma tomada perto. O resto eu levo.',
+    },
+    {
+      id: 'remarcacao',
+      question: 'E se eu precisar remarcar ou cancelar?',
+      answer: notice
+        ? `Sem problema. Me avisa com pelo menos ${notice} de antecedência e a gente escolhe outro dia.`
+        : 'Sem problema. Me avisa pelo WhatsApp o quanto antes e a gente escolhe outro dia.',
+    },
+  ];
+
+  if (JULIA_INFO.lateRule.trim()) {
+    items.push({ id: 'atraso', question: 'E se alguém atrasar?', answer: JULIA_INFO.lateRule.trim() });
+  }
+
+  JULIA_INFO.extraFaq
+    .filter((item) => item.answer.trim().length > 0)
+    .forEach((item) => items.push({ id: item.id, question: item.question, answer: item.answer.trim() }));
+
+  return items;
+}
+
 export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
   const [openId, setOpenId] = useState<string | null>(null);
+  const items = buildFaqItems();
 
-  const checkNeighborhoodUrl = `https://wa.me/${settings.whatsappNumber.replace(
-    /\D/g,
-    ''
-  )}?text=${encodeURIComponent(
-    'Olá, Julia! Gostaria de confirmar se você atende no meu bairro.'
+  const askUrl = `https://wa.me/${settings.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
+    'Oi, Julia! Vi seu site e queria tirar uma dúvida.'
   )}`;
 
   return (
-    <section
-      id="duvidas"
-      className="scroll-mt-14 py-12 sm:py-14 bg-[#F4F2EE] text-[#111111] border-t border-[#D8D3CA]"
-    >
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 className="font-display text-[1.4rem] sm:text-[1.6rem] font-medium text-[#111111] leading-tight">
-            {FAQ_CONTENT.title}
-          </h2>
-          <a
-            href={checkNeighborhoodUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="jb-editorial-link min-h-[40px] py-1 shrink-0"
-          >
-            <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.4} aria-hidden="true" />
-            <span>Consultar meu bairro</span>
-          </a>
-        </div>
+    <section id="duvidas" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#F4F2EE] text-[#111111]`}>
+      <div className="max-w-3xl mx-auto px-5 sm:px-8">
+        <SectionHeading kicker={FAQ_CONTENT.kicker} title={FAQ_CONTENT.title} />
 
-        <div className="divide-y divide-[#D8D3CA] border-t border-b border-[#D8D3CA]">
-          {FAQ_CONTENT.items.map((item) => {
+        <div className="mt-6 sm:mt-10 divide-y divide-[#D8D3CA] border-t border-b border-[#D8D3CA]">
+          {items.map((item) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
             return (
@@ -52,9 +121,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenId(isOpen ? null : item.id)}
-                    className="w-full py-3.5 sm:py-4 flex items-center justify-between gap-4 text-left cursor-pointer group"
+                    className="w-full min-h-[56px] py-3 flex items-center justify-between gap-4 text-left cursor-pointer group"
                   >
-                    <span className="font-sans text-[13px] font-medium text-[#111111] group-hover:text-[#7A5B24] transition-colors leading-snug">
+                    <span className="font-sans text-[16px] sm:text-[17px] font-semibold text-[#111111] group-hover:text-[#7A5B24] transition-colors leading-snug">
                       {item.question}
                     </span>
                     <motion.span
@@ -62,7 +131,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
                       transition={{ duration: 0.2, ease: ATELIER_EASE }}
                       className="text-[#111111] shrink-0"
                     >
-                      <ChevronDown className="w-4 h-4" strokeWidth={1.4} aria-hidden="true" />
+                      <ChevronDown className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
                     </motion.span>
                   </button>
                 </h3>
@@ -76,15 +145,18 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
                       transition={{ duration: 0.22, ease: ATELIER_EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-4 pr-6 text-[13px] leading-[1.65] text-[#5C5C5C]">
-                        {item.answer}
-                      </p>
+                      <p className="pb-4 pr-8 text-[16px] leading-[1.6] text-[#5C5C5C]">{item.answer}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+          <p className="text-[16px] text-[#111111]">Ficou alguma dúvida?</p>
+          <WhatsAppButton href={askUrl}>{FAQ_CONTENT.askLabel}</WhatsAppButton>
         </div>
       </div>
     </section>

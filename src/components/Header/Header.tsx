@@ -10,19 +10,19 @@ interface HeaderProps {
   onOpenOwnerPanel?: () => void;
 }
 
+/** Mesmos nomes que aparecem nas etiquetas das seções. */
 const MENU_ITEMS = [
-  { id: 'resultados', label: 'Antes e depois', num: '01' },
-  { id: 'tratamentos', label: 'O que está incluso', num: '02' },
-  { id: 'sobre', label: 'Sobre a Julia', num: '03' },
-  { id: 'agendamento', label: 'Agendamento', num: '04' },
-  { id: 'duvidas', label: 'Dúvidas rápidas', num: '05' },
+  { id: 'resultados', label: 'Antes e depois' },
+  { id: 'tratamentos', label: 'Como é a limpeza' },
+  { id: 'sobre', label: 'Quem é a Julia' },
+  { id: 'agendamento', label: 'Marcar horário' },
+  { id: 'duvidas', label: 'Dúvidas' },
 ] as const;
 
 export const Header: React.FC<HeaderProps> = ({
   studioName,
   heroDark = false,
   onNavigateSection,
-  onOpenOwnerPanel,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -115,16 +115,16 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleLinkClick('agendamento')}
-              className={`hidden sm:inline-flex text-[11px] font-medium tracking-[0.18em] uppercase underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`hidden sm:inline-flex text-[14px] font-semibold underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isDarkSurface ? 'hover:text-[#E7D8B8]' : 'hover:text-[#7A5B24]'
               }`}
             >
-              Agendar
+              Marcar horário
             </button>
             <button
               type="button"
               onClick={() => handleLinkClick('agendamento')}
-              aria-label="Ir para agendamento"
+              aria-label="Marcar horário"
               className={`sm:hidden min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center transition-colors cursor-pointer ${
                 isDarkSurface ? 'hover:text-[#E7D8B8]' : 'hover:text-[#7A5B24]'
               }`}
@@ -148,7 +148,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </header>
 
-      {/* Slide-Over Drawer with 5 concise destinations */}
+      {/* Menu lateral */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -193,11 +193,8 @@ export const Header: React.FC<HeaderProps> = ({
                           e.preventDefault();
                           handleLinkClick(item.id);
                         }}
-                        className="flex items-baseline gap-4 py-5 text-[13px] font-medium tracking-[0.14em] uppercase text-[#111111] hover:text-[#7A5B24] transition-colors"
+                        className="flex items-center min-h-[56px] py-3 text-[17px] font-medium text-[#111111] hover:text-[#7A5B24] transition-colors"
                       >
-                        <span className="text-[11px] text-[#7A5B24] tabular-nums shrink-0">
-                          {item.num}
-                        </span>
                         <span>{item.label}</span>
                       </a>
                     </li>
@@ -205,22 +202,8 @@ export const Header: React.FC<HeaderProps> = ({
                 </ul>
               </div>
 
-              <div className="pt-8 border-t border-[#E5E5E5] space-y-4">
-                <p className="text-[11px] tracking-[0.06em] text-[#5C5C5C]">
-                  Estética facial a domicílio · São Paulo
-                </p>
-                {onOpenOwnerPanel && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      onOpenOwnerPanel();
-                    }}
-                    className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#5C5C5C] hover:text-[#111111] underline underline-offset-4 cursor-pointer"
-                  >
-                    Área profissional
-                  </button>
-                )}
+              <div className="pt-6 border-t border-[#E5E5E5]">
+                <p className="text-[14px] text-[#5C5C5C]">Limpeza de pele na sua casa, em São Paulo</p>
               </div>
             </motion.nav>
           </motion.div>

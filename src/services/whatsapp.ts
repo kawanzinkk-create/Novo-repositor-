@@ -5,6 +5,7 @@ import {
   sanitizeWhatsAppDigits,
 } from '../utils/formatters';
 
+/** Mensagem que a cliente manda para a Julia depois de fazer o pedido no site. */
 export function buildConfirmationMessage(
   settings: StudioSettings,
   appointment: Appointment
@@ -12,35 +13,32 @@ export function buildConfirmationMessage(
   const addressParts = [
     appointment.clientAddress?.trim(),
     appointment.clientComplement?.trim(),
-    appointment.clientNeighborhood?.trim() ? `Bairro: ${appointment.clientNeighborhood.trim()}` : '',
+    appointment.clientNeighborhood?.trim(),
   ].filter(Boolean);
 
   const lines = [
-    `Olá, ${settings.professionalName}! Gostaria de solicitar um agendamento pela *${settings.studioName}*.`,
+    `Oi, ${firstName(settings.professionalName)}! Fiz um pedido pelo seu site.`,
     '',
-    `*Código da solicitação:* ${appointment.code}`,
-    `*Procedimento:* ${appointment.treatmentName}`,
-    `*Duração estimada:* ${appointment.treatmentDuration} minutos`,
-    `*Valor:* ${formatCurrencyBRL(appointment.treatmentPrice)} (Pix ou dinheiro, somente no dia do atendimento)`,
-    `*Data desejada:* ${formatDateReadable(appointment.date)}`,
-    `*Horário desejado:* ${appointment.time}`,
-    `*Nome:* ${appointment.clientName}`,
-    `*WhatsApp:* ${appointment.clientPhone}`,
+    `*${appointment.treatmentName}* (${formatCurrencyBRL(appointment.treatmentPrice)})`,
+    `Dia: ${formatDateReadable(appointment.date)}, às ${appointment.time}`,
+    `Nome: ${appointment.clientName}`,
+    `WhatsApp: ${appointment.clientPhone}`,
   ];
 
   if (addressParts.length > 0) {
-    lines.push(`*Endereço (domicílio):* ${addressParts.join(' · ')}`);
+    lines.push(`Endereço: ${addressParts.join(', ')}`);
   }
 
   if (appointment.skinNotes.trim()) {
-    lines.push(`*Observação sobre a pele:* ${appointment.skinNotes.trim()}`);
+    lines.push(`Sobre minha pele: ${appointment.skinNotes.trim()}`);
   }
 
-  lines.push(
-    '',
-    'Fico no aguardo da sua confirmação de disponibilidade. Muito obrigada!'
-  );
+  lines.push(`Pedido nº ${appointment.code}`, '', 'Você consegue vir nesse horário?');
   return lines.join('\n');
+}
+
+function firstName(fullName: string): string {
+  return fullName.trim().split(/\s+/)[0] || fullName;
 }
 
 export function buildClientToStudioWhatsAppUrl(
@@ -55,17 +53,23 @@ export function buildClientToStudioWhatsAppUrl(
   return `https://wa.me/${targetDigits}?text=${text}`;
 }
 
+/** Mensagem que a Julia manda confirmando o horário (botão do painel). */
 export function buildStudioToClientWhatsAppUrl(
   settings: StudioSettings,
   appointment: Appointment
 ): string {
   const clientDigits = sanitizeWhatsAppDigits(appointment.clientPhone);
+  const address = [appointment.clientAddress?.trim(), appointment.clientComplement?.trim()]
+    .filter(Boolean)
+    .join(', ');
   const message = [
-    `Olá, ${appointment.clientName}! Aqui é ${settings.professionalName}, da *${settings.studioName}*.`,
+    `Oi, ${firstName(appointment.clientName)}! Aqui é a ${firstName(settings.professionalName)}.`,
     '',
-    `Estou entrando em contato sobre a sua solicitação (${appointment.code}) de *${appointment.treatmentName}* para *${formatDateReadable(appointment.date)}*, às *${appointment.time}*.`,
+    `Tá confirmado: ${appointment.treatmentName.toLowerCase()} para ${formatDateReadable(appointment.date).toLowerCase()}, às ${appointment.time}${address ? `, aí na ${address}` : ''}.`,
     '',
-    'Seu horário está confirmado! Se precisar de alguma orientação antes do atendimento, é só me responder por aqui.',
+    `Só deixa separado um lugar para você deitar e uma tomada perto. O pagamento é no dia, no Pix ou em dinheiro (${formatCurrencyBRL(appointment.treatmentPrice)}).`,
+    '',
+    'Qualquer coisa é só me chamar por aqui!',
   ].join('\n');
 
   return `https://wa.me/${clientDigits}?text=${encodeURIComponent(message)}`;
@@ -74,7 +78,7 @@ export function buildStudioToClientWhatsAppUrl(
 export function buildDirectContactWhatsAppUrl(settings: StudioSettings): string {
   const targetDigits = sanitizeWhatsAppDigits(settings.whatsappNumber);
   const text = encodeURIComponent(
-    `Olá, ${settings.professionalName}! Visitei o site da ${settings.studioName} e gostaria de tirar uma dúvida sobre o atendimento facial a domicílio.`
+    `Oi, ${firstName(settings.professionalName)}! Vi seu site e queria tirar uma dúvida.`
   );
   return targetDigits ? `https://wa.me/${targetDigits}?text=${text}` : `https://wa.me/?text=${text}`;
 }
