@@ -29,7 +29,7 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial })
         </p>
       </div>
 
-      <div className="pt-4 border-t border-[#F4F2EE] flex items-center justify-between gap-3 text-xs text-[#5C5C5C]">
+      <div className="pt-4 border-t border-[#F4F2EE] flex items-center justify-between gap-3 text-[14px] text-[#5C5C5C]">
         <span className="font-semibold text-[#111111]">{testimonial.clientName}</span>
         {testimonial.dateLabel && <span className="tabular-nums">{testimonial.dateLabel}</span>}
       </div>

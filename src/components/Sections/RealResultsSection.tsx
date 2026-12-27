@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Maximize2, MoveHorizontal, X } from 'lucide-react';
+import { MoveHorizontal, X } from 'lucide-react';
 import { REAL_MEDIA } from '../../config/siteConfig';
 import { REAL_RESULTS_CONTENT } from '../../data/content';
 import { ATELIER_EASE, EditorialReveal } from '../MotionPrimitives';
+import { SECTION_PADDING, SectionHeading } from '../Layout/SectionHeading';
 
 interface RealResultsSectionProps {
-  onNextSection: () => void;
+  onStartBooking: () => void;
 }
 
 interface LightboxEntry {
@@ -24,7 +25,7 @@ const SAME_CLIENT_BEFORE: LightboxEntry = {
   id: 'par-antes',
   eyebrow: 'Antes',
   label: 'Antes da sessão',
-  caption: 'Poros mais carregados e cravos visíveis no nariz.',
+  caption: 'Cravos aparecendo no nariz, antes da limpeza.',
   src: REAL_MEDIA.pairBefore,
   alt: 'Antes da limpeza facial da mesma cliente, mostrando cravos e poros carregados no nariz',
   width: 1200,
@@ -35,30 +36,19 @@ const SAME_CLIENT_AFTER: LightboxEntry = {
   id: 'par-depois',
   eyebrow: 'Depois',
   label: 'Depois da sessão',
-  caption: 'Poros livres, textura lisa e pele mais uniforme.',
+  caption: 'Nariz limpo e pele mais lisa, logo depois da limpeza.',
   src: REAL_MEDIA.pairAfter,
   alt: 'Depois da limpeza facial da mesma cliente, mostrando nariz mais limpo e pele mais uniforme',
   width: 1324,
   height: 1600,
 };
 
-const FINISHED_ITEM: LightboxEntry = {
-  id: 'finalizacao',
-  eyebrow: 'Pele finalizada',
-  label: 'Rosto calmo após a máscara',
-  caption: 'Foto tirada logo ao terminar a sessão, já com a pele hidratada e descansada.',
-  src: REAL_MEDIA.finishedSkin,
-  alt: 'Pele finalizada após limpeza facial a domicílio',
-  width: 1200,
-  height: 1600,
-};
-
 const INDIVIDUAL_ITEMS: readonly LightboxEntry[] = [
   {
     id: 'avaliacao',
-    eyebrow: 'Atendimento individual',
-    label: 'Pele pronta para renovar',
-    caption: 'Cravos acumulados e textura mais irregular antes de começar o preparo.',
+    eyebrow: 'Outro atendimento',
+    label: 'Antes de começar',
+    caption: 'Cravos acumulados e pele mais áspera, antes da limpeza.',
     src: REAL_MEDIA.beforeCleanse,
     alt: 'Avaliação inicial da pele com cravos visíveis',
     width: 1200,
@@ -66,9 +56,9 @@ const INDIVIDUAL_ITEMS: readonly LightboxEntry[] = [
   },
   {
     id: 'extracao',
-    eyebrow: 'Atendimento individual',
-    label: 'Cuidado logo após a extração',
-    caption: 'A vermelhidão leve faz parte do processo e logo cede espaço à maciez.',
+    eyebrow: 'Outro atendimento',
+    label: 'Logo depois de tirar os cravos',
+    caption: 'A pele fica um pouco vermelha logo depois de tirar os cravos. É normal e passa.',
     src: REAL_MEDIA.extractionStage,
     alt: 'Limpeza facial logo após a extração',
     width: 1200,
@@ -76,7 +66,7 @@ const INDIVIDUAL_ITEMS: readonly LightboxEntry[] = [
   },
 ];
 
-export const RealResultsSection: React.FC<RealResultsSectionProps> = ({ onNextSection }) => {
+export const RealResultsSection: React.FC<RealResultsSectionProps> = ({ onStartBooking }) => {
   const [sliderPos, setSliderPos] = useState<number>(50);
   const [lightboxItem, setLightboxItem] = useState<LightboxEntry | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -97,31 +87,14 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = ({ onNextSe
   }, [lightboxItem]);
 
   return (
-    <section
-      id="resultados"
-      className="scroll-mt-14 py-20 sm:py-24 bg-[#F4F2EE] text-[#111111]"
-    >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
-        {/* Bold, informative asymmetric intro */}
-        <EditorialReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2.5 max-w-2xl">
-            <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#7A5B24]">
-              {REAL_RESULTS_CONTENT.chapter}
-            </p>
-            <h2 className="font-display text-[clamp(2.2rem,4.6vw,3.5rem)] font-medium text-[#111111] leading-[1.03] tracking-[-0.02em]">
-              Cravos fora. <em className="italic font-medium text-[#7A5B24]">Poros livres.</em>
-            </h2>
-          </div>
-          <p className="text-[14px] leading-[1.7] text-[#5C5C5C] max-w-[36ch]">
-            {REAL_RESULTS_CONTENT.description}
-          </p>
-        </EditorialReveal>
+    <section id="resultados" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#F4F2EE] text-[#111111]`}>
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <SectionHeading kicker={REAL_RESULTS_CONTENT.chapter} title={REAL_RESULTS_CONTENT.title} />
 
-        {/* Scroll-stopping interactive Before & After slider + key visual takeaways */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-7 space-y-3">
-            <div className="relative aspect-[4/5] w-full max-w-[560px] mx-auto lg:mx-0 overflow-hidden bg-[#111111] border border-[#111111]/20 select-none">
-              {/* Base layer: AFTER */}
+        <div className="mt-6 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Comparativo de arrastar */}
+          <div className="lg:col-span-7">
+            <div className="relative aspect-[4/5] w-full max-w-[520px] mx-auto lg:mx-0 overflow-hidden bg-[#111111] border border-[#111111]/20 select-none">
               <img
                 src={SAME_CLIENT_AFTER.src}
                 alt={SAME_CLIENT_AFTER.alt}
@@ -131,8 +104,6 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = ({ onNextSe
                 decoding="async"
                 className="w-full h-full object-cover object-center pointer-events-none"
               />
-
-              {/* Clipped top layer: BEFORE */}
               <div
                 className="absolute inset-0 overflow-hidden pointer-events-none"
                 style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
@@ -147,27 +118,21 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = ({ onNextSe
                   className="w-full h-full object-cover object-center"
                 />
               </div>
-
-              {/* Clean divider handle */}
               <div
                 aria-hidden="true"
                 className="absolute inset-y-0 w-px bg-[#FFFFFF] shadow-[0_0_8px_rgba(0,0,0,0.45)] pointer-events-none"
                 style={{ left: `${sliderPos}%` }}
               >
-                <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-[#111111] text-[#FFFFFF] border border-[#FFFFFF] flex items-center justify-center">
-                  <MoveHorizontal className="w-4 h-4" strokeWidth={1.4} />
+                <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 bg-[#111111] text-[#FFFFFF] border border-[#FFFFFF] flex items-center justify-center">
+                  <MoveHorizontal className="w-4 h-4" strokeWidth={1.6} />
                 </div>
               </div>
-
-              {/* Labels */}
-              <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#FFFFFF]/95 text-[#111111] text-[11px] font-medium tracking-[0.16em] uppercase pointer-events-none">
+              <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#FFFFFF]/95 text-[#111111] text-[13px] font-semibold pointer-events-none">
                 Antes
               </span>
-              <span className="absolute top-3 right-3 px-2.5 py-1 bg-[#111111] text-[#FFFFFF] text-[11px] font-medium tracking-[0.16em] uppercase pointer-events-none">
+              <span className="absolute top-3 right-3 px-2.5 py-1 bg-[#111111] text-[#FFFFFF] text-[13px] font-semibold pointer-events-none">
                 Depois
               </span>
-
-              {/* Accessible native range input driving drag + keyboard */}
               <input
                 type="range"
                 min={0}
@@ -178,109 +143,59 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = ({ onNextSe
                 className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize"
               />
             </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 max-w-[560px] mx-auto lg:mx-0 text-[11px] font-medium tracking-[0.12em] uppercase text-[#5C5C5C]">
-              <span>Arraste a linha para comparar</span>
-              <div className="flex items-center gap-4">
+            <div className="mt-3 max-w-[520px] mx-auto lg:mx-0 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[14px] text-[#5C5C5C]">
+              <span>{REAL_RESULTS_CONTENT.dragHint}</span>
+              <span className="flex items-center gap-4">
                 <button
                   type="button"
                   onClick={() => setLightboxItem(SAME_CLIENT_BEFORE)}
-                  className="text-[#111111] underline underline-offset-4 hover:text-[#7A5B24] cursor-pointer"
+                  className="min-h-[44px] text-[#111111] underline underline-offset-4 hover:text-[#7A5B24] cursor-pointer"
                 >
                   Ampliar antes
                 </button>
                 <button
                   type="button"
                   onClick={() => setLightboxItem(SAME_CLIENT_AFTER)}
-                  className="text-[#111111] underline underline-offset-4 hover:text-[#7A5B24] cursor-pointer"
+                  className="min-h-[44px] text-[#111111] underline underline-offset-4 hover:text-[#7A5B24] cursor-pointer"
                 >
                   Ampliar depois
                 </button>
-              </div>
+              </span>
             </div>
           </div>
 
-          {/* Right: 3 clear scannable impact points */}
-          <EditorialReveal delay={0.08} className="lg:col-span-5 space-y-7">
-            <div className="space-y-2 border-b border-[#D8D3CA] pb-6">
-              <p className="font-display text-[1.45rem] font-medium text-[#111111] leading-snug">
-                Mesma cliente. Sem filtro.
-              </p>
-              <p className="text-[14px] leading-[1.7] text-[#5C5C5C]">
-                {REAL_RESULTS_CONTENT.pairCaption}
-              </p>
-            </div>
+          {/* O que muda */}
+          <EditorialReveal delay={0.08} className="lg:col-span-5">
+            <p className="font-display text-[22px] font-medium text-[#111111] leading-snug">
+              {REAL_RESULTS_CONTENT.sameClient}
+            </p>
+            <p className="mt-2 text-[16px] leading-[1.6] text-[#5C5C5C]">
+              {REAL_RESULTS_CONTENT.pairCaption} {REAL_RESULTS_CONTENT.honestNote}
+            </p>
 
-            <ul className="space-y-5">
-              <li className="flex items-baseline gap-4">
-                <span className="font-display text-xl text-[#7A5B24] tabular-nums shrink-0">01</span>
-                <div>
-                  <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-[#111111]">
-                    Nariz e queixo livres
-                  </p>
-                  <p className="text-[13px] text-[#5C5C5C] leading-relaxed mt-0.5">
-                    Os pontinhos escuros que incomodam no espelho saem com delicadeza.
-                  </p>
-                </div>
-              </li>
-              <li className="flex items-baseline gap-4">
-                <span className="font-display text-xl text-[#7A5B24] tabular-nums shrink-0">02</span>
-                <div>
-                  <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-[#111111]">
-                    Textura uniforme
-                  </p>
-                  <p className="text-[13px] text-[#5C5C5C] leading-relaxed mt-0.5">
-                    A pele perde o aspecto áspero e a maquiagem assenta melhor.
-                  </p>
-                </div>
-              </li>
-              <li className="flex items-baseline gap-4">
-                <span className="font-display text-xl text-[#7A5B24] tabular-nums shrink-0">03</span>
-                <div>
-                  <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-[#111111]">
-                    Brilho controlado
-                  </p>
-                  <p className="text-[13px] text-[#5C5C5C] leading-relaxed mt-0.5">
-                    Equilíbrio natural sem ressecar nem repuxar.
-                  </p>
-                </div>
-              </li>
+            <ul className="mt-6 space-y-4">
+              {REAL_RESULTS_CONTENT.points.map((point) => (
+                <li key={point.title} className="pl-4 border-l-2 border-[#7A5B24]">
+                  <p className="text-[17px] font-semibold text-[#111111]">{point.title}</p>
+                  <p className="mt-0.5 text-[16px] leading-[1.55] text-[#5C5C5C]">{point.text}</p>
+                </li>
+              ))}
             </ul>
 
-            <div className="pt-2 flex flex-wrap items-center gap-6">
-              <button
-                type="button"
-                onClick={onNextSection}
-                className="min-h-[48px] px-7 bg-[#111111] text-[#FFFFFF] text-[11px] font-medium tracking-[0.16em] uppercase rounded-none inline-flex items-center gap-2.5 hover:bg-[#7A5B24] transition-colors cursor-pointer"
-              >
-                <span>{REAL_RESULTS_CONTENT.ctaLabel}</span>
-                <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.4} aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setLightboxItem(FINISHED_ITEM)}
-                className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] uppercase text-[#111111] underline underline-offset-4 hover:text-[#7A5B24] transition-colors cursor-pointer min-h-[44px]"
-              >
-                <Maximize2 className="w-3.5 h-3.5" strokeWidth={1.4} aria-hidden="true" />
-                <span>Ver rosto finalizado</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={onStartBooking}
+              className="mt-7 w-full sm:w-auto min-h-[52px] px-8 bg-[#111111] text-[#FFFFFF] text-[16px] font-semibold inline-flex items-center justify-center hover:bg-[#7A5B24] transition-colors cursor-pointer"
+            >
+              {REAL_RESULTS_CONTENT.ctaLabel}
+            </button>
           </EditorialReveal>
         </div>
 
-        {/* Extra individual records cleanly separated */}
-        <div className="pt-8 border-t border-[#D8D3CA] space-y-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#5C5C5C]">
-              {REAL_RESULTS_CONTENT.otherHeading}
-            </p>
-            <p className="text-[12px] text-[#5C5C5C]">
-              Fotos individuais de outros atendimentos
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        {/* Outras clientes: fileira que arrasta para o lado no celular */}
+        <div className="mt-10 sm:mt-14">
+          <p className="text-[17px] font-semibold text-[#111111]">{REAL_RESULTS_CONTENT.otherHeading}</p>
+          <div className="mt-3 -mx-5 px-5 sm:mx-0 sm:px-0 flex sm:grid sm:grid-cols-2 gap-3 sm:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory">
             {INDIVIDUAL_ITEMS.map((item, idx) => (
               <motion.button
                 key={item.id}
@@ -290,9 +205,9 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = ({ onNextSe
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: idx * 0.05, ease: ATELIER_EASE }}
-                className="text-left group cursor-pointer flex items-center gap-4 p-3 bg-[#FFFFFF] border border-[#D8D3CA] hover:border-[#111111] transition-colors focus-visible:outline-1 focus-visible:outline-[#111111]"
+                className="snap-start shrink-0 w-[78%] sm:w-auto text-left group cursor-pointer flex items-center gap-4 p-3 bg-[#FFFFFF] border border-[#D8D3CA] hover:border-[#111111] transition-colors"
               >
-                <div className="w-24 sm:w-28 aspect-[3/4] shrink-0 overflow-hidden bg-[#F4F2EE] border border-[#E5E5E5]">
+                <div className="w-20 sm:w-24 aspect-[3/4] shrink-0 overflow-hidden bg-[#F4F2EE]">
                   <img
                     src={item.src}
                     alt={item.alt}
@@ -303,14 +218,11 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = ({ onNextSe
                     className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-500 ease-out"
                   />
                 </div>
-
-                <div className="min-w-0 flex-1 space-y-1.5">
-                  <span className="block text-[12px] font-medium tracking-[0.12em] uppercase text-[#111111]">
-                    {item.label}
-                  </span>
-                  <p className="text-[13px] leading-[1.55] text-[#5C5C5C]">{item.caption}</p>
-                  <span className="inline-block pt-1 text-[11px] font-medium tracking-[0.14em] uppercase text-[#7A5B24] underline underline-offset-4">
-                    Ampliar foto
+                <div className="min-w-0 flex-1">
+                  <span className="block text-[15px] font-semibold text-[#111111]">{item.label}</span>
+                  <p className="mt-1 text-[14px] leading-[1.5] text-[#5C5C5C]">{item.caption}</p>
+                  <span className="mt-1.5 inline-block text-[14px] text-[#7A5B24] underline underline-offset-4">
+                    Ver foto
                   </span>
                 </div>
               </motion.button>
@@ -319,7 +231,7 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = ({ onNextSe
         </div>
       </div>
 
-      {/* Sharp lightbox */}
+      {/* Foto ampliada */}
       <AnimatePresence>
         {lightboxItem && (
           <motion.div
@@ -343,7 +255,7 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = ({ onNextSe
             >
               <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#E5E5E5]">
                 <div>
-                  <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#7A5B24] tabular-nums">
+                  <p className="text-[12px] font-semibold tracking-[0.12em] uppercase text-[#7A5B24]">
                     {lightboxItem.eyebrow}
                   </p>
                   <h3 id="result-lightbox-title" className="font-display text-2xl font-medium">
@@ -372,7 +284,7 @@ export const RealResultsSection: React.FC<RealResultsSectionProps> = ({ onNextSe
                 />
               </div>
 
-              <p className="text-[13px] leading-relaxed text-[#5C5C5C]">{lightboxItem.caption}</p>
+              <p className="text-[15px] leading-relaxed text-[#5C5C5C]">{lightboxItem.caption}</p>
             </motion.div>
           </motion.div>
         )}

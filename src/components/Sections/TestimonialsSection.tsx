@@ -3,6 +3,7 @@ import { TESTIMONIALS_CONTENT } from '../../data/content';
 import { Testimonial } from '../../types';
 import { ButterflyMark } from '../ButterflyMark';
 import { TestimonialCard } from '../Cards/TestimonialCard';
+import { SECTION_PADDING, SectionHeading } from '../Layout/SectionHeading';
 
 interface TestimonialsSectionProps {
   testimonials: Testimonial[];
@@ -14,17 +15,10 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testim
   return (
     <section
       id="depoimentos"
-      className="relative overflow-hidden py-20 sm:py-24 bg-[#FFFFFF] text-[#111111]"
+      className={`relative overflow-hidden scroll-mt-14 ${SECTION_PADDING} bg-[#FFFFFF] text-[#111111]`}
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-        <div className="max-w-xl space-y-3">
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#7A5B24]">
-            {TESTIMONIALS_CONTENT.kicker}
-          </p>
-          <h2 className="font-display text-[clamp(1.9rem,3.4vw,2.6rem)] font-medium tracking-[-0.015em] text-[#111111] leading-[1.1]">
-            {TESTIMONIALS_CONTENT.title}
-          </h2>
-        </div>
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-6 sm:space-y-10">
+        <SectionHeading kicker={TESTIMONIALS_CONTENT.kicker} title={TESTIMONIALS_CONTENT.title} />
 
         {visible.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

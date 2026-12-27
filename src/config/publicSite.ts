@@ -18,14 +18,14 @@ export const PUBLIC_SITE = {
 
   businessName: 'JULIA BEAUTY',
   professionalName: 'Julia Sbampato',
-  professionalRole: 'Esteticista Facial',
+  professionalRole: 'Esteticista facial',
   description:
-    'Limpeza de pele completa na sua casa em São Paulo com Julia Sbampato. 6 etapas sem sinal — pague só no dia em Pix ou dinheiro.',
+    'Limpeza de pele completa na sua casa, em São Paulo, com Julia Sbampato. R$ 70, e você só paga no dia, no Pix ou em dinheiro.',
   whatsappNumber: '5511966378008',
   phoneDisplay: '+55-11-96637-8008',
   instagramHandle: '@Juuliabeauty_',
   socialImagePath: '/assets/aistudio/IMG-20261220-WA0013_706d75ee.jpg',
-  mainServiceName: 'Limpeza de Pele Completa',
+  mainServiceName: 'Limpeza de pele completa',
   mainServicePrice: 70,
   city: 'São Paulo',
   stateCode: 'SP',

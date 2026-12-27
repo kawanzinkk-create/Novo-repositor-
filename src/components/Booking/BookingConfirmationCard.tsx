@@ -1,12 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Copy, MessageCircle, RotateCcw } from 'lucide-react';
+import { Copy, RotateCcw } from 'lucide-react';
 import { BOOKING_SECTION_CONTENT } from '../../data/content';
 import { buildClientToStudioWhatsAppUrl } from '../../services/whatsapp';
 import { Appointment, StudioSettings } from '../../types';
 import { formatCurrencyBRL, formatDateReadable } from '../../utils/formatters';
-import { ActionButton } from '../Buttons/ActionButton';
-import { ButterflyMark } from '../ButterflyMark';
+import { WhatsAppButton } from '../Layout/WhatsAppButton';
 import { ATELIER_EASE } from '../MotionPrimitives';
 
 interface BookingConfirmationCardProps {
@@ -18,6 +17,11 @@ interface BookingConfirmationCardProps {
   onResetBooking: () => void;
 }
 
+/**
+ * Tela depois de enviar. É a mais importante do site: o pedido fica salvo,
+ * mas a Julia só fica sabendo na hora se a cliente mandar a mensagem.
+ * Por isso o aviso é direto e o botão é verde, como o WhatsApp.
+ */
 export const BookingConfirmationCard: React.FC<BookingConfirmationCardProps> = ({
   settings,
   submittedRequest,
@@ -26,6 +30,23 @@ export const BookingConfirmationCard: React.FC<BookingConfirmationCardProps> = (
   onCopyConfirmation,
   onResetBooking,
 }) => {
+  const address = [
+    submittedRequest.clientAddress,
+    submittedRequest.clientComplement,
+    submittedRequest.clientNeighborhood,
+  ]
+    .map((part) => part?.trim())
+    .filter(Boolean)
+    .join(', ');
+
+  const rows: { label: string; value: string }[] = [
+    { label: 'Serviço', value: `${submittedRequest.treatmentName} (${submittedRequest.treatmentDuration} min)` },
+    { label: 'Dia e hora', value: `${formatDateReadable(submittedRequest.date)}, às ${submittedRequest.time}` },
+    { label: 'Nome', value: submittedRequest.clientName },
+    ...(address ? [{ label: 'Endereço', value: address }] : []),
+    { label: 'Valor', value: formatCurrencyBRL(submittedRequest.treatmentPrice) },
+  ];
+
   return (
     <motion.div
       key="submitted-summary"
@@ -35,99 +56,51 @@ export const BookingConfirmationCard: React.FC<BookingConfirmationCardProps> = (
       transition={{ duration: 0.35, ease: ATELIER_EASE }}
       ref={reviewRef}
       tabIndex={-1}
-      className="bg-[#FFFFFF] border border-[#111111] rounded-none p-6 sm:p-8 max-w-2xl focus:outline-none"
+      className="bg-[#FFFFFF] border-2 border-[#0E7A40] p-5 sm:p-8 max-w-2xl focus:outline-none"
     >
-      <div className="flex items-start gap-3.5 mb-5">
-        <div className="w-10 h-10 rounded-none bg-[#111111] text-[#FFFFFF] flex items-center justify-center shrink-0">
-          <ButterflyMark className="w-5 h-5" />
-        </div>
-        <div>
-          <p className="text-[11px] tracking-[0.14em] uppercase text-[#7A5B24] font-medium mb-0.5 tabular-nums">
-            Aguardando confirmação · Código {submittedRequest.code}
-          </p>
-          <h3 className="font-display text-2xl font-medium text-[#111111]">
-            Agora é só me mandar o resumo
-          </h3>
-        </div>
-      </div>
-
-      <p className="text-sm leading-relaxed text-[#5C5C5C] mb-5">
-        Falta só este toque para eu receber seu pedido e confirmar rapidinho que consigo ir até
-        você nesse horário.
+      <p className="text-[12px] font-semibold tracking-[0.12em] uppercase text-[#0E7A40]">Falta só um passo</p>
+      <h3 className="mt-2 font-display text-[26px] sm:text-[30px] font-medium leading-[1.2] text-[#111111]">
+        Seu pedido ainda não chegou no meu WhatsApp
+      </h3>
+      <p className="mt-3 text-[16px] leading-[1.6] text-[#333333]">
+        Toque no botão verde abaixo. Ele abre meu WhatsApp com a mensagem pronta. É só enviar, e eu
+        respondo confirmando se consigo ir até você nesse horário.
       </p>
 
-      <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-none p-4 mb-5 space-y-2.5 text-sm">
-        <div className="flex justify-between gap-4">
-          <span className="text-[#5C5C5C]">Procedimento</span>
-          <span className="font-medium text-[#111111] text-right">
-            {submittedRequest.treatmentName} ({submittedRequest.treatmentDuration} min)
-          </span>
-        </div>
-        <div className="flex justify-between gap-4">
-          <span className="text-[#5C5C5C]">Data e horário</span>
-          <span className="font-medium text-[#111111] tabular-nums text-right">
-            {formatDateReadable(submittedRequest.date)} às {submittedRequest.time}
-          </span>
-        </div>
-        <div className="flex justify-between gap-4">
-          <span className="text-[#5C5C5C]">Cliente</span>
-          <span className="font-medium text-[#111111] text-right">
-            {submittedRequest.clientName}
-          </span>
-        </div>
-        {submittedRequest.clientAddress && (
-          <div className="flex justify-between gap-4">
-            <span className="text-[#5C5C5C]">Endereço</span>
-            <span className="font-medium text-[#111111] text-right">
-              {submittedRequest.clientAddress}
-              {submittedRequest.clientComplement ? `, ${submittedRequest.clientComplement}` : ''}
-              {submittedRequest.clientNeighborhood
-                ? ` · ${submittedRequest.clientNeighborhood}`
-                : ''}
-            </span>
+      <div className="mt-5">
+        <WhatsAppButton href={buildClientToStudioWhatsAppUrl(settings, submittedRequest)} full>
+          Enviar no WhatsApp
+        </WhatsAppButton>
+      </div>
+
+      <dl className="mt-6 border-t border-[#E5E5E5] divide-y divide-[#E5E5E5] text-[15px]">
+        {rows.map((row) => (
+          <div key={row.label} className="py-2.5 flex justify-between gap-4">
+            <dt className="text-[#5C5C5C] shrink-0">{row.label}</dt>
+            <dd className="font-medium text-[#111111] text-right break-words">{row.value}</dd>
           </div>
-        )}
-        <div className="flex justify-between items-baseline gap-4 pt-3 border-t border-[#E5E5E5]">
-          <span className="text-[#5C5C5C] font-medium">Valor</span>
-          <span className="font-semibold text-xl text-[#111111] tabular-nums">
-            {formatCurrencyBRL(submittedRequest.treatmentPrice)}
-          </span>
-        </div>
-      </div>
+        ))}
+      </dl>
+      <p className="mt-3 text-[14px] text-[#5C5C5C]">
+        {BOOKING_SECTION_CONTENT.paymentNotice} Número do pedido: {submittedRequest.code}.
+      </p>
 
-      <div className="flex flex-col sm:flex-row gap-3">
-        <a
-          href={buildClientToStudioWhatsAppUrl(settings, submittedRequest)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex-1 min-h-[48px] px-5 py-3 rounded-none bg-[#111111] text-[#FFFFFF] text-[12px] tracking-[0.14em] uppercase font-medium flex items-center justify-center gap-2 hover:bg-[#7A5B24] transition-colors"
-        >
-          <MessageCircle className="w-4 h-4" aria-hidden="true" />
-          <span>Mandar mensagem para a Julia</span>
-        </a>
-
-        <ActionButton
+      <div className="mt-5 pt-4 border-t border-[#E5E5E5] flex flex-wrap items-center gap-x-6 gap-y-2">
+        <button
           type="button"
-          variant="outline-dark"
-          size="md"
           onClick={onCopyConfirmation}
+          className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] text-[#111111] underline underline-offset-4 hover:text-[#7A5B24] cursor-pointer"
         >
-          <Copy className="w-4 h-4" aria-hidden="true" />
-          <span>{copiedMessage ? 'Resumo copiado!' : 'Copiar resumo'}</span>
-        </ActionButton>
-      </div>
-
-      <div className="mt-5 pt-4 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-4">
-        <span className="text-xs text-[#5C5C5C]">
-          {BOOKING_SECTION_CONTENT.paymentNotice}
-        </span>
+          <Copy className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+          <span>{copiedMessage ? 'Mensagem copiada!' : 'Copiar a mensagem'}</span>
+        </button>
         <button
           type="button"
           onClick={onResetBooking}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#111111] hover:text-[#7A5B24] hover:underline cursor-pointer min-h-[36px]"
+          className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] text-[#5C5C5C] underline underline-offset-4 hover:text-[#111111] cursor-pointer"
         >
-          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Fazer novo pedido</span>
+          <RotateCcw className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+          <span>Fazer outro pedido</span>
         </button>
       </div>
     </motion.div>

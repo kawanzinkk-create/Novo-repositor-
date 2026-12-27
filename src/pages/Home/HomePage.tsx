@@ -1,14 +1,15 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { BookingSection } from '../../components/Booking/BookingSection';
 import { Footer } from '../../components/Footer/Footer';
 import { Header } from '../../components/Header/Header';
 import { FaqSection } from '../../components/Sections/FaqSection';
 import { HeroSection } from '../../components/Sections/HeroSection';
-import { ImpactStatementBand } from '../../components/Sections/ImpactStatementBand';
 import { ProtocolSection } from '../../components/Sections/ProtocolSection';
 import { RealResultsSection } from '../../components/Sections/RealResultsSection';
 import { StudioNoteSection } from '../../components/Sections/StudioNoteSection';
 import { TestimonialsSection } from '../../components/Sections/TestimonialsSection';
+import { StickyActions } from '../../components/Layout/StickyActions';
+import { upgradeSettingsCopy, upgradeTreatmentsCopy } from '../../data/legacyCopy';
 import { Appointment, BookedSlot, StudioSettings, Testimonial, Treatment } from '../../types';
 
 interface HomePageProps {
@@ -29,8 +30,8 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
-  settings,
-  treatments,
+  settings: rawSettings,
+  treatments: rawTreatments,
   bookedSlots,
   appointments,
   testimonials,
@@ -44,6 +45,9 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenOwnerPanel,
   onOpenPrivacy,
 }) => {
+  // Troca textos antigos salvos no banco pelos novos, só na hora de mostrar (ver legacyCopy.ts).
+  const settings = useMemo(() => upgradeSettingsCopy(rawSettings), [rawSettings]);
+  const treatments = useMemo(() => upgradeTreatmentsCopy(rawTreatments), [rawTreatments]);
   const primaryTreatment = treatments.find((t) => t.active) || treatments[0];
   const hasActiveTestimonials = testimonials.some((t) => t.active);
   const [prefilledSkinNotes] = useState<{ text: string; id: number } | null>(null);
@@ -65,33 +69,29 @@ export const HomePage: React.FC<HomePageProps> = ({
       />
 
       <main id="conteudo-principal" tabIndex={-1} className="flex-1 focus:outline-none">
-        {/* 00 — Capa escura de alto impacto */}
+        {/* 1. Capa: o que é, quanto custa, onde e como marcar */}
         <HeroSection
           settings={settings}
           primaryTreatment={primaryTreatment}
           onStartBooking={() => onNavigateSection('agendamento')}
-          onScrollDown={() => onNavigateSection('resultados')}
         />
 
-        {/* 01 — Comparativo interativo antes e depois */}
-        <RealResultsSection onNextSection={() => onNavigateSection('tratamentos')} />
+        {/* 2. Antes e depois */}
+        <RealResultsSection onStartBooking={() => onNavigateSection('agendamento')} />
 
-        {/* Pausa editorial de alto impacto */}
-        <ImpactStatementBand />
-
-        {/* 02 — As 6 etapas completas em 60 minutos */}
+        {/* 3. Como é a limpeza (6 passos) */}
         <ProtocolSection
           treatments={treatments}
           selectedTreatmentId={selectedTreatmentId}
           onSelectTreatment={onSelectTreatmentAndScroll}
         />
 
-        {/* 03 — Sobre a Julia + retrato real + certificado 200h */}
+        {/* 4. Quem é a Julia */}
         <StudioNoteSection settings={settings} />
 
         {hasActiveTestimonials && <TestimonialsSection testimonials={testimonials} />}
 
-        {/* 04 — Agendamento direto */}
+        {/* 5. Agenda (com onde atende, taxa e pagamento) */}
         <BookingSection
           settings={settings}
           treatments={treatments}
@@ -105,9 +105,15 @@ export const HomePage: React.FC<HomePageProps> = ({
           prefilledSkinNotes={prefilledSkinNotes}
         />
 
-        {/* Dúvidas rápidas e compactas antes do rodapé */}
+        {/* 6. Dúvidas */}
         <FaqSection settings={settings} />
       </main>
+
+      <StickyActions
+        settings={settings}
+        price={primaryTreatment?.price ?? 70}
+        onStartBooking={() => onNavigateSection('agendamento')}
+      />
 
       <Footer
         settings={settings}

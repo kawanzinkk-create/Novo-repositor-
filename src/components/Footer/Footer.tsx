@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowRight, Instagram, MapPin, MessageCircle } from 'lucide-react';
+import { Instagram, MapPin, MessageCircle } from 'lucide-react';
+import { JULIA_INFO } from '../../config/juliaInfo';
 import { StudioSettings } from '../../types';
 import { buildInstagramUrl } from '../../utils/formatters';
 import { buildDirectContactWhatsAppUrl } from '../../services/whatsapp';
@@ -11,6 +12,7 @@ interface FooterProps {
   onOpenPrivacy: () => void;
 }
 
+/** Rodapé em um bloco só: contato, onde atende, links e a área da Julia discreta. */
 export const Footer: React.FC<FooterProps> = ({
   settings,
   onNavigateSection,
@@ -19,6 +21,7 @@ export const Footer: React.FC<FooterProps> = ({
 }) => {
   const instagramUrl = buildInstagramUrl(settings.instagramHandle);
   const whatsappUrl = buildDirectContactWhatsAppUrl(settings);
+  const region = JULIA_INFO.region.trim();
 
   const formattedPhone = (() => {
     const digits = settings.whatsappNumber.replace(/\D/g, '');
@@ -29,98 +32,82 @@ export const Footer: React.FC<FooterProps> = ({
     return 'WhatsApp';
   })();
 
+  const handle = settings.instagramHandle.startsWith('@')
+    ? settings.instagramHandle
+    : `@${settings.instagramHandle}`;
+
   return (
-    <footer id="contato" className="bg-[#111111] text-[#FFFFFF] border-t border-white/15">
-      {/* Breadcrumb strip */}
-      <div className="py-6 text-center text-[12px] tracking-[0.06em] text-[#D4D4D4] border-b border-white/15">
-        <span>{settings.studioName}</span>
-        <span aria-hidden="true" className="mx-2.5 text-white/30">
-          /
-        </span>
-        <span>{settings.professionalRole}</span>
-        <span aria-hidden="true" className="mx-2.5 text-white/30">
-          /
-        </span>
-        <span className="text-[#FFFFFF]">A domicílio</span>
-      </div>
+    <footer id="contato" className="bg-[#111111] text-[#FFFFFF] pb-24 sm:pb-0">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 grid grid-cols-1 sm:grid-cols-2 gap-8">
+        <div>
+          <p className="font-display text-[22px] font-semibold tracking-[0.12em] uppercase">
+            {settings.studioName}
+          </p>
+          <p className="mt-2 text-[15px] text-[#D4D4D4]">
+            {settings.professionalName}, {settings.professionalRole.toLowerCase()}
+          </p>
+          <p className="mt-3 inline-flex items-start gap-2 text-[15px] text-[#D4D4D4]">
+            <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#D4B47A]" strokeWidth={1.6} aria-hidden="true" />
+            <span>{region ? `Atendo em casa na ${region}` : 'Atendo na casa da cliente, em São Paulo'}</span>
+          </p>
+        </div>
 
-      {/* Minimal Social Row */}
-      <div className="py-8 flex flex-wrap items-center justify-center gap-7 border-b border-white/15 px-5">
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="WhatsApp"
-          className="inline-flex items-center gap-2 text-[#FFFFFF] hover:text-[#E7D8B8] transition-colors text-[12px] tracking-[0.08em] tabular-nums min-h-[44px]"
-        >
-          <MessageCircle className="w-[18px] h-[18px]" strokeWidth={1.4} aria-hidden="true" />
-          <span>{formattedPhone}</span>
-        </a>
-
-        {instagramUrl && (
+        <div className="flex flex-col gap-1 sm:items-end">
           <a
-            href={instagramUrl}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram"
-            className="inline-flex items-center gap-2 text-[#FFFFFF] hover:text-[#E7D8B8] transition-colors text-[12px] tracking-[0.08em] min-h-[44px]"
+            className="inline-flex items-center gap-2 min-h-[44px] text-[16px] text-[#FFFFFF] hover:text-[#E7D8B8] transition-colors tabular-nums"
           >
-            <Instagram className="w-[18px] h-[18px]" strokeWidth={1.4} aria-hidden="true" />
-            <span>
-              {settings.instagramHandle.startsWith('@')
-                ? settings.instagramHandle
-                : `@${settings.instagramHandle}`}
-            </span>
+            <MessageCircle className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
+            <span>WhatsApp {formattedPhone}</span>
           </a>
-        )}
+          {instagramUrl && (
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 min-h-[44px] text-[16px] text-[#FFFFFF] hover:text-[#E7D8B8] transition-colors"
+            >
+              <Instagram className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
+              <span>{handle}</span>
+            </a>
+          )}
+          <a
+            href="#agendamento"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateSection('agendamento');
+            }}
+            className="inline-flex items-center min-h-[44px] text-[16px] text-[#FFFFFF] underline underline-offset-4 hover:text-[#E7D8B8] transition-colors"
+          >
+            Marcar horário
+          </a>
+        </div>
       </div>
 
-      {/* Full-Width Stacked Flagship Rows */}
-      <div className="divide-y divide-white/15 border-b border-white/15">
-        <a
-          href="#agendamento"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigateSection('agendamento');
-          }}
-          className="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between text-[12px] font-medium tracking-[0.14em] uppercase text-[#FFFFFF] hover:text-[#E7D8B8] transition-colors"
-        >
-          <span>Agendamento</span>
-          <ArrowRight className="w-4 h-4" strokeWidth={1.4} aria-hidden="true" />
-        </a>
-
-        <button
-          type="button"
-          onClick={onOpenPrivacy}
-          className="w-full max-w-6xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between text-[12px] font-medium tracking-[0.14em] uppercase text-[#FFFFFF] hover:text-[#E7D8B8] transition-colors cursor-pointer"
-        >
-          <span>Política de privacidade</span>
-          <ArrowRight className="w-4 h-4" strokeWidth={1.4} aria-hidden="true" />
-        </button>
-      </div>
-
-      {/* Location & Legal */}
-      <div className="py-7 px-5 text-center border-b border-white/15">
-        <p className="inline-flex items-center justify-center gap-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[#FFFFFF]">
-          <MapPin className="w-3.5 h-3.5 text-[#D4B47A]" strokeWidth={1.4} aria-hidden="true" />
-          <span className="underline underline-offset-4 decoration-white/60">
-            Atendimento em São Paulo
-          </span>
-        </p>
-      </div>
-
-      <div className="py-8 px-5 flex flex-col items-center gap-3 text-center text-[11px] tracking-[0.08em] uppercase text-[#D4D4D4] leading-relaxed">
-        <p>
-          © {new Date().getFullYear()} {settings.studioName} · {settings.professionalName} · Todos
-          os direitos reservados
-        </p>
-        <button
-          type="button"
-          onClick={onOpenOwnerPanel}
-          className="text-[11px] tracking-[0.12em] uppercase text-[#D4B47A] hover:text-[#FFFFFF] underline underline-offset-4 transition-colors cursor-pointer min-h-[44px] inline-flex items-center"
-        >
-          Área profissional
-        </button>
+      <div className="border-t border-white/15">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[13px] text-[#A3A3A3]">
+          <p>
+            © {new Date().getFullYear()} {settings.studioName} · {settings.professionalName}
+          </p>
+          <div className="flex items-center gap-5">
+            <button
+              type="button"
+              onClick={onOpenPrivacy}
+              className="min-h-[44px] underline underline-offset-4 hover:text-[#FFFFFF] transition-colors cursor-pointer"
+            >
+              Política de privacidade
+            </button>
+            <button
+              type="button"
+              onClick={onOpenOwnerPanel}
+              className="min-h-[44px] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+            >
+              Área da Julia
+            </button>
+          </div>
+        </div>
       </div>
     </footer>
   );
