@@ -64,6 +64,12 @@ export interface AdminUser {
   createdAt: string;
 }
 
+/** Dona do painel, cadastrada pelo e-mail Google (acesso total). */
+export interface OwnerUser {
+  email: string;
+  createdAt: string;
+}
+
 export interface StudioSettings {
   studioName: string;
   professionalName: string;

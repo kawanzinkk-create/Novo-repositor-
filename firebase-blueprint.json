@@ -201,6 +201,12 @@
           "type": "string",
           "enum": ["pendente", "confirmado", "concluido", "bloqueado"]
         },
+        "appointmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Id of the appointment created in the same batch. Required for public pending slots; optional for admin-created and blocked slots."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time"
@@ -381,6 +387,27 @@
         }
       },
       "required": ["email", "role", "createdAt"]
+    },
+    "OwnerUser": {
+      "title": "OwnerUser",
+      "description": "Panel owner with full access, keyed by lowercase Google e-mail (document id == email). Owners can manage /owners and /admins.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "NotificationSettings": {
+      "title": "NotificationSettings",
+      "description": "Public Web3Forms access key used to e-mail the professional about new bookings (document id: 'notifications'). Not a secret.",
+      "type": "object",
+      "properties": {
+        "emailAccessKey": { "type": "string", "minLength": 0, "maxLength": 100, "pattern": "^[A-Za-z0-9-]*$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["emailAccessKey", "updatedAt"]
     }
   },
   "firestore": {
@@ -407,6 +434,14 @@
     "/admins/{uid}": {
       "schema": { "$ref": "#/entities/AdminUser" },
       "description": "Authorized admin users allowed to access the professional area."
+    },
+    "/owners/{emailId}": {
+      "schema": { "$ref": "#/entities/OwnerUser" },
+      "description": "Panel owners (full access) keyed by lowercase Google e-mail, so no owner e-mail needs to live in the public repository."
+    },
+    "/settings/{docId}": {
+      "schema": { "$ref": "#/entities/NotificationSettings" },
+      "description": "Notification settings document (id: 'notifications')."
     }
   }
 }

@@ -16,6 +16,8 @@ import {
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../../firebase';
 import { Appointment, AppointmentStatus, BookedSlot } from '../../types';
+import { generateBookingCode } from '../../utils/formatters';
+import { notifyNewBookingByEmail } from '../notifications';
 import { SlotAlreadyBookedError, timestampToIso, toSlotId } from './core';
 
 export function subscribeBookedSlots(
@@ -116,20 +118,19 @@ export async function createAtomicBooking(
 
   const cleanCode = /^JB-[0-9]{3,6}$/.test(appointment.code)
     ? appointment.code
-    : `JB-${Math.floor(100 + Math.random() * 900)}`;
+    : generateBookingCode();
 
   const initialStatus: 'pendente' | 'confirmado' = options?.isAdminManual
     ? 'confirmado'
     : 'pendente';
 
-  const batch = writeBatch(db);
-  batch.set(slotRef, {
+  const slotData = {
     date: appointment.date,
     time: appointment.time,
     status: initialStatus,
     createdAt: serverTimestamp(),
-  });
-  batch.set(aptRef, {
+  };
+  const appointmentData = {
     slotId,
     code: cleanCode,
     treatmentId: appointment.treatmentId.slice(0, 64),
@@ -147,16 +148,50 @@ export async function createAtomicBooking(
     status: initialStatus,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
-  });
+  };
+
+  // appointmentId liga o horário ao pedido: as regras novas do banco só aceitam
+  // um horário pendente de visitante se o pedido for criado junto, no mesmo envio.
+  const commitBooking = (linkSlotToAppointment: boolean) => {
+    const batch = writeBatch(db);
+    batch.set(
+      slotRef,
+      linkSlotToAppointment ? { ...slotData, appointmentId: appointment.id } : slotData
+    );
+    batch.set(aptRef, appointmentData);
+    return batch.commit();
+  };
+
+  const isPermissionError = (error: unknown) => {
+    const msg = error instanceof Error ? error.message.toLowerCase() : String(error).toLowerCase();
+    return msg.includes('permission') || msg.includes('already-exists');
+  };
 
   try {
-    await batch.commit();
+    try {
+      await commitBooking(true);
+    } catch (firstError) {
+      if (!isPermissionError(firstError)) throw firstError;
+      // COMPATIBILIDADE TEMPORÁRIA: enquanto as regras antigas do banco ainda
+      // estiverem publicadas, elas recusam o campo appointmentId. Tenta de novo
+      // sem ele. Depois que as regras novas forem publicadas, este segundo envio
+      // é recusado também (o que é o certo) e pode ser apagado.
+      await commitBooking(false);
+    }
   } catch (error) {
-    const msg = error instanceof Error ? error.message.toLowerCase() : String(error).toLowerCase();
-    if (msg.includes('permission') || msg.includes('already-exists')) {
+    if (isPermissionError(error)) {
       throw new SlotAlreadyBookedError();
     }
     handleFirestoreError(error, OperationType.WRITE, `appointments/${appointment.id}`);
+  }
+
+  if (!options?.isAdminManual) {
+    void notifyNewBookingByEmail({
+      code: cleanCode,
+      treatmentName: appointment.treatmentName,
+      date: appointment.date,
+      time: appointment.time,
+    });
   }
 }
 

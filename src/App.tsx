@@ -19,7 +19,9 @@ import {
   deleteAppointmentCloud,
   deleteTestimonialCloud,
   grantAdminAccessCloud,
+  grantOwnerAccessCloud,
   revokeAdminAccessCloud,
+  revokeOwnerAccessCloud,
   saveStudioSettingsCloud,
   saveTestimonialCloud,
   saveTreatmentsCloud,
@@ -67,6 +69,8 @@ export default function App() {
     appointments,
     adminTestimonials,
     adminsList,
+    ownersList,
+    canManageAccess,
     adminError,
     signInWithGoogle,
     signOutAdmin,
@@ -214,11 +218,15 @@ export default function App() {
             isAdmin={isAdmin}
             authLoading={authLoading}
             adminsList={adminsList}
+            ownersList={ownersList}
+            canManageAccess={canManageAccess}
             adminError={adminError}
             onSignInGoogle={signInWithGoogle}
             onSignOut={signOutAdmin}
             onGrantAdmin={grantAdminAccessCloud}
             onRevokeAdmin={revokeAdminAccessCloud}
+            onGrantOwner={grantOwnerAccessCloud}
+            onRevokeOwner={revokeOwnerAccessCloud}
             onSaveSettings={handleSaveSettings}
             onSaveTreatments={handleSaveTreatments}
             onUpdateAppointmentStatus={handleUpdateAppointmentStatus}

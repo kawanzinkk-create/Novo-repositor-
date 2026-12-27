@@ -18,6 +18,7 @@ import {
   formatDateISO,
   formatDateReadable,
   formatPhoneMask,
+  generateBookingCode,
 } from '../../utils/formatters';
 import { ATELIER_EASE, EditorialReveal } from '../MotionPrimitives';
 import { BookingConfirmationCard } from './BookingConfirmationCard';
@@ -304,7 +305,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
     if (!selectedTreatment) return;
 
-    const randomCode = `JB-${Math.floor(100 + Math.random() * 900)}`;
+    const randomCode = generateBookingCode();
     const newAppointment: Appointment = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       slotId: toSlotId(effectiveDate, effectiveTime),

@@ -3,7 +3,9 @@
  *
  * Única fonte de verdade para marca, mídias reais, contato,
  * paleta, oferta principal, horários iniciais e SEO.
+ * O endereço do site e os dados para o Google ficam em publicSite.ts.
  */
+import { PUBLIC_SITE } from './publicSite';
 
 export const REAL_MEDIA = {
   portrait: '/assets/aistudio/IMG-20261127-WA0025_084cd1b1.webp',
@@ -15,7 +17,7 @@ export const REAL_MEDIA = {
   pairAfter: '/assets/aistudio/IMG-20261217-WA0109_af2a4e34.webp',
 } as const;
 
-export const SOCIAL_PREVIEW_IMAGE_PATH = '/assets/aistudio/IMG-20261220-WA0013_706d75ee.jpg';
+export const SOCIAL_PREVIEW_IMAGE_PATH = PUBLIC_SITE.socialImagePath;
 
 const LEGACY_MEDIA_MAP: Record<string, string> = {
   '/assets/aistudio/IMG-20261127-WA0025_084cd1b1.jpg': REAL_MEDIA.portrait,
@@ -65,9 +67,9 @@ export const SITE_CONFIG = {
     portraitUrl: REAL_MEDIA.portrait,
   },
   contact: {
-    whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || '5511966378008',
+    whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || PUBLIC_SITE.whatsappNumber,
     whatsappDisplay: '(11) 96637-8008',
-    instagramHandle: (import.meta.env.VITE_INSTAGRAM_HANDLE as string | undefined) || '@Juuliabeauty_',
+    instagramHandle: (import.meta.env.VITE_INSTAGRAM_HANDLE as string | undefined) || PUBLIC_SITE.instagramHandle,
     serviceArea: 'São Paulo · Atendo no conforto da sua casa',
     homeCareNote: 'Levo tudo o que precisa com material higienizado para você só relaxar.',
   },

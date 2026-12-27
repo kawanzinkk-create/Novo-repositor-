@@ -1,0 +1,70 @@
+# Verifica o site a cada mudança e publica no Firebase quando algo entra na main.
+# A publicação só acontece depois que o segredo FIREBASE_SERVICE_ACCOUNT for
+# cadastrado no GitHub (passo a passo em PASSO-A-PASSO.md). Sem ele, este
+# arquivo só confere se o site compila.
+name: Site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Verificar e compilar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - name: Verificar o código (TypeScript)
+        run: bun run lint
+      - name: Compilar o site
+        run: bun run build
+
+  publicar:
+    name: Publicar no Firebase
+    needs: verificar
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - name: Conferir se a publicação está configurada
+        id: cfg
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "pronto=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Publicação automática desligada: falta o segredo FIREBASE_SERVICE_ACCOUNT (veja PASSO-A-PASSO.md)."
+          else
+            echo "pronto=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.pronto == 'true'
+      - uses: oven-sh/setup-bun@v2
+        if: steps.cfg.outputs.pronto == 'true'
+        with:
+          bun-version: 1.4.5
+      - if: steps.cfg.outputs.pronto == 'true'
+        run: bun install --frozen-lockfile
+      - name: Compilar com o endereço oficial
+        if: steps.cfg.outputs.pronto == 'true'
+        run: bun run build
+      - name: Publicar site e regras do banco
+        if: steps.cfg.outputs.pronto == 'true'
+        run: |
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/conta-servico.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/conta-servico.json"
+          npx --yes firebase-tools@14 deploy --only hosting,firestore:rules --project spry-acumen-2skhn --non-interactive
+          rm -f "$RUNNER_TEMP/conta-servico.json"
