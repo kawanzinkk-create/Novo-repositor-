@@ -24,6 +24,7 @@ import {
 import { ATELIER_EASE } from '../MotionPrimitives';
 import { SECTION_PADDING, SectionHeading } from '../Layout/SectionHeading';
 import { PrimaryButton } from '../Layout/PrimaryButton';
+import { BeforeBookingCard } from '../Sections/BeforeBookingCard';
 import { BookingConfirmationCard } from './BookingConfirmationCard';
 import { BookingSchedulePanel } from './BookingSchedulePanel';
 
@@ -697,6 +698,8 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   {formError}
                 </div>
               )}
+
+              <BeforeBookingCard tone="dark" />
 
               <div className="space-y-2.5 pt-1">
                 <p className="text-[14px] text-[#A8A39A] text-center leading-relaxed">

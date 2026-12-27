@@ -19,7 +19,7 @@ export const AtendimentosSection: React.FC = () => (
   <section id="atendimentos" className={`scroll-mt-20 ${SECTION_PADDING} bg-[#FFFFFF] text-[#111012]`}>
     <div className="max-w-6xl mx-auto px-6 sm:px-8">
       <SectionHeading
-        index="02"
+        index="01"
         label={ATENDIMENTOS_CONTENT.kicker}
         title={ATENDIMENTOS_CONTENT.title}
         accent={ATENDIMENTOS_CONTENT.titleAccent}

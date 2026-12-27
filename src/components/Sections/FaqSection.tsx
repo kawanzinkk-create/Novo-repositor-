@@ -7,6 +7,7 @@ import { FAQ_CONTENT } from '../../data/content';
 import { StudioSettings } from '../../types';
 import { formatCurrencyBRL } from '../../utils/formatters';
 import { SECTION_PADDING, SectionHeading } from '../Layout/SectionHeading';
+import { BeforeBookingCard } from './BeforeBookingCard';
 import { ATELIER_EASE } from '../MotionPrimitives';
 
 interface FaqSectionProps {
@@ -110,9 +111,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
     <section id="duvidas" className={`scroll-mt-20 ${SECTION_PADDING} bg-[#FFFFFF] text-[#111012]`}>
       <div className="max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
         <div className="lg:col-span-4">
-          <SectionHeading index="05" label={FAQ_CONTENT.kicker} title={FAQ_CONTENT.title} accent={FAQ_CONTENT.titleAccent} />
+          <SectionHeading index="04" label={FAQ_CONTENT.kicker} title={FAQ_CONTENT.title} accent={FAQ_CONTENT.titleAccent} />
         </div>
         <div className="lg:col-span-8">
+          <BeforeBookingCard tone="light" className="mb-10" />
 
         <div className="border-y border-[#E2DCD0] divide-y divide-[#E2DCD0]">
           {items.map((item) => {

@@ -66,7 +66,7 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings, 
       <div className="relative max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
         <div className="lg:col-span-7">
           <SectionHeading
-            index="04"
+            index="03"
             label={ABOUT_PROFESSIONAL_CONTENT.kicker}
             title={ABOUT_PROFESSIONAL_CONTENT.title}
             accent={ABOUT_PROFESSIONAL_CONTENT.titleAccent}
