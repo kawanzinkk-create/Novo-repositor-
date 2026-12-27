@@ -14,7 +14,7 @@ import {
 import { normalizeLegacyMediaUrl } from '../../config/siteConfig';
 import { DEFAULT_STUDIO_SETTINGS } from '../../data/defaults';
 import { db, handleFirestoreError, OperationType } from '../../firebase';
-import { AdminUser, StudioSettings } from '../../types';
+import { AdminUser, OwnerUser, StudioSettings } from '../../types';
 
 export const BOOTSTRAPPED_ADMIN_EMAIL = 'kawancardozokk@gmail.com';
 export const BOOTSTRAPPED_ADMIN_EMAILS = [
@@ -108,9 +108,80 @@ export function buildStudioPayload(settings: StudioSettings) {
   };
 }
 
+export function normalizeOwnerEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
+export function isValidOwnerEmail(email: string): boolean {
+  const clean = normalizeOwnerEmail(email);
+  return clean.length >= 5 && clean.length <= 120 && /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(clean);
+}
+
+/**
+ * Dona do painel: conta Google cadastrada pelo e-mail na coleção "owners".
+ * Tem acesso total, inclusive para liberar ou remover outras contas.
+ */
+export async function checkOwnerAccess(user: User | null): Promise<boolean> {
+  if (!user || !user.emailVerified || !user.email) return false;
+  try {
+    const snap = await getDoc(doc(db, 'owners', normalizeOwnerEmail(user.email)));
+    return snap.exists();
+  } catch {
+    return false;
+  }
+}
+
+export function subscribeOwnersList(
+  onData: (owners: OwnerUser[]) => void
+): () => void {
+  const q = query(collection(db, 'owners'), limit(20));
+  return onSnapshot(
+    q,
+    (snap) => {
+      onData(
+        snap.docs.map((d) => ({
+          email: d.id,
+          createdAt: timestampToIso(d.data().createdAt),
+        }))
+      );
+    },
+    (error) => {
+      console.error('Firestore snapshot error at owners:', error);
+    }
+  );
+}
+
+export async function grantOwnerAccessCloud(email: string): Promise<void> {
+  const clean = normalizeOwnerEmail(email);
+  if (!isValidOwnerEmail(clean)) {
+    throw new Error('Digite um e-mail Google válido, como nome@gmail.com.');
+  }
+  try {
+    await setDoc(doc(db, 'owners', clean), {
+      email: clean,
+      role: 'owner',
+      createdAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, `owners/${clean}`);
+  }
+}
+
+export async function revokeOwnerAccessCloud(email: string): Promise<void> {
+  const clean = normalizeOwnerEmail(email);
+  const batch = writeBatch(db);
+  batch.delete(doc(db, 'owners', clean));
+  try {
+    await batch.commit();
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, `owners/${clean}`);
+  }
+}
+
 export async function checkAdminAccess(user: User | null): Promise<boolean> {
   if (!user || !user.emailVerified) return false;
   if (isBootstrappedAdminEmail(user.email)) return true;
+  if (await checkOwnerAccess(user)) return true;
   try {
     const snap = await getDoc(doc(db, 'admins', user.uid));
     return snap.exists();

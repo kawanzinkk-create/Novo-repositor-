@@ -15,7 +15,10 @@ import {
 } from 'lucide-react';
 import { ButterflyMark } from '../../components/ButterflyMark';
 import { JULIA_PORTRAIT_IMAGE } from '../../config/siteConfig';
-import { isBootstrappedAdminEmail, SlotAlreadyBookedError, toSlotId } from '../../services/database';
+import { SlotAlreadyBookedError, toSlotId } from '../../services/database';
+import { usePendingAppointmentAlerts } from '../../hooks/usePendingAppointmentAlerts';
+import { ProfessionalAlertsCard } from './ProfessionalAlertsCard';
+import { ProfessionalOwnersSection } from './ProfessionalOwnersSection';
 import { ProfessionalAuthGate } from './ProfessionalAuthGate';
 import { ProfessionalAvailabilityTab } from './ProfessionalAvailabilityTab';
 import { buildStudioToClientWhatsAppUrl } from '../../services/whatsapp';
@@ -23,6 +26,7 @@ import {
   AdminUser,
   Appointment,
   AppointmentStatus,
+  OwnerUser,
   BookedSlot,
   StudioSettings,
   Testimonial,
@@ -34,6 +38,7 @@ import {
   formatDateISO,
   formatDateReadable,
   formatPhoneMask,
+  generateBookingCode,
 } from '../../utils/formatters';
 
 interface ProfessionalPageProps {
@@ -46,11 +51,15 @@ interface ProfessionalPageProps {
   isAdmin: boolean;
   authLoading: boolean;
   adminsList: AdminUser[];
+  ownersList: OwnerUser[];
+  canManageAccess: boolean;
   adminError?: string | null;
   onSignInGoogle: () => Promise<void>;
   onSignOut: () => Promise<void>;
   onGrantAdmin: (uid: string, email: string) => Promise<void>;
   onRevokeAdmin: (uid: string) => Promise<void>;
+  onGrantOwner: (email: string) => Promise<void>;
+  onRevokeOwner: (email: string) => Promise<void>;
   onSaveSettings: (next: StudioSettings) => Promise<void>;
   onSaveTreatments: (next: Treatment[]) => Promise<void>;
   onUpdateAppointmentStatus: (id: string, status: AppointmentStatus) => Promise<void>;
@@ -78,11 +87,15 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
   isAdmin,
   authLoading,
   adminsList,
+  ownersList,
+  canManageAccess,
   adminError = null,
   onSignInGoogle,
   onSignOut,
   onGrantAdmin,
   onRevokeAdmin,
+  onGrantOwner,
+  onRevokeOwner,
   onSaveSettings,
   onSaveTreatments,
   onUpdateAppointmentStatus,
@@ -150,6 +163,8 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
   const [newAdminUid, setNewAdminUid] = useState('');
   const [newAdminEmail, setNewAdminEmail] = useState('');
   const [adminActionMsg, setAdminActionMsg] = useState<string | null>(null);
+
+  const alerts = usePendingAppointmentAlerts(appointments, isAdmin && !!authUser);
 
   useEffect(() => {
     setDraftSettings(settings);
@@ -246,8 +261,6 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
     .filter((s) => s.status === 'bloqueado')
     .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
 
-  const isBootstrappedOwner =
-    isBootstrappedAdminEmail(authUser.email) && authUser.emailVerified;
 
   const handleSaveStudio = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -330,7 +343,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
       await onCreateAppointment({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         slotId: toSlotId(manualDate, manualTime),
-        code: `JB-${Math.floor(100 + Math.random() * 900)}`,
+        code: generateBookingCode(),
         treatmentId: t.id,
         treatmentName: t.name,
         treatmentPrice: t.price,
@@ -606,6 +619,32 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
         {/* TAB 1: AGENDA */}
         {activeTab === 'agenda' && (
           <div className="space-y-6">
+            {alerts.lastNewCode && (
+              <div
+                role="status"
+                className="border border-[#7A5B24] bg-[#F4F2EE] p-4 flex items-center justify-between gap-3"
+              >
+                <p className="text-[13px] text-[#111111]">
+                  Pedido novo chegou: <strong>{alerts.lastNewCode}</strong>. Ele está na lista de
+                  pendentes abaixo.
+                </p>
+                <button
+                  type="button"
+                  onClick={alerts.clearLastNew}
+                  aria-label="Fechar aviso de pedido novo"
+                  className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center border border-[#D8D3CA] cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+
+            <ProfessionalAlertsCard
+              permission={alerts.permission}
+              soundOn={alerts.soundOn}
+              onRequestPermission={alerts.requestPermission}
+              onToggleSound={alerts.toggleSound}
+            />
             {/* Mapa privado de horários do dia (nome da cliente abaixo do horário reservado) */}
             <div className="bg-[#FFFFFF] border border-[#D8D3CA] p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1722,7 +1761,7 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
             </div>
 
             {/* Admin Access Management */}
-            {isBootstrappedOwner && (
+            {canManageAccess && (
               <div className="bg-[#FFFFFF] border border-[#D8D3CA] rounded-none p-6 sm:p-8 space-y-4">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-[#7A5B24]" />
@@ -1730,9 +1769,17 @@ export const ProfessionalPage: React.FC<ProfessionalPageProps> = ({
                     Contas Google liberadas na Área Profissional
                   </h3>
                 </div>
+                <ProfessionalOwnersSection
+                  ownersList={ownersList}
+                  currentEmail={authUser.email}
+                  onGrantOwner={onGrantOwner}
+                  onRevokeOwner={onRevokeOwner}
+                />
+
+                <h4 className="text-sm font-semibold text-[#111111]">Ajudantes (acesso à agenda)</h4>
                 <p className="text-xs text-[#5C5C5C] leading-relaxed">
-                  Para liberar o acesso de outra conta Google (como o celular da Julia), peça para
-                  ela acessar a Área Profissional, entrar com o Google e copiar o UID exibido.
+                  Para liberar uma conta que cuida só da agenda, peça para a pessoa acessar a Área
+                  Profissional, entrar com o Google e copiar o UID exibido.
                 </p>
 
                 {adminsList.length > 0 && (

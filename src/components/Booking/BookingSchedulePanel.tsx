@@ -102,17 +102,14 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
   const availableInPeriod = currentPeriodGroup
     ? currentPeriodGroup.items.filter((s) => s.available)
     : [];
-  const unavailableInPeriod = currentPeriodGroup
-    ? currentPeriodGroup.items.filter((s) => !s.available)
-    : [];
 
   return (
-    <div className="lg:col-span-7 space-y-12">
+    <div className="lg:col-span-7 space-y-10">
       {activeTreatments.length > 1 && (
         <div className="pb-6 border-b border-[#E5E5E5]">
           <label
             htmlFor="treatment-select"
-            className="block text-[11px] font-medium tracking-[0.16em] uppercase text-[#7A5B24] mb-1.5"
+            className="block text-[12px] font-semibold tracking-[0.12em] uppercase text-[#7A5B24] mb-1.5"
           >
             Procedimento
           </label>
@@ -131,12 +128,12 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
         </div>
       )}
 
-      {/* Passo 1 — Data (linguagem editorial unificada com os passos 2 e 3) */}
+      {/* Passo 1: dia */}
       <div className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#7A5B24]">
-              01 · Data
+            <p className="text-[12px] font-semibold tracking-[0.12em] uppercase text-[#7A5B24]">
+              1. Dia
             </p>
             <h3 className="font-display text-2xl font-medium text-[#111111]">
               Escolha o dia
@@ -145,7 +142,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
 
           {effectiveDate && (
             <span className="text-[12px] font-medium text-[#5C5C5C]">
-              Selecionado: <strong className="text-[#111111]">{formatDateReadable(effectiveDate)}</strong>
+              Escolhido: <strong className="text-[#111111]">{formatDateReadable(effectiveDate)}</strong>
             </span>
           )}
         </div>
@@ -153,7 +150,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
         {/* Atalho rápido: próximas datas com vaga */}
         {quickDates.length > 0 && (
           <div className="space-y-2.5">
-            <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#5C5C5C]">
+            <p className="text-[13px] font-semibold text-[#111111]">
               Próximas datas livres
             </p>
             <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
@@ -172,7 +169,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                     }`}
                   >
                     <span
-                      className={`block text-[11px] tracking-[0.12em] uppercase ${
+                      className={`block text-[13px] tracking-[0.12em] uppercase ${
                         isSelected ? 'text-[#E7D8B8]' : 'text-[#5C5C5C]'
                       }`}
                     >
@@ -182,7 +179,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                       {day.dayNum} {day.monthShort}
                     </span>
                     <span
-                      className={`block text-[11px] tabular-nums mt-1.5 leading-none ${
+                      className={`block text-[13px] tabular-nums mt-1.5 leading-none ${
                         isSelected ? 'text-[#D4D4D4]' : 'text-[#7A5B24]'
                       }`}
                     >
@@ -200,9 +197,9 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
           type="button"
           onClick={() => setShowMobileCalendar((prev) => !prev)}
           aria-expanded={showMobileCalendar}
-          className="sm:hidden inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[#111111] underline underline-offset-4 min-h-[44px] cursor-pointer"
+          className="sm:hidden inline-flex items-center gap-2 text-[15px] font-medium text-[#111111] underline underline-offset-4 min-h-[44px] cursor-pointer"
         >
-          <span>{showMobileCalendar ? 'Ocultar calendário mensal' : 'Ver outra data no calendário'}</span>
+          <span>{showMobileCalendar ? 'Fechar calendário' : 'Ver mais datas'}</span>
           <ChevronDown
             className={`w-3.5 h-3.5 transition-transform duration-200 ${
               showMobileCalendar ? 'rotate-180' : ''
@@ -219,7 +216,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
           } sm:block pt-5 border-t border-[#E5E5E5] space-y-4`}
         >
           <div className="flex items-center justify-between gap-3">
-            <span className="text-[12px] font-medium tracking-[0.16em] uppercase text-[#111111]">
+            <span className="text-[13px] font-semibold tracking-[0.12em] uppercase text-[#111111]">
               {MONTH_NAMES_FULL[calendarMonth.month]} {calendarMonth.year}
             </span>
 
@@ -249,7 +246,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
             {WEEKDAY_NAMES_SHORT.map((dayName) => (
               <div
                 key={dayName}
-                className="text-[11px] font-medium tracking-[0.08em] uppercase text-[#5C5C5C]"
+                className="text-[13px] font-medium tracking-[0.08em] uppercase text-[#5C5C5C]"
               >
                 {dayName}
               </div>
@@ -323,7 +320,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-2 text-[11px] text-[#5C5C5C]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-2 text-[13px] text-[#5C5C5C]">
             <span className="inline-flex items-center gap-2">
               <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#7A5B24]" />
               <span>Horário livre</span>
@@ -336,12 +333,12 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
         </div>
       </div>
 
-      {/* Passo 2 — Horário (abas de período + grade enxuta) */}
+      {/* Passo 2: horário */}
       <div className="space-y-5 pt-8 border-t border-[#E5E5E5]">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-1">
-            <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#7A5B24]">
-              02 · Horário
+            <p className="text-[12px] font-semibold tracking-[0.12em] uppercase text-[#7A5B24]">
+              2. Horário
             </p>
             <h3 className="font-display text-2xl font-medium text-[#111111]">
               Escolha o horário
@@ -352,14 +349,14 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
             <span className="text-[12px] font-medium text-[#5C5C5C] tabular-nums">
               {freeSlotsCount > 0
                 ? `${freeSlotsCount} ${freeSlotsCount === 1 ? 'horário livre' : 'horários livres'}`
-                : 'Sem vagas nesta data'}
+                : 'Dia cheio'}
             </span>
           )}
         </div>
 
         {settings.timeSlots.length === 0 ? (
-          <p className="text-[13px] text-[#5C5C5C] py-2">
-            Nenhum horário configurado no momento. Entre em contato pelo WhatsApp.
+          <p className="text-[15px] text-[#5C5C5C] py-2">
+            Ainda não abri horários aqui. Me chama no WhatsApp que a gente combina.
           </p>
         ) : (
           <div className="space-y-5">
@@ -387,7 +384,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                       }`}
                     >
                       {group.label}{' '}
-                      <span className="tabular-nums text-[11px] opacity-75">({freeCount})</span>
+                      <span className="tabular-nums text-[13px] opacity-75">({freeCount})</span>
                     </button>
                   );
                 })}
@@ -417,24 +414,16 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                 })}
               </div>
             ) : (
-              <p className="text-[13px] text-[#5C5C5C] py-2">
-                Sem horários livres neste período. Tente outro período ou outra data.
+              <p className="text-[15px] text-[#5C5C5C] py-2">
+                Esse período já está cheio. Veja outro período ou outro dia.
               </p>
             )}
 
-            {unavailableInPeriod.length > 0 && (
-              <p className="text-[12px] text-[#5C5C5C] tabular-nums">
-                Indisponíveis neste período:{' '}
-                <span className="line-through text-[#6E6A63]">
-                  {unavailableInPeriod.map((s) => s.time).join(', ')}
-                </span>
-              </p>
-            )}
           </div>
         )}
 
-        <p className="text-[11px] text-[#5C5C5C] leading-relaxed">
-          Sua agenda fica protegida: só eu vejo os dados das clientes.
+        <p className="text-[13px] text-[#5C5C5C] leading-relaxed">
+          Seus dados ficam guardados: só eu vejo.
         </p>
       </div>
     </div>

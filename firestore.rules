@@ -34,8 +34,61 @@ service cloud.firestore {
         && request.auth.token.email in ['kawancardozokk@gmail.com', 'kawanzinkk@gmail.com'];
     }
 
+    // Donas do painel: contas Google com acesso total, cadastradas pelo e-mail
+    // na coleção "owners" (o e-mail é o próprio id do documento). Assim o e-mail
+    // da Julia fica só no banco de dados, e não neste arquivo público.
+    function isOwnerByEmail() {
+      return isVerifiedUser()
+        && request.auth.token.email is string
+        && exists(/databases/$(database)/documents/owners/$(request.auth.token.email.lower()));
+    }
+
+    // Quem pode gerenciar acessos: os e-mails fixos de suporte e as donas do painel.
+    function isSuperAdmin() {
+      return isBootstrappedAdmin() || isOwnerByEmail();
+    }
+
     function isAdmin() {
-      return isBootstrappedAdmin() || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+      return isSuperAdmin() || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidEmailId(id) {
+      return id is string && id.size() >= 5 && id.size() <= 120
+        && id.matches('^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$');
+    }
+
+    function isValidOwner(data, emailId) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+      && data.keys().hasOnly(['email', 'role', 'createdAt'])
+      && data.email == emailId
+      && data.role == 'owner'
+      && data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    function isValidNotificationSettings(data) {
+      return data.keys().hasAll(['emailAccessKey', 'updatedAt'])
+      && data.keys().hasOnly(['emailAccessKey', 'updatedAt'])
+      && data.emailAccessKey is string && data.emailAccessKey.size() <= 100
+      && data.emailAccessKey.matches('^[A-Za-z0-9\\-]*$')
+      && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function studioPath() {
+      return /databases/$(database)/documents/studio/public;
+    }
+
+    // Data do pedido público: entre ontem e 40 dias à frente (a agenda mostra 28).
+    function isBookableDate(dateStr) {
+      return timestamp.date(int(dateStr[0:4]), int(dateStr[5:7]), int(dateStr[8:10])) > request.time - duration.value(2, 'd')
+        && timestamp.date(int(dateStr[0:4]), int(dateStr[5:7]), int(dateStr[8:10])) < request.time + duration.value(40, 'd');
+    }
+
+    // Se a Julia já salvou a agenda no painel, o pedido público precisa usar
+    // um horário da lista dela e não pode cair num dia bloqueado.
+    function respectsStudioSchedule(dateStr, timeStr) {
+      return !exists(studioPath())
+        || (get(studioPath()).data.timeSlots.hasAny([timeStr])
+          && !get(studioPath()).data.blockedDates.hasAny([dateStr]));
     }
 
     function isValidStudioConfig(data) {
@@ -97,7 +150,8 @@ service cloud.firestore {
 
     function isValidBookedSlot(data, slotId) {
       return data.keys().hasAll(['date', 'time', 'status', 'createdAt'])
-      && data.keys().hasOnly(['date', 'time', 'status', 'createdAt'])
+      && data.keys().hasOnly(['date', 'time', 'status', 'createdAt', 'appointmentId'])
+      && (!('appointmentId' in data) || isValidId(data.appointmentId))
       && data.date is string && data.date.size() == 10 && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
       && data.time is string && data.time.size() == 5 && data.time.matches('^[0-9]{2}:[0-9]{2}$')
       && data.status in ['pendente', 'confirmado', 'concluido', 'bloqueado']
@@ -181,10 +235,21 @@ service cloud.firestore {
     match /bookedSlots/{slotId} {
       allow get: if isValidSlotId(slotId);
       allow list: if request.query.limit <= 200;
+      // Visitante só cria um horário "pendente" junto com o pedido dele, no
+      // mesmo envio (o pedido precisa existir e apontar para este horário).
+      // Isso impede reservar horários soltos, sem pedido, para lotar a agenda.
       allow create: if isValidSlotId(slotId)
         && isValidBookedSlot(incoming(), slotId)
-        && (incoming().status == 'pendente' || isAdmin())
-        && incoming().createdAt == request.time;
+        && incoming().createdAt == request.time
+        && (
+          isAdmin()
+          || (incoming().status == 'pendente'
+            && 'appointmentId' in incoming()
+            && existsAfter(/databases/$(database)/documents/appointments/$(incoming().appointmentId))
+            && getAfter(/databases/$(database)/documents/appointments/$(incoming().appointmentId)).data.slotId == slotId
+            && isBookableDate(incoming().date)
+            && respectsStudioSchedule(incoming().date, incoming().time))
+        );
       allow update: if isAdmin()
         && isValidSlotId(slotId)
         && isValidBookedSlot(incoming(), slotId)
@@ -198,9 +263,13 @@ service cloud.firestore {
       allow create: if isValidId(appointmentId)
         && isValidAppointment(incoming())
         && (
+          // O horário não pode existir antes deste envio: fecha a brecha de
+          // criar um segundo pedido num horário que já estava pendente.
           (incoming().status == 'pendente'
+            && !exists(/databases/$(database)/documents/bookedSlots/$(incoming().slotId))
             && existsAfter(/databases/$(database)/documents/bookedSlots/$(incoming().slotId))
-            && getAfter(/databases/$(database)/documents/bookedSlots/$(incoming().slotId)).data.status == 'pendente')
+            && getAfter(/databases/$(database)/documents/bookedSlots/$(incoming().slotId)).data.status == 'pendente'
+            && getAfter(/databases/$(database)/documents/bookedSlots/$(incoming().slotId)).data.get('appointmentId', '') == appointmentId)
           || (isAdmin()
             && incoming().status in ['pendente', 'confirmado']
             && existsAfter(/databases/$(database)/documents/bookedSlots/$(incoming().slotId)))
@@ -233,10 +302,28 @@ service cloud.firestore {
     }
 
     match /admins/{uid} {
-      allow get: if isVerifiedUser() && isValidId(uid) && (request.auth.uid == uid || isBootstrappedAdmin());
-      allow list: if isBootstrappedAdmin() && request.query.limit <= 50;
-      allow create, update: if isBootstrappedAdmin() && isValidId(uid) && isValidAdminUser(incoming());
-      allow delete: if isBootstrappedAdmin() && isValidId(uid);
+      allow get: if isVerifiedUser() && isValidId(uid) && (request.auth.uid == uid || isSuperAdmin());
+      allow list: if isSuperAdmin() && request.query.limit <= 50;
+      allow create, update: if isSuperAdmin() && isValidId(uid) && isValidAdminUser(incoming());
+      allow delete: if isSuperAdmin() && isValidId(uid);
+    }
+
+    match /owners/{emailId} {
+      allow get: if isVerifiedUser() && isValidEmailId(emailId)
+        && (request.auth.token.email.lower() == emailId || isSuperAdmin());
+      allow list: if isSuperAdmin() && request.query.limit <= 20;
+      allow create: if isSuperAdmin() && isValidEmailId(emailId) && isValidOwner(incoming(), emailId);
+      allow update: if false;
+      allow delete: if isSuperAdmin() && isValidEmailId(emailId);
+    }
+
+    // Chave pública do serviço de aviso por e-mail (Web3Forms). Não é senha:
+    // ela só permite mandar e-mail para a Julia.
+    match /settings/{docId} {
+      allow get: if docId == 'notifications';
+      allow list: if false;
+      allow create, update: if isAdmin() && docId == 'notifications' && isValidNotificationSettings(incoming());
+      allow delete: if false;
     }
   }
 }

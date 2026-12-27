@@ -63,3 +63,21 @@ export function buildInstagramUrl(handle: string): string | null {
   if (!clean) return null;
   return `https://instagram.com/${clean}`;
 }
+
+/**
+ * Código do pedido mostrado para a cliente e para a Julia (ex.: JB-482913).
+ * Seis dígitos dão 900 mil combinações, então dois pedidos quase nunca
+ * saem com o mesmo código. Continua aceito pelas regras do banco (3 a 6 dígitos).
+ */
+export function generateBookingCode(): string {
+  const range = 900000;
+  let n: number;
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    const buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    n = buf[0] % range;
+  } else {
+    n = Math.floor(Math.random() * range);
+  }
+  return `JB-${100000 + n}`;
+}

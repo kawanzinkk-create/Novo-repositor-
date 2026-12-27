@@ -66,9 +66,9 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ open, onClose }) => 
       >
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#F4F2EE]">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#7A5B24]">
+            <div className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#7A5B24]">
               <ButterflyMark className="w-3.5 h-3.5 text-[#7A5B24]" />
-              <span>Privacidade e Dados</span>
+              <span>Seus dados</span>
             </div>
             <h2 id="privacy-modal-title" className="font-display text-2xl font-semibold">
               {PRIVACY_POLICY_CONTENT.title}
@@ -89,18 +89,18 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ open, onClose }) => 
         <div className="space-y-5">
           {PRIVACY_POLICY_CONTENT.sections.map((section) => (
             <div key={section.heading} className="space-y-1.5">
-              <h3 className="text-sm font-semibold text-[#111111]">{section.heading}</h3>
-              <p className="text-[13px] sm:text-sm leading-[1.75] text-[#5C5C5C]">{section.body}</p>
+              <h3 className="font-sans text-[16px] font-semibold text-[#111111]">{section.heading}</h3>
+              <p className="text-[15px] leading-[1.65] text-[#5C5C5C]">{section.body}</p>
             </div>
           ))}
         </div>
 
         <div className="pt-4 border-t border-[#F4F2EE] flex items-center justify-between gap-4">
-          <span className="text-xs text-[#5C5C5C]">{PRIVACY_POLICY_CONTENT.updatedAt}</span>
+          <span className="text-[13px] text-[#5C5C5C]">{PRIVACY_POLICY_CONTENT.updatedAt}</span>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] px-5 py-2 bg-[#111111] text-[#FFFFFF] text-xs font-medium hover:bg-[#7A5B24] transition-colors cursor-pointer"
+            className="min-h-[40px] px-5 py-2 bg-[#111111] text-[#FFFFFF] text-[14px] font-medium hover:bg-[#7A5B24] transition-colors cursor-pointer"
           >
             Entendido
           </button>

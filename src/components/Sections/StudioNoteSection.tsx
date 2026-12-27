@@ -7,6 +7,7 @@ import { StudioSettings } from '../../types';
 import { buildInstagramUrl } from '../../utils/formatters';
 import { ActionButton } from '../Buttons/ActionButton';
 import { ATELIER_EASE, EditorialReveal } from '../MotionPrimitives';
+import { SECTION_PADDING, SectionHeading } from '../Layout/SectionHeading';
 
 interface StudioNoteSectionProps {
   settings: StudioSettings;
@@ -58,19 +59,16 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings }
   }, [certOpen]);
 
   return (
-    <section
-      id="sobre"
-      className="scroll-mt-14 bg-[#111111] text-[#FFFFFF] py-20 sm:py-24"
-    >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-        {/* Left: Honest contained real portrait */}
-        <EditorialReveal className="lg:col-span-5">
-          <figure className="max-w-[300px] sm:max-w-[320px] mx-auto lg:mx-0 lg:max-w-none space-y-3">
+    <section id="sobre" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#F4F2EE] text-[#111111]`}>
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-14 items-center">
+        {/* Foto real da Julia */}
+        <EditorialReveal className="md:col-span-5">
+          <figure className="max-w-[240px] sm:max-w-[300px] md:max-w-none mx-auto md:mx-0">
             {!portraitError && (
-              <div className="aspect-[3/4] w-full overflow-hidden bg-[#1B1B1B] border border-white/15">
+              <div className="aspect-[3/4] w-full overflow-hidden bg-[#E5E5E5] border border-[#D8D3CA]">
                 <img
                   src={normalizeLegacyMediaUrl(settings.heroImage)}
-                  alt={`${settings.professionalName}, ${settings.professionalRole}`}
+                  alt={`${settings.professionalName}, ${settings.professionalRole.toLowerCase()}`}
                   width={900}
                   height={1600}
                   loading="lazy"
@@ -81,90 +79,71 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings }
                 />
               </div>
             )}
-            <figcaption className="flex items-center justify-between gap-3 text-[11px] font-medium tracking-[0.14em] uppercase text-[#D4D4D4]">
-              <span>{settings.professionalName}</span>
-              <span>{settings.professionalRole}</span>
-            </figcaption>
           </figure>
         </EditorialReveal>
 
-        {/* Right: Story, Instagram & real 200h certificate */}
-        <EditorialReveal delay={0.08} className="lg:col-span-7 space-y-6">
-          <div className="space-y-3">
-            <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#D4B47A]">
-              {ABOUT_PROFESSIONAL_CONTENT.kicker}
+        {/* Quem é, certificado e Instagram */}
+        <div className="md:col-span-7">
+          <SectionHeading kicker={ABOUT_PROFESSIONAL_CONTENT.kicker} title={ABOUT_PROFESSIONAL_CONTENT.title} />
+
+          <EditorialReveal delay={0.06} className="mt-5 space-y-5">
+            <p className="text-[16px] sm:text-[17px] leading-[1.65] text-[#333333] max-w-[52ch]">
+              {settings.professionalBio || ABOUT_PROFESSIONAL_CONTENT.defaultBio}
             </p>
-            <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-medium text-[#FFFFFF] leading-[1.08] tracking-[-0.02em]">
-              {settings.professionalName}{' '}
-              <em className="italic font-medium text-[#E7D8B8] block sm:inline">
-                · Esteticista formada (200h)
-              </em>
-            </h2>
-          </div>
 
-          <p className="text-[15px] leading-[1.85] text-[#D4D4D4] max-w-[52ch]">
-            {settings.professionalBio || ABOUT_PROFESSIONAL_CONTENT.defaultBio}
-          </p>
+            <p className="text-[16px] leading-[1.6] text-[#111111] border-l-2 border-[#7A5B24] pl-4 max-w-[48ch]">
+              {ABOUT_PROFESSIONAL_CONTENT.defaultPhilosophy}
+            </p>
 
-          <p className="text-[14px] leading-[1.8] text-[#FFFFFF] border-l border-[#D4B47A] pl-5 max-w-[48ch]">
-            {ABOUT_PROFESSIONAL_CONTENT.defaultPhilosophy}
-          </p>
+            <button
+              type="button"
+              onClick={() => setCertOpen(true)}
+              className="w-full max-w-md flex items-center gap-4 p-3 bg-[#FFFFFF] border border-[#D8D3CA] hover:border-[#111111] transition-colors text-left group cursor-pointer"
+            >
+              {!certImageError && (
+                <div className="w-20 aspect-[16/10] shrink-0 overflow-hidden bg-[#FAFAFA] border border-[#E5E5E5]">
+                  <img
+                    src={CERTIFICATE_CONTENT.imageUrl}
+                    alt={`Certificado de conclusão do ${CERTIFICATE_CONTENT.course.toLowerCase()}`}
+                    width={1600}
+                    height={1200}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={() => setCertImageError(true)}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="text-[15px] font-semibold text-[#111111]">{CERTIFICATE_CONTENT.shortLabel}</p>
+                <p className="mt-0.5 text-[14px] text-[#7A5B24] underline underline-offset-4">
+                  {CERTIFICATE_CONTENT.actionLabel}
+                </p>
+              </div>
+            </button>
 
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3 pt-1">
             {instagramUrl && (
               <a
                 href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[12px] font-medium tracking-[0.14em] uppercase text-[#FFFFFF] underline underline-offset-6 hover:text-[#D4B47A] transition-colors py-1 min-h-[44px]"
+                className="inline-flex items-center gap-1.5 min-h-[44px] text-[15px] font-medium text-[#111111] underline underline-offset-4 hover:text-[#7A5B24] transition-colors"
               >
                 <span>
+                  Meu Instagram:{' '}
                   {settings.instagramHandle.startsWith('@')
                     ? settings.instagramHandle
                     : `@${settings.instagramHandle}`}
                 </span>
-                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.4} aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
               </a>
             )}
-          </div>
-
-          {/* Sharp real certificate trigger */}
-          <button
-            type="button"
-            onClick={() => setCertOpen(true)}
-            className="w-full max-w-md flex items-center gap-4 p-3 bg-[#1B1B1B] border border-white/15 rounded-none hover:border-[#D4B47A] transition-colors text-left group cursor-pointer"
-          >
-            {!certImageError && (
-              <div className="w-24 aspect-[16/10] shrink-0 overflow-hidden bg-[#FFFFFF]">
-                <img
-                  src={CERTIFICATE_CONTENT.imageUrl}
-                  alt={`Certificado de Conclusão — ${CERTIFICATE_CONTENT.course}`}
-                  width={1600}
-                  height={1200}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  onError={() => setCertImageError(true)}
-                  className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
-                />
-              </div>
-            )}
-            <div className="min-w-0 flex-1 space-y-1">
-              <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#D4B47A]">
-                Formação concluída
-              </p>
-              <p className="text-[13px] font-medium text-[#FFFFFF] truncate">
-                {CERTIFICATE_CONTENT.shortLabel}
-              </p>
-            </div>
-            <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#D4D4D4] group-hover:text-[#D4B47A] shrink-0 pr-1">
-              Abrir
-            </span>
-          </button>
-        </EditorialReveal>
+          </EditorialReveal>
+        </div>
       </div>
 
-      {/* Sharp Lightbox Certificate Modal */}
+      {/* Janela do certificado */}
       <AnimatePresence>
         {certOpen && (
           <motion.div
@@ -189,8 +168,8 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings }
             >
               <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                 <div className="space-y-1">
-                  <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#7A5B24]">
-                    Formação verificada
+                  <p className="text-[12px] font-semibold tracking-[0.12em] uppercase text-[#7A5B24]">
+                    {CERTIFICATE_CONTENT.modalKicker}
                   </p>
                   <h2 id="cert-modal-title" className="font-display text-2xl font-medium">
                     {CERTIFICATE_CONTENT.modalTitle}
@@ -211,7 +190,7 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings }
                 <div className="bg-[#FAFAFA] border border-[#E5E5E5]">
                   <img
                     src={CERTIFICATE_CONTENT.imageUrl}
-                    alt={`Certificado de Conclusão — ${CERTIFICATE_CONTENT.course} — ${CERTIFICATE_CONTENT.studentName}`}
+                    alt={`Certificado de conclusão do ${CERTIFICATE_CONTENT.course.toLowerCase()}, em nome de ${CERTIFICATE_CONTENT.studentName}`}
                     width={1600}
                     height={1200}
                     loading="lazy"
@@ -223,7 +202,7 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings }
                 </div>
               )}
 
-              <div className="space-y-1 text-[13px] leading-relaxed text-[#5C5C5C]">
+              <div className="space-y-1 text-[15px] leading-relaxed text-[#5C5C5C]">
                 <p className="font-medium text-[#111111]">
                   {CERTIFICATE_CONTENT.course} · {CERTIFICATE_CONTENT.workload} ·{' '}
                   {CERTIFICATE_CONTENT.year}

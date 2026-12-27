@@ -3,13 +3,22 @@ import { useEffect, useRef, useState } from 'react';
 import { auth, googleProvider } from '../firebase';
 import {
   checkAdminAccess,
+  checkOwnerAccess,
   isBootstrappedAdminEmail,
   seedInitialCloudDataIfEmpty,
   subscribeAdminAppointments,
   subscribeAdminsList,
   subscribeAdminTestimonials,
+  subscribeOwnersList,
 } from '../services/database';
-import { AdminUser, Appointment, StudioSettings, Testimonial, Treatment } from '../types';
+import {
+  AdminUser,
+  Appointment,
+  OwnerUser,
+  StudioSettings,
+  Testimonial,
+  Treatment,
+} from '../types';
 
 export function useAuthAdmin(settings: StudioSettings, treatments: Treatment[]) {
   const [authUser, setAuthUser] = useState<User | null>(null);
@@ -18,6 +27,9 @@ export function useAuthAdmin(settings: StudioSettings, treatments: Treatment[]) 
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [adminTestimonials, setAdminTestimonials] = useState<Testimonial[]>([]);
   const [adminsList, setAdminsList] = useState<AdminUser[]>([]);
+  const [ownersList, setOwnersList] = useState<OwnerUser[]>([]);
+  // Pode liberar e remover acessos: e-mails fixos de suporte ou donas do painel.
+  const [canManageAccess, setCanManageAccess] = useState(false);
   const [adminError, setAdminError] = useState<string | null>(null);
 
   const settingsRef = useRef(settings);
@@ -32,14 +44,19 @@ export function useAuthAdmin(settings: StudioSettings, treatments: Treatment[]) 
       setAdminError(null);
       if (!user) {
         setIsAdmin(false);
+        setCanManageAccess(false);
         setAppointments([]);
         setAdminTestimonials([]);
         setAdminsList([]);
+        setOwnersList([]);
         setAuthLoading(false);
         return;
       }
 
-      const allowed = await checkAdminAccess(user);
+      const isSupport = isBootstrappedAdminEmail(user.email) && user.emailVerified;
+      const isOwner = isSupport ? false : await checkOwnerAccess(user);
+      const allowed = isSupport || isOwner || (await checkAdminAccess(user));
+      setCanManageAccess(isSupport || isOwner);
       setIsAdmin(allowed);
       setAuthLoading(false);
 
@@ -49,6 +66,7 @@ export function useAuthAdmin(settings: StudioSettings, treatments: Treatment[]) 
         setAppointments([]);
         setAdminTestimonials([]);
         setAdminsList([]);
+        setOwnersList([]);
       }
     });
 
@@ -80,9 +98,13 @@ export function useAuthAdmin(settings: StudioSettings, treatments: Treatment[]) 
     );
 
     let unsubAdmins: (() => void) | undefined;
-    if (isBootstrappedAdminEmail(authUser.email) && authUser.emailVerified) {
+    let unsubOwners: (() => void) | undefined;
+    if (canManageAccess) {
       unsubAdmins = subscribeAdminsList((list) => {
         setAdminsList(list);
+      });
+      unsubOwners = subscribeOwnersList((list) => {
+        setOwnersList(list);
       });
     }
 
@@ -90,8 +112,9 @@ export function useAuthAdmin(settings: StudioSettings, treatments: Treatment[]) 
       unsubAppointments();
       unsubTestimonials();
       unsubAdmins?.();
+      unsubOwners?.();
     };
-  }, [isAdmin, authUser]);
+  }, [isAdmin, authUser, canManageAccess]);
 
   const signInWithGoogle = async () => {
     await signInWithPopup(auth, googleProvider);
@@ -108,6 +131,8 @@ export function useAuthAdmin(settings: StudioSettings, treatments: Treatment[]) 
     appointments,
     adminTestimonials,
     adminsList,
+    ownersList,
+    canManageAccess,
     adminError,
     signInWithGoogle,
     signOutAdmin,

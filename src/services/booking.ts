@@ -163,32 +163,32 @@ export interface BookingValidationInput {
 
 export function validateBookingForm(input: BookingValidationInput): string | null {
   if (!input.treatmentId) {
-    return 'Nenhum protocolo ativo está disponível no momento.';
+    return 'Nenhum serviço disponível agora. Me chama no WhatsApp.';
   }
   if (!input.date) {
-    return 'Escolha uma data disponível no calendário.';
+    return 'Escolha um dia livre.';
   }
   if (!input.time) {
-    return 'Escolha um horário livre para continuar.';
+    return 'Escolha um horário livre.';
   }
   if (input.isTimeBooked) {
-    return 'Esse horário não está mais disponível. Selecione outro horário.';
+    return 'Esse horário acabou de ser pego. Escolha outro.';
   }
   if (input.clientName.trim().length < 2) {
-    return 'Informe seu nome completo para identificarmos a solicitação.';
+    return 'Escreva seu nome completo.';
   }
   let phoneDigits = input.clientPhone.replace(/\D/g, '');
   if (phoneDigits.length > 11 && phoneDigits.startsWith('55')) {
     phoneDigits = phoneDigits.slice(2);
   }
   if (!/^[1-9]{2}9\d{8}$/.test(phoneDigits)) {
-    return 'Informe DDD + celular com 9 dígitos (ex: (11) 98765-4321).';
+    return 'Confira o celular: DDD e 9 números, como (11) 98765-4321.';
   }
   if (input.clientAddress.trim().length < 4) {
-    return 'Informe o endereço completo (rua e número) para o atendimento a domicílio.';
+    return 'Escreva a rua e o número da sua casa.';
   }
   if (input.clientNeighborhood.trim().length < 2) {
-    return 'Informe o bairro para verificarmos o atendimento na região.';
+    return 'Escreva o seu bairro, para eu ver se consigo ir até você.';
   }
   return null;
 }

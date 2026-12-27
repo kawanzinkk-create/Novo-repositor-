@@ -4,7 +4,10 @@
 1. **Zero PII Exposure**: Customer names, phone numbers, street addresses, neighborhoods, complements, and skin notes live exclusively in `/appointments/{appointmentId}` and are strictly readable, updatable, and deletable only by verified admins (`isAdmin()`).
 2. **Atomic Slot Locking & Pending Confirmation**: Public visitors read `/bookedSlots/{slotId}` (which stores only `date`, `time`, `status`, `createdAt` — zero PII). Creating a public `/appointments/{appointmentId}` document forces `status == 'pendente'` and requires `existsAfter(/databases/$(database)/documents/bookedSlots/$(incoming().slotId))` with `status == 'pendente'` in the same atomic batch, preventing double-booking and preventing self-confirmation.
 3. **Immutable Timestamps & Keys**: Every create enforces `createdAt == request.time`, every update enforces `updatedAt == request.time` and preserves `createdAt`, and every schema strictly validates `hasAll` + `hasOnly` + `.size()` + type/regex bounds.
-4. **Verified Admin Only**: Admin access requires `request.auth != null && request.auth.token.email_verified == true && (request.auth.token.email in ['kawancardozokk@gmail.com', 'kawanzinkk@gmail.com'] || exists(/databases/$(database)/documents/admins/$(request.auth.uid)))`.
+4. **Verified Admin Only**: Admin access requires `request.auth != null && request.auth.token.email_verified == true` and one of: a bootstrapped support e-mail, an owner document at `/owners/{lowercase email}` (`isOwnerByEmail()`), or `/admins/{uid}`. Owner e-mails live only in the database, never in this public repository. Only bootstrapped support accounts and owners (`isSuperAdmin()`) can manage `/owners` and `/admins`.
+6. **Slot ↔ Appointment Link**: A public pending `/bookedSlots/{slotId}` must carry `appointmentId`, and that appointment must exist after the same batch and point back to the slot. A public appointment requires that the slot did NOT exist before the batch (`!exists`), closing the second-booking-on-a-pending-slot gap.
+7. **Public Booking Window**: Public bookings must fall between yesterday and 40 days ahead, use one of the studio `timeSlots`, and avoid `blockedDates` (when `/studio/public` exists).
+8. **App Check**: The client initializes Firebase App Check with reCAPTCHA v3 when `recaptchaSiteKey` is set in `firebase-applet-config.json`. Enforcement is switched on in the Firebase console.
 5. **Admin-Controlled Testimonials**: `/testimonials/{testimonialId}` only allows public `get` / `list` when `resource.data.active == true` (or admin), and writes are strictly restricted to verified admins.
 
 ## Dirty Dozen Adversarial Payloads
@@ -20,3 +23,6 @@
 10. Public user writing `/studio/public`, `/treatments/t1`, or `/testimonials/rev1` -> `PERMISSION_DENIED`
 11. Self-promoting to `/admins/{uid}` by non-bootstrapped user -> `PERMISSION_DENIED`
 12. Querying inactive testimonials (`active == false`) as a public visitor -> `PERMISSION_DENIED`
+13. Public client creating a pending `/bookedSlots` doc without an appointment in the same batch -> `PERMISSION_DENIED`
+14. Public client creating a second appointment on an already pending slot -> `PERMISSION_DENIED`
+15. Non-owner creating `/owners/{email}` -> `PERMISSION_DENIED`
