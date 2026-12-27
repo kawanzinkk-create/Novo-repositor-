@@ -106,10 +106,10 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
   return (
     <div className="lg:col-span-7 space-y-10">
       {activeTreatments.length > 1 && (
-        <div className="pb-6 border-b border-[#E7E2D8]">
+        <div className="pb-6 border-b border-[#2B2823]">
           <label
             htmlFor="treatment-select"
-            className="block text-[14px] font-bold text-[#7E5F2C] mb-1.5"
+            className="block text-[14px] font-bold text-[#C9A46A] mb-1.5"
           >
             Procedimento
           </label>
@@ -117,7 +117,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
             id="treatment-select"
             value={selectedTreatment?.id || ''}
             onChange={(e) => onSelectTreatmentId(e.target.value)}
-            className="w-full min-h-[44px] px-4 py-2 border border-[#E7E2D8] bg-[#FFFFFF] text-[15px] font-medium text-[#111012] focus:border-[#111012] focus:outline-none"
+            className="w-full min-h-[44px] px-4 py-2 border border-[#2B2823] bg-[#141317] text-[15px] font-medium text-[#F3EFE7] focus:border-[#C9A46A] focus:outline-none"
           >
             {activeTreatments.map((t) => (
               <option key={t.id} value={t.id}>
@@ -132,17 +132,17 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
       <div className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-[14px] font-bold text-[#7E5F2C]">
+            <p className="text-[14px] font-bold text-[#C9A46A]">
               1. Dia
             </p>
-            <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#111012]">
+            <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#F3EFE7]">
               Escolha o dia
             </h3>
           </div>
 
           {effectiveDate && (
-            <span className="text-[12px] font-medium text-[#66625B]">
-              Escolhido: <strong className="text-[#111012]">{formatDateReadable(effectiveDate)}</strong>
+            <span className="text-[12px] font-medium text-[#A8A39A]">
+              Escolhido: <strong className="text-[#F3EFE7]">{formatDateReadable(effectiveDate)}</strong>
             </span>
           )}
         </div>
@@ -150,7 +150,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
         {/* Atalho rápido: próximas datas com vaga */}
         {quickDates.length > 0 && (
           <div className="space-y-2.5">
-            <p className="text-[13px] font-semibold text-[#111012]">
+            <p className="text-[13px] font-semibold text-[#F3EFE7]">
               Próximas datas livres
             </p>
             <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
@@ -165,12 +165,12 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                     className={`shrink-0 min-w-[80px] px-3.5 py-3 border text-center transition-all cursor-pointer active:scale-[0.97] ${
                       isSelected
                         ? 'jb-gold-bg border-[#D4B07A] text-[#111012]'
-                        : 'bg-[#FFFFFF] border-[#E7E2D8] text-[#111012] hover:border-[#7E5F2C]'
+                        : 'bg-[#141317] border-[#2B2823] text-[#F3EFE7] hover:border-[#C9A46A]'
                     }`}
                   >
                     <span
                       className={`block text-[13px] tracking-[0.12em] uppercase ${
-                        isSelected ? 'text-[#111012]' : 'text-[#66625B]'
+                        isSelected ? 'text-[#F3EFE7]' : 'text-[#A8A39A]'
                       }`}
                     >
                       {day.weekdayShort}
@@ -180,7 +180,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                     </span>
                     <span
                       className={`block text-[13px] tabular-nums mt-1.5 leading-none ${
-                        isSelected ? 'text-[#111012]' : 'text-[#7E5F2C]'
+                        isSelected ? 'text-[#F3EFE7]' : 'text-[#C9A46A]'
                       }`}
                     >
                       {day.freeCount} {day.freeCount === 1 ? 'vaga' : 'vagas'}
@@ -197,7 +197,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
           type="button"
           onClick={() => setShowMobileCalendar((prev) => !prev)}
           aria-expanded={showMobileCalendar}
-          className="sm:hidden inline-flex items-center gap-2 text-[15px] font-medium text-[#111012] underline underline-offset-4 min-h-[44px] cursor-pointer"
+          className="sm:hidden inline-flex items-center gap-2 text-[15px] font-medium text-[#F3EFE7] underline underline-offset-4 min-h-[44px] cursor-pointer"
         >
           <span>{showMobileCalendar ? 'Fechar calendário' : 'Ver mais datas'}</span>
           <ChevronDown
@@ -213,10 +213,10 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
         <div
           className={`${
             showMobileCalendar ? 'block' : 'hidden'
-          } sm:block pt-5 border-t border-[#E7E2D8] space-y-4`}
+          } sm:block pt-5 border-t border-[#2B2823] space-y-4`}
         >
           <div className="flex items-center justify-between gap-3">
-            <span className="text-[13px] font-semibold tracking-[0.12em] uppercase text-[#111012]">
+            <span className="text-[13px] font-semibold tracking-[0.12em] uppercase text-[#F3EFE7]">
               {MONTH_NAMES_FULL[calendarMonth.month]} {calendarMonth.year}
             </span>
 
@@ -226,7 +226,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                 onClick={onPrevMonth}
                 disabled={!canGoPrevMonth}
                 aria-label="Mês anterior"
-                className="min-h-[40px] min-w-[40px] rounded-full inline-flex items-center justify-center text-[#111012] hover:text-[#7E5F2C] hover:bg-[#F8F6F1] disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                className="min-h-[40px] min-w-[40px] rounded-full inline-flex items-center justify-center text-[#F3EFE7] hover:text-[#C9A46A] hover:bg-[#1E1C20] disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" strokeWidth={1.4} />
               </button>
@@ -235,18 +235,18 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                 onClick={onNextMonth}
                 disabled={!canGoNextMonth}
                 aria-label="Próximo mês"
-                className="min-h-[40px] min-w-[40px] rounded-full inline-flex items-center justify-center text-[#111012] hover:text-[#7E5F2C] hover:bg-[#F8F6F1] disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                className="min-h-[40px] min-w-[40px] rounded-full inline-flex items-center justify-center text-[#F3EFE7] hover:text-[#C9A46A] hover:bg-[#1E1C20] disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer transition-colors"
               >
                 <ChevronRight className="w-4 h-4" strokeWidth={1.4} />
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-7 gap-y-1 text-center border-b border-[#E7E2D8] pb-2">
+          <div className="grid grid-cols-7 gap-y-1 text-center border-b border-[#2B2823] pb-2">
             {WEEKDAY_NAMES_SHORT.map((dayName) => (
               <div
                 key={dayName}
-                className="text-[13px] font-medium tracking-[0.08em] uppercase text-[#66625B]"
+                className="text-[13px] font-medium tracking-[0.08em] uppercase text-[#A8A39A]"
               >
                 {dayName}
               </div>
@@ -285,10 +285,10 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                     }`}
                     className={`min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-1 transition-colors duration-150 ${
                       disabled
-                        ? 'text-[#74706A]/70 cursor-not-allowed'
+                        ? 'text-[#8A857C]/70 cursor-not-allowed'
                         : isSelected
                         ? 'jb-gold-bg text-[#111012] cursor-pointer'
-                        : 'text-[#111012] hover:bg-[#F8F6F1] cursor-pointer'
+                        : 'text-[#F3EFE7] hover:bg-[#1E1C20] cursor-pointer'
                     }`}
                   >
                     <span
@@ -320,13 +320,13 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-2 text-[13px] text-[#66625B]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-2 text-[13px] text-[#A8A39A]">
             <span className="inline-flex items-center gap-2">
-              <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#7E5F2C]" />
+              <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#C9A46A]" />
               <span>Horário livre</span>
             </span>
             <span className="inline-flex items-center gap-2">
-              <span className="line-through text-[#74706A]">12</span>
+              <span className="line-through text-[#8A857C]">12</span>
               <span>Indisponível ou fechado</span>
             </span>
           </div>
@@ -334,19 +334,19 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
       </div>
 
       {/* Passo 2: horário */}
-      <div className="space-y-5 pt-8 border-t border-[#E7E2D8]">
+      <div className="space-y-5 pt-8 border-t border-[#2B2823]">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-1">
-            <p className="text-[14px] font-bold text-[#7E5F2C]">
+            <p className="text-[14px] font-bold text-[#C9A46A]">
               2. Horário
             </p>
-            <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#111012]">
+            <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#F3EFE7]">
               Escolha o horário
             </h3>
           </div>
 
           {settings.timeSlots.length > 0 && (
-            <span className="text-[12px] font-medium text-[#66625B] tabular-nums">
+            <span className="text-[12px] font-medium text-[#A8A39A] tabular-nums">
               {freeSlotsCount > 0
                 ? `${freeSlotsCount} ${freeSlotsCount === 1 ? 'horário livre' : 'horários livres'}`
                 : 'Dia cheio'}
@@ -355,7 +355,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
         </div>
 
         {settings.timeSlots.length === 0 ? (
-          <p className="text-[15px] text-[#66625B] py-2">
+          <p className="text-[15px] text-[#A8A39A] py-2">
             Ainda não abri horários aqui. Me chama no WhatsApp que a gente combina.
           </p>
         ) : (
@@ -379,8 +379,8 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                       onClick={() => setActivePeriod(group.key)}
                       className={`min-h-[40px] px-4 text-[14px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                         isActive
-                          ? 'bg-[#111012] border-[#111012] text-[#FFFFFF]'
-                          : 'bg-[#FFFFFF] border-[#E7E2D8] text-[#3D3A35] hover:border-[#7E5F2C]'
+                          ? 'bg-[#D4B07A] border-[#D4B07A] text-[#111012]'
+                          : 'bg-[#141317] border-[#2B2823] text-[#D9D4CA] hover:border-[#C9A46A]'
                       }`}
                     >
                       {group.label}{' '}
@@ -405,7 +405,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                       className={`min-h-[48px] px-3 border text-[16px] font-semibold tabular-nums transition-all duration-150 cursor-pointer active:scale-[0.96] ${
                         isPicked
                           ? 'jb-gold-bg border-[#D4B07A] text-[#111012]'
-                          : 'bg-[#FFFFFF] border-[#E7E2D8] text-[#111012] hover:border-[#7E5F2C]'
+                          : 'bg-[#141317] border-[#2B2823] text-[#F3EFE7] hover:border-[#C9A46A]'
                       }`}
                     >
                       {slot.time}
@@ -414,7 +414,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
                 })}
               </div>
             ) : (
-              <p className="text-[15px] text-[#66625B] py-2">
+              <p className="text-[15px] text-[#A8A39A] py-2">
                 Esse período já está cheio. Veja outro período ou outro dia.
               </p>
             )}
@@ -422,7 +422,7 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
           </div>
         )}
 
-        <p className="text-[13px] text-[#66625B] leading-relaxed">
+        <p className="text-[13px] text-[#A8A39A] leading-relaxed">
           Seus dados ficam guardados: só eu vejo.
         </p>
       </div>

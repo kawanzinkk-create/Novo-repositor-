@@ -34,7 +34,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
   onOpenPrivacy,
 }) => {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111012]">
+    <div className="min-h-screen flex flex-col jb-night text-[#F3EFE7]">
       <a
         href="#conteudo-agendamento"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#111012] focus:text-[#FFFFFF] focus:px-4 focus:py-2.5 focus:text-xs focus:font-medium focus:tracking-[0.14em] focus:uppercase"
@@ -42,7 +42,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
         Pular para o agendamento
       </a>
 
-      <header className="sticky top-0 z-40 bg-[#FFFFFF]/96 backdrop-blur-md border-b border-[#E7E2D8]">
+      <header className="sticky top-0 z-40 bg-[#FFFFFF] text-[#111012] border-b border-[#E7E2D8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 grid grid-cols-3 items-center">
           <div className="flex items-center">
             <button
