@@ -28,6 +28,8 @@ export const AutoVideo: React.FC<AutoVideoProps> = ({ src, poster, label, classN
   const [reduced] = useState(prefersReducedMotion);
   const [manualPlay, setManualPlay] = useState(false);
   const [ready, setReady] = useState(false);
+  // O navegador recusou tocar sozinho (ex.: iPhone no modo economia de bateria).
+  const [blocked, setBlocked] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -48,9 +50,9 @@ export const AutoVideo: React.FC<AutoVideoProps> = ({ src, poster, label, classN
     if (!el) return;
     const shouldPlay = visible && (!reduced || manualPlay);
     if (shouldPlay) {
-      el.play().catch(() => {
-        /* o navegador pode bloquear; fica a imagem de capa */
-      });
+      el.play()
+        .then(() => setBlocked(false))
+        .catch(() => setBlocked(true));
     } else {
       el.pause();
     }
@@ -67,15 +69,23 @@ export const AutoVideo: React.FC<AutoVideoProps> = ({ src, poster, label, classN
         muted
         loop
         playsInline
-        preload={eager ? 'auto' : 'none'}
+        preload={eager ? 'auto' : visible ? 'metadata' : 'none'}
         aria-label={label}
         onLoadedData={() => setReady(true)}
+        onPlaying={() => {
+          setReady(true);
+          setBlocked(false);
+        }}
         className={`relative w-full h-full object-cover transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}
       />
-      {reduced && !manualPlay && (
+      {((reduced && !manualPlay) || blocked) && (
         <button
           type="button"
-          onClick={() => setManualPlay(true)}
+          onClick={() => {
+            setManualPlay(true);
+            // Toque da pessoa: o navegador deixa tocar mesmo quando bloqueia o automático.
+            ref.current?.play().then(() => setBlocked(false)).catch(() => setBlocked(true));
+          }}
           aria-label={`Ver vídeo: ${label}`}
           className="absolute inset-0 flex items-center justify-center bg-black/15 cursor-pointer"
         >

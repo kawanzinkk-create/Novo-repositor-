@@ -387,6 +387,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
           title={BOOKING_SECTION_CONTENT.title}
           accent={BOOKING_SECTION_CONTENT.titleAccent}
           description={BOOKING_SECTION_CONTENT.description}
+          tone="dark"
           className="mb-6 sm:mb-10"
         />
 
