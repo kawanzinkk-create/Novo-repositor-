@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock } from 'lucide-react';
 import { MONTH_NAMES_FULL, WEEKDAY_NAMES_SHORT } from '../../data/schedule';
@@ -89,13 +89,15 @@ export const BookingSchedulePanel: React.FC<BookingSchedulePanelProps> = ({
     }
   }, [effectiveDate, groupedSlots, activePeriod]);
 
+  // Abre a aba do horário escolhido só quando o horário muda. Antes isso rodava
+  // também quando a cliente trocava de aba, e a aba voltava sozinha para a manhã.
+  const lastSyncedTime = useRef('');
   useEffect(() => {
-    if (!effectiveTime) return;
+    if (!effectiveTime || effectiveTime === lastSyncedTime.current) return;
+    lastSyncedTime.current = effectiveTime;
     const owner = groupedSlots.find((g) => g.items.some((s) => s.time === effectiveTime));
-    if (owner && owner.key !== activePeriod) {
-      setActivePeriod(owner.key);
-    }
-  }, [effectiveTime, groupedSlots, activePeriod]);
+    if (owner) setActivePeriod(owner.key);
+  }, [effectiveTime, groupedSlots]);
 
   const currentPeriodGroup =
     groupedSlots.find((g) => g.key === activePeriod) || groupedSlots[0];
