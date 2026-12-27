@@ -26,7 +26,6 @@ export const REAL_MEDIA = {
  * para abrir rápido no celular. O poster é a primeira imagem do vídeo.
  */
 export const REAL_VIDEOS = {
-  cover: { src: '/assets/julia/capa-ambiente.mp4', poster: '/assets/julia/capa-ambiente.webp' },
   mask: { src: '/assets/julia/atendimento-mascara.mp4', poster: '/assets/julia/atendimento-mascara.webp' },
   highFrequency: {
     src: '/assets/julia/atendimento-alta-frequencia.mp4',

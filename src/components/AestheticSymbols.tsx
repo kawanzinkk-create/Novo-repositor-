@@ -55,13 +55,13 @@ export const FacialContourFigure: React.FC<SymbolProps> = ({ className = 'w-64 h
 export const SectionDivider: React.FC = () => (
   <div aria-hidden="true" className="relative h-0 z-20 select-none pointer-events-none">
     <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex items-center -translate-y-1/2">
-      <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[#A3264F]/75 to-[#D4B47A]" />
+      <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[#A3264F]/75 to-[#F7B6CB]" />
       <div className="mx-3.5 flex items-center gap-1.5 shrink-0">
         <span className="w-1 h-1 rotate-45 bg-[#A3264F]" />
-        <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#D4B47A] to-[#A3264F] ring-1 ring-[#2B1620]/25" />
+        <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#F7B6CB] to-[#A3264F] ring-1 ring-[#2B1620]/25" />
         <span className="w-1 h-1 rotate-45 bg-[#A3264F]" />
       </div>
-      <div className="flex-1 h-px bg-gradient-to-l from-transparent via-[#A3264F]/75 to-[#D4B47A]" />
+      <div className="flex-1 h-px bg-gradient-to-l from-transparent via-[#A3264F]/75 to-[#F7B6CB]" />
     </div>
   </div>
 );

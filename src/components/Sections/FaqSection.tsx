@@ -7,7 +7,6 @@ import { FAQ_CONTENT } from '../../data/content';
 import { StudioSettings } from '../../types';
 import { formatCurrencyBRL } from '../../utils/formatters';
 import { SECTION_PADDING, SectionHeading } from '../Layout/SectionHeading';
-import { WhatsAppButton } from '../Layout/WhatsAppButton';
 import { ATELIER_EASE } from '../MotionPrimitives';
 
 interface FaqSectionProps {
@@ -112,7 +111,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
         <SectionHeading kicker={FAQ_CONTENT.kicker} title={FAQ_CONTENT.title} accent={FAQ_CONTENT.titleAccent} />
 
-        <div className="mt-6 sm:mt-10 jb-card px-5 divide-y divide-[#F3DDE4]">
+        <div className="mt-6 sm:mt-10 border-y border-[#F3DDE4] divide-y divide-[#F3DDE4]">
           {items.map((item) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
@@ -167,10 +166,17 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
           </button>
         )}
 
-        <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-          <p className="text-[16px] text-[#2B1620]">Ficou alguma dúvida?</p>
-          <WhatsAppButton href={askUrl}>{FAQ_CONTENT.askLabel}</WhatsAppButton>
-        </div>
+        <p className="mt-6 text-[16px] text-[#2B1620]">
+          Ficou alguma dúvida?{' '}
+          <a
+            href={askUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#A3264F] underline underline-offset-4 hover:text-[#2B1620]"
+          >
+            {FAQ_CONTENT.askLabel}
+          </a>
+        </p>
       </div>
     </section>
   );

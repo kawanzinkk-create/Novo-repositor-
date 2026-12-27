@@ -1,9 +1,7 @@
-import React, { useMemo, useState } from 'react';
-import { BookingSection } from '../../components/Booking/BookingSection';
+import React, { useMemo } from 'react';
 import { Footer } from '../../components/Footer/Footer';
 import { Header } from '../../components/Header/Header';
 import { AtendimentosSection } from '../../components/Sections/AtendimentosSection';
-import { BenefitsStrip } from '../../components/Layout/BenefitsStrip';
 import { FaqSection } from '../../components/Sections/FaqSection';
 import { HeroSection } from '../../components/Sections/HeroSection';
 import { ProtocolSection } from '../../components/Sections/ProtocolSection';
@@ -34,16 +32,10 @@ interface HomePageProps {
 export const HomePage: React.FC<HomePageProps> = ({
   settings: rawSettings,
   treatments: rawTreatments,
-  bookedSlots,
-  appointments,
   testimonials,
-  slotsSynced,
-  syncWarning,
   selectedTreatmentId,
-  onSelectTreatmentId,
   onSelectTreatmentAndScroll,
   onNavigateSection,
-  onCreateAppointment,
   onOpenOwnerPanel,
   onOpenPrivacy,
 }) => {
@@ -52,7 +44,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   const treatments = useMemo(() => upgradeTreatmentsCopy(rawTreatments), [rawTreatments]);
   const primaryTreatment = treatments.find((t) => t.active) || treatments[0];
   const hasActiveTestimonials = testimonials.some((t) => t.active);
-  const [prefilledSkinNotes] = useState<{ text: string; id: number } | null>(null);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#2B1620]">
@@ -78,9 +69,6 @@ export const HomePage: React.FC<HomePageProps> = ({
           onStartBooking={() => onNavigateSection('agendamento')}
         />
 
-        {/* Faixa de benefícios correndo */}
-        <BenefitsStrip />
-
         {/* 2. Atendimentos reais em vídeo (a prova logo no topo) */}
         <AtendimentosSection />
 
@@ -95,25 +83,11 @@ export const HomePage: React.FC<HomePageProps> = ({
         />
 
         {/* 5. Quem é a Julia */}
-        <StudioNoteSection settings={settings} />
+        <StudioNoteSection settings={settings} onStartBooking={() => onNavigateSection('agendamento')} />
 
         {hasActiveTestimonials && <TestimonialsSection testimonials={testimonials} />}
 
-        {/* 6. Agenda (com onde atende, taxa e pagamento) */}
-        <BookingSection
-          settings={settings}
-          treatments={treatments}
-          bookedSlots={bookedSlots}
-          appointments={appointments}
-          slotsSynced={slotsSynced}
-          syncWarning={syncWarning}
-          selectedTreatmentId={selectedTreatmentId}
-          onSelectTreatmentId={onSelectTreatmentId}
-          onCreateAppointment={onCreateAppointment}
-          prefilledSkinNotes={prefilledSkinNotes}
-        />
-
-        {/* 7. Dúvidas */}
+        {/* 6. Dúvidas (a agenda fica numa tela própria, que abre ao tocar em Marcar horário) */}
         <FaqSection settings={settings} />
       </main>
 
