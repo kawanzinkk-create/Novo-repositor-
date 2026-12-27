@@ -16,13 +16,13 @@ interface ProtocolSectionProps {
 }
 
 const DETAIL_ROWS = [
-  { key: 'what', label: 'O que é' },
-  { key: 'why', label: 'Para que serve' },
-  { key: 'feel', label: 'O que você sente' },
+  { key: 'gain', label: 'O que você ganha' },
+  { key: 'craft', label: 'O que entra de técnica' },
+  { key: 'feel', label: 'Como você se sente' },
 ] as const;
 
 /**
- * As 7 etapas, em fundo preto. Preço grande em dourado no topo.
+ * A sessão em 4 momentos (as 7 etapas do curso), em fundo preto. Preço grande em dourado no topo.
  * Cada etapa: número em Playfair dourado, o passo em palavras simples e o
  * nome do curso embaixo. Toque para abrir o que é, para que serve e o que
  * se sente. A primeira já vem aberta.
@@ -94,7 +94,7 @@ export const ProtocolSection: React.FC<ProtocolSectionProps> = ({
                       <span className="block font-display text-[23px] sm:text-[27px] font-medium leading-[1.2] text-[#FFFFFF] group-hover:text-[#E9D5B0] transition-colors">
                         {step.plain}
                       </span>
-                      <span className="mt-1.5 block text-[14px] text-[#A8A39A]">No curso: {step.technical}</span>
+                      <span className="mt-1.5 block text-[14px] text-[#A8A39A]">Etapas do curso: {step.technical}</span>
                     </span>
                     <Plus
                       className={`mt-1.5 w-6 h-6 shrink-0 text-[#C9A46A] transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
@@ -120,6 +120,11 @@ export const ProtocolSection: React.FC<ProtocolSectionProps> = ({
                               <dd className="mt-1 text-[16px] leading-[1.7] text-[#D9D4CA]">{step[row.key]}</dd>
                             </div>
                           ))}
+                          {step.note && (
+                            <p className="border-l border-[#C9A46A] pl-4 text-[15px] leading-[1.6] text-[#E8E4DC]">
+                              {step.note}
+                            </p>
+                          )}
                         </dl>
                       </motion.div>
                     )}

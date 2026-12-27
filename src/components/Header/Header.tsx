@@ -13,7 +13,7 @@ interface HeaderProps {
 
 /** Mesmos nomes dos títulos das seções, na mesma ordem da página. */
 const MENU_ITEMS = [
-  { id: 'tratamentos', label: 'Etapas da limpeza' },
+  { id: 'tratamentos', label: 'A sessão' },
   { id: 'atendimentos', label: 'Vídeos' },
   { id: 'resultados', label: 'Antes e depois' },
   { id: 'sobre', label: 'Quem é a Julia' },

@@ -71,7 +71,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           onSeeSteps={() => onNavigateSection('tratamentos')}
         />
 
-        {/* 2. As 7 etapas explicadas (o coração do site) */}
+        {/* 2. A sessão em 4 momentos (o coração do site) */}
         <ProtocolSection
           treatments={treatments}
           selectedTreatmentId={selectedTreatmentId}

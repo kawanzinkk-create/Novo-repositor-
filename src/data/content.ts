@@ -23,7 +23,7 @@ export const HERO_CONTENT = {
   titleAccent: 'de verdade',
   titleAfter: ', sem sair de casa.',
   description:
-    'Limpeza de pele profunda em 7 etapas, feita por mim no conforto da sua casa. Antes de começar, eu te explico cada passo.',
+    'Limpeza de pele profunda feita por esteticista formada, com técnica de curso e material separado para cada cliente. Tudo no conforto da sua casa.',
   payLine: 'Você só paga no dia, no Pix ou em dinheiro',
   homeNeeds: 'Você só precisa de um lugar para deitar e uma tomada. O resto eu levo.',
   primaryCta: PRIMARY_CTA_LABEL,
@@ -87,11 +87,11 @@ export const REAL_RESULTS_CONTENT = {
 } as const;
 
 export const PROTOCOL_SECTION_CONTENT = {
-  chapter: 'As etapas',
-  title: 'O que acontece em',
-  titleAccent: 'cada etapa',
+  chapter: 'A sessão',
+  title: 'O que acontece',
+  titleAccent: 'na sessão',
   intro:
-    'Limpeza de pele não é só tirar cravo. São 7 etapas, e cada uma tem um motivo. Toque em uma para ver o que é, para que serve e o que você sente.',
+    'Você não precisa saber nada nem preparar nada: é só deitar. As 7 etapas que eu aprendi no curso acontecem em 4 momentos. Toque em cada um para ver o que você ganha e o que entra de técnica.',
   ctaLabel: PRIMARY_CTA_LABEL,
   mirrorHeading: 'Para quem tem',
   responsibilityNote:
@@ -99,68 +99,53 @@ export const PROTOCOL_SECTION_CONTENT = {
 } as const;
 
 export interface ProtocolStep {
-  /** Nome que se usa no curso de estética. */
-  technical: string;
-  /** O mesmo passo em palavras de todo dia. */
+  /** O que a cliente ganha, como título. */
   plain: string;
-  what: string;
-  why: string;
+  /** Etapas do curso que entram neste momento. */
+  technical: string;
+  gain: string;
+  craft: string;
   feel: string;
+  /** Aviso curto e honesto, quando faz sentido. */
+  note?: string;
 }
 
 /**
- * As 7 etapas da limpeza de pele, como a Julia aprendeu no curso.
- * Regra: explicar o que é e para que serve, sem promessa de saúde ou de cura.
+ * A sessão em 4 momentos. Cada momento diz o que a cliente ganha e o que
+ * entra de técnica e formação. Não ensina a fazer: quem lê entende que é
+ * trabalho de profissional. Sem promessa de saúde ou de cura, e sem citar
+ * aparelho ou material que a Julia não confirmou.
  */
 export const PROTOCOL_STEPS: readonly ProtocolStep[] = [
   {
-    technical: 'Higienização',
-    plain: 'Lavar o rosto do jeito certo',
-    what: 'Lavo seu rosto com um sabonete próprio para o seu tipo de pele.',
-    why: 'Tira maquiagem, protetor, suor e oleosidade. Com o rosto limpo, eu consigo ver como a sua pele está hoje.',
-    feel: 'Água e espuma leve, como lavar o rosto em casa, só que com calma.',
+    plain: 'Uma sessão feita para a sua pele',
+    technical: 'Higienização e esfoliação',
+    gain: 'Antes de qualquer produto, eu olho sua pele de perto. A partir disso eu escolho o que usar em cada etapa. Nada de receita pronta igual para todo mundo.',
+    craft: 'Leitura do tipo de pele aprendida no curso e produtos de uso profissional, escolhidos para o que a sua pele mostra no dia.',
+    feel: 'Um rosto limpo e mais liso, pronto para o resto da sessão.',
   },
   {
-    technical: 'Esfoliação',
-    plain: 'Tirar a camada de pele morta',
-    what: 'Passo um produto que solta as células mortas que ficam por cima da pele.',
-    why: 'A pele fica mais lisa e os próximos produtos conseguem agir melhor.',
-    feel: 'Uma massagem leve, com textura um pouco áspera. Em pele sensível, uso uma versão mais suave.',
+    plain: 'Poros limpos por dentro',
+    technical: 'Emoliente e extração',
+    gain: 'Os cravos saem inteiros, inclusive os que o sabonete e a esfoliação de casa não alcançam.',
+    craft: 'A pele é preparada antes, para os cravos saírem com menos força. A extração é feita com técnica do curso e com material limpo e separado só para você.',
+    feel: 'É a parte que pode incomodar um pouco. Eu vou devagar e paro sempre que você pedir.',
+    note: 'Espremer cravo em casa, sem preparo e sem técnica, pode marcar e inflamar a pele. Por isso essa parte é só minha.',
   },
   {
-    technical: 'Emoliente',
-    plain: 'Amolecer os cravos',
-    what: 'Um produto que fica alguns minutos no rosto e amolece a oleosidade endurecida dentro dos poros.',
-    why: 'Com os cravos mais moles, eles saem com menos força. Isso machuca menos a pele.',
-    feel: 'Um creme parado no rosto. Não arde.',
-  },
-  {
-    technical: 'Extração',
-    plain: 'Tirar os cravos, um por um',
-    what: 'Aperto com cuidado cada cravo para ele sair inteiro.',
-    why: 'Limpa o poro por dentro, que é onde o sabonete de casa não chega.',
-    feel: 'É a parte que pode incomodar. Vou devagar e paro sempre que você pedir.',
-  },
-  {
+    plain: 'Pele mais calma depois da extração',
     technical: 'Alta frequência',
-    plain: 'Acalmar a pele depois dos cravos',
-    what: 'Um aparelho com ponta de vidro que passa sobre o rosto. Faz um zumbido baixo e pequenas faíscas que quase não se sente.',
-    why: 'É usado logo depois da extração, nos pontos onde tirei os cravos, para ajudar a pele a acalmar.',
-    feel: 'Um formigamento leve e um cheiro parecido com o de chuva. Usa marca-passo ou está grávida? Me avisa antes.',
+    gain: 'A vermelhidão dos pontos onde tirei os cravos tende a acalmar mais rápido.',
+    craft: 'Aparelho de alta frequência, de uso profissional, passado só nos pontos que precisam.',
+    feel: 'Um formigamento leve e um cheiro parecido com o de chuva.',
+    note: 'Usa marca-passo ou está grávida? Me avisa antes, que eu deixo essa etapa de fora.',
   },
   {
-    technical: 'Máscara',
-    plain: 'Hidratar e descansar',
-    what: 'Uma máscara escolhida para o que a sua pele pede no dia: acalmar, hidratar ou segurar a oleosidade.',
-    why: 'Devolve conforto e maciez depois de toda a limpeza.',
-    feel: 'Fresquinho. É a hora de fechar os olhos.',
-  },
-  {
-    technical: 'Proteção e orientação',
-    plain: 'Proteger e te ensinar',
-    what: 'Termino com hidratante e protetor solar.',
-    why: 'Depois da limpeza a pele fica mais sensível ao sol. Também te digo o que fazer em casa para o resultado durar mais.',
-    feel: 'Rosto leve, sem sensação de pele grudando.',
+    plain: 'Pele macia e protegida para os próximos dias',
+    technical: 'Máscara, proteção e orientação',
+    gain: 'Conforto e maciez depois de toda a limpeza, e o rosto protegido do sol, que nesses dias mancha mais fácil.',
+    craft: 'Máscara escolhida para o que a sua pele pede no dia, protetor solar e orientação de como cuidar em casa para o resultado durar.',
+    feel: 'É a hora de fechar os olhos. Você sai com o rosto leve.',
   },
 ];
 

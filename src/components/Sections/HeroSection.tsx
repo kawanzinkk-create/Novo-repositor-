@@ -76,7 +76,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ settings, onStartBooki
         <div className="flex items-center justify-center gap-8">
           {onSeeSteps && (
             <button type="button" onClick={onSeeSteps} className="jb-link text-[16px] cursor-pointer">
-              Ver as 7 etapas
+              Ver como é a sessão
             </button>
           )}
           <a
