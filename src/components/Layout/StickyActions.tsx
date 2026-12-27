@@ -61,7 +61,7 @@ export const StickyActions: React.FC<StickyActionsProps> = ({ settings, price, o
             <button
               type="button"
               onClick={onStartBooking}
-              className="flex-1 min-h-[50px] rounded-full jb-gold-bg jb-shine text-[#111111] text-[16px] font-semibold inline-flex items-center justify-center cursor-pointer active:scale-[0.97] transition-transform"
+              className="flex-1 min-h-[50px] rounded-full jb-rose-bg jb-shine text-[#FFFFFF] text-[16px] font-semibold inline-flex items-center justify-center cursor-pointer active:scale-[0.97] transition-transform"
             >
               <span>
                 {PRIMARY_CTA_LABEL} · {formatCurrencyBRL(price)}

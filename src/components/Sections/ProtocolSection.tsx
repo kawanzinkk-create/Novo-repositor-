@@ -47,7 +47,7 @@ export const ProtocolSection: React.FC<ProtocolSectionProps> = ({
   const skinList = joinWithOr(SKIN_SIGNS_CONTENT.items.map((item) => item.technicalName));
 
   return (
-    <section id="tratamentos" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#FFFFFF] text-[#111111]`}>
+    <section id="tratamentos" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#FFF5F7] text-[#2B1620]`}>
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionHeading
           kicker={PROTOCOL_SECTION_CONTENT.chapter}
@@ -68,7 +68,7 @@ export const ProtocolSection: React.FC<ProtocolSectionProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.45, delay: (step.index % 2) * 0.08, ease: ATELIER_EASE }}
-                className={`jb-card transition-shadow ${isOpen ? 'ring-1 ring-[#C9A15A]' : ''}`}
+                className={`jb-card transition-shadow ${isOpen ? 'ring-1 ring-[#CF2F67]' : ''}`}
               >
                 <button
                   type="button"
@@ -78,14 +78,14 @@ export const ProtocolSection: React.FC<ProtocolSectionProps> = ({
                   className="w-full min-h-[96px] p-4 text-left flex flex-col gap-2.5 cursor-pointer"
                 >
                   <span className="flex items-center justify-between">
-                    <span className="w-8 h-8 rounded-full jb-gold-bg text-[#111111] text-[15px] font-bold flex items-center justify-center tabular-nums">
+                    <span className="w-8 h-8 rounded-full jb-rose-bg text-[#FFFFFF] text-[15px] font-bold flex items-center justify-center tabular-nums">
                       {step.index + 1}
                     </span>
                     <motion.span animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
-                      <ChevronDown className="w-4 h-4 text-[#7A5B24]" strokeWidth={2} aria-hidden="true" />
+                      <ChevronDown className="w-4 h-4 text-[#A3264F]" strokeWidth={2} aria-hidden="true" />
                     </motion.span>
                   </span>
-                  <span className="font-sans text-[15px] sm:text-[17px] font-semibold text-[#111111] leading-snug">
+                  <span className="font-sans text-[15px] sm:text-[17px] font-semibold text-[#2B1620] leading-snug">
                     {step.title || `Passo ${step.index + 1}`}
                   </span>
                 </button>
@@ -99,7 +99,7 @@ export const ProtocolSection: React.FC<ProtocolSectionProps> = ({
                       transition={{ duration: 0.22, ease: ATELIER_EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="px-4 pb-4 text-[14px] sm:text-[15px] leading-[1.55] text-[#5C5C5C]">{step.detail}</p>
+                      <p className="px-4 pb-4 text-[14px] sm:text-[15px] leading-[1.55] text-[#6B4A57]">{step.detail}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -109,7 +109,7 @@ export const ProtocolSection: React.FC<ProtocolSectionProps> = ({
         </ol>
 
         <EditorialReveal className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-          <p className="text-[16px] leading-[1.6] text-[#111111] max-w-[52ch]">
+          <p className="text-[16px] leading-[1.6] text-[#2B1620] max-w-[52ch]">
             {PROTOCOL_SECTION_CONTENT.responsibilityNote}
           </p>
           <PrimaryButton onClick={() => onSelectTreatment(primary.id)} full className="sm:w-auto shrink-0">
@@ -118,22 +118,22 @@ export const ProtocolSection: React.FC<ProtocolSectionProps> = ({
         </EditorialReveal>
 
         {extras.length > 0 && (
-          <div className="mt-10 jb-card px-5 divide-y divide-[#E5E5E5]">
-            <p className="py-4 text-[17px] font-semibold text-[#111111]">Outros serviços</p>
+          <div className="mt-10 jb-card px-5 divide-y divide-[#F3DDE4]">
+            <p className="py-4 text-[17px] font-semibold text-[#2B1620]">Outros serviços</p>
             {extras.map((item) => {
               const isSelected = item.id === selectedTreatmentId;
               return (
                 <div key={item.id} className="py-4 flex items-center justify-between gap-4">
                   <div>
-                    <h4 className="text-[16px] font-semibold text-[#111111]">{item.name}</h4>
-                    <p className="text-[14px] text-[#5C5C5C] tabular-nums mt-0.5">
+                    <h4 className="text-[16px] font-semibold text-[#2B1620]">{item.name}</h4>
+                    <p className="text-[14px] text-[#6B4A57] tabular-nums mt-0.5">
                       {item.durationMinutes} min · {formatCurrencyBRL(item.price)}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => onSelectTreatment(item.id)}
-                    className={`jb-editorial-link min-h-[44px] cursor-pointer ${isSelected ? 'text-[#7A5B24]' : ''}`}
+                    className={`jb-editorial-link min-h-[44px] cursor-pointer ${isSelected ? 'text-[#A3264F]' : ''}`}
                   >
                     Marcar
                   </button>

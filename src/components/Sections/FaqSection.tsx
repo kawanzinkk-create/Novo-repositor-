@@ -108,11 +108,11 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
   )}`;
 
   return (
-    <section id="duvidas" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#FAF6F0] text-[#111111]`}>
+    <section id="duvidas" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#FFFFFF] text-[#2B1620]`}>
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
         <SectionHeading kicker={FAQ_CONTENT.kicker} title={FAQ_CONTENT.title} accent={FAQ_CONTENT.titleAccent} />
 
-        <div className="mt-6 sm:mt-10 jb-card px-5 divide-y divide-[#EDE3D2]">
+        <div className="mt-6 sm:mt-10 jb-card px-5 divide-y divide-[#F3DDE4]">
           {items.map((item) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
@@ -126,13 +126,13 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
                     onClick={() => setOpenId(isOpen ? null : item.id)}
                     className="w-full min-h-[56px] py-3 flex items-center justify-between gap-4 text-left cursor-pointer group"
                   >
-                    <span className="font-sans text-[16px] sm:text-[17px] font-semibold text-[#111111] group-hover:text-[#7A5B24] transition-colors leading-snug">
+                    <span className="font-sans text-[16px] sm:text-[17px] font-semibold text-[#2B1620] group-hover:text-[#A3264F] transition-colors leading-snug">
                       {item.question}
                     </span>
                     <motion.span
                       animate={{ rotate: isOpen ? 180 : 0 }}
                       transition={{ duration: 0.2, ease: ATELIER_EASE }}
-                      className="text-[#111111] shrink-0"
+                      className="text-[#2B1620] shrink-0"
                     >
                       <ChevronDown className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
                     </motion.span>
@@ -148,7 +148,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
                       transition={{ duration: 0.22, ease: ATELIER_EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-4 pr-8 text-[16px] leading-[1.6] text-[#5C5C5C]">{item.answer}</p>
+                      <p className="pb-4 pr-8 text-[16px] leading-[1.6] text-[#6B4A57]">{item.answer}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -161,14 +161,14 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
           <button
             type="button"
             onClick={() => setShowAll(true)}
-            className="mt-4 min-h-[44px] text-[15px] font-semibold text-[#7A5B24] underline underline-offset-4 hover:text-[#111111] cursor-pointer"
+            className="mt-4 min-h-[44px] text-[15px] font-semibold text-[#A3264F] underline underline-offset-4 hover:text-[#2B1620] cursor-pointer"
           >
             {FAQ_CONTENT.moreLabel} ({allItems.length - items.length})
           </button>
         )}
 
         <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-          <p className="text-[16px] text-[#111111]">Ficou alguma dúvida?</p>
+          <p className="text-[16px] text-[#2B1620]">Ficou alguma dúvida?</p>
           <WhatsAppButton href={askUrl}>{FAQ_CONTENT.askLabel}</WhatsAppButton>
         </div>
       </div>
