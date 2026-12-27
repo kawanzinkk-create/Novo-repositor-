@@ -55,7 +55,7 @@ export function buildReferralLink(referrerName: string): string {
 /** Texto que vai junto do cartão ou do link. */
 export function buildReferralMessage(referrerName: string): string {
   const name = cleanName(referrerName);
-  const intro = name ? `${SHARE_CONTENT.message} (fala que foi ${name} que indicou)` : SHARE_CONTENT.message;
+  const intro = name ? `${SHARE_CONTENT.message} (fala que foi ${name} quem indicou)` : SHARE_CONTENT.message;
   return `${intro}\n${buildReferralLink(referrerName)}`;
 }
 

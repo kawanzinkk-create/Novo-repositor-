@@ -75,7 +75,7 @@ export function buildStudioToClientWhatsAppUrl(
     '',
     `Só deixa separado um lugar para você deitar e uma tomada perto. O pagamento é no dia, no Pix ou em dinheiro (${formatCurrencyBRL(appointment.treatmentPrice)}).`,
     '',
-    'Qualquer coisa é só me chamar por aqui!',
+    'Qualquer coisa, é só me chamar por aqui!',
   ].join('\n');
 
   return `https://wa.me/${clientDigits}?text=${encodeURIComponent(message)}`;

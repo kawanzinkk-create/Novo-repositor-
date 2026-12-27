@@ -23,7 +23,7 @@ export const HERO_CONTENT = {
   titleAccent: 'de verdade',
   titleAfter: ', sem sair de casa.',
   description:
-    'Limpeza de pele profunda feita por esteticista formada, com técnica de curso e material separado para cada cliente. Tudo no conforto da sua casa.',
+    'Limpeza de pele profunda, feita por esteticista formada, com a técnica aprendida no curso e material separado para cada cliente. Tudo no conforto da sua casa.',
   payLine: 'Você só paga no dia, no Pix ou em dinheiro',
   homeNeeds: 'Você só precisa de um lugar para deitar e uma tomada. O resto eu levo.',
   primaryCta: PRIMARY_CTA_LABEL,
@@ -61,7 +61,7 @@ export const REAL_RESULTS_CONTENT = {
       tab: 'Cliente',
       heading: 'Nariz sem cravos, poros livres',
       caption:
-        'Mesma cliente, mesma luz, sem filtro. A foto do depois foi tirada logo depois da limpeza: a pele ainda está um pouco vermelha, o que é normal nessa hora e passa.',
+        'Mesma cliente, mesma luz, sem filtro. A foto do depois foi tirada logo após a limpeza: a pele ainda está um pouco vermelha, o que é normal nessa hora e passa.',
     },
   ],
   points: [
@@ -91,7 +91,7 @@ export const BEFORE_BOOKING_CONTENT = {
     'tem pele muito sensível ou alergia a algum produto',
     'está grávida ou usa marca-passo, aparelho nos dentes, implante dentário, pino ou placa de metal no corpo, ou piercing',
   ],
-  note: 'Peço que me conte qualquer alergia ou irritação na pele, para eu adaptar a melhor limpeza para a sua pele.',
+  note: 'Peço que me conte qualquer alergia ou irritação na pele, para eu adaptar a limpeza à sua pele.',
 } as const;
 
 /** Indicação: no bairro, quem fecha serviço é a amiga que indica. */
@@ -100,7 +100,7 @@ export const SHARE_CONTENT = {
   titleAccent: 'ia gostar?',
   text: 'Manda o meu site para ela pelo WhatsApp. Leva dois toques.',
   button: 'Indicar para uma amiga',
-  message: 'Olha que legal: a Julia faz limpeza de pele em casa e explica cada etapa. Dá uma olhada:',
+  message: 'Olha que legal: a Julia faz limpeza de pele profunda em casa. Dá uma olhada:',
 } as const;
 
 export const SKIN_SIGNS_CONTENT = {
