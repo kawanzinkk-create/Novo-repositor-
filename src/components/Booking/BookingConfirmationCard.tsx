@@ -56,7 +56,7 @@ export const BookingConfirmationCard: React.FC<BookingConfirmationCardProps> = (
       transition={{ duration: 0.35, ease: ATELIER_EASE }}
       ref={reviewRef}
       tabIndex={-1}
-      className="rounded-[16px] bg-[#FFFFFF] border-2 border-[#7E5F2C] p-5 sm:p-8 max-w-2xl focus:outline-none"
+      className="rounded-[16px] bg-[#141317] border-2 border-[#C9A46A] p-5 sm:p-8 max-w-2xl focus:outline-none"
     >
       {/* Comemoração rápida: o pedido foi guardado */}
       <div className="relative w-14 h-14 mb-4">
@@ -64,9 +64,9 @@ export const BookingConfirmationCard: React.FC<BookingConfirmationCardProps> = (
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: 'spring', stiffness: 380, damping: 16, delay: 0.1 }}
-          className="absolute inset-0 rounded-full jb-rose-bg flex items-center justify-center shadow-[0_10px_24px_-8px_rgba(168,70,31,0.6)]"
+          className="absolute inset-0 rounded-full jb-gold-bg flex items-center justify-center shadow-[0_10px_24px_-8px_rgba(168,70,31,0.6)]"
         >
-          <Check className="w-7 h-7 text-[#FFFFFF]" strokeWidth={2.5} aria-hidden="true" />
+          <Check className="w-7 h-7 text-[#111012]" strokeWidth={2.5} aria-hidden="true" />
         </motion.span>
         {[
           { top: '-10px', left: '-12px', delay: '0.25s' },
@@ -77,7 +77,7 @@ export const BookingConfirmationCard: React.FC<BookingConfirmationCardProps> = (
           <span
             key={i}
             aria-hidden="true"
-            className="jb-sparkle absolute text-[#7E5F2C]"
+            className="jb-sparkle absolute text-[#C9A46A]"
             style={{ top: spark.top, left: spark.left, animationDelay: spark.delay }}
           >
             <Sparkle className="w-4 h-4 fill-current" strokeWidth={0} />
@@ -85,11 +85,11 @@ export const BookingConfirmationCard: React.FC<BookingConfirmationCardProps> = (
         ))}
       </div>
 
-      <p className="text-[14px] font-bold text-[#7E5F2C]">Pedido guardado. Falta só um passo</p>
-      <h3 className="mt-2 font-display text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em] leading-[1.2] text-[#111012]">
+      <p className="text-[14px] font-bold text-[#C9A46A]">Pedido guardado. Falta só um passo</p>
+      <h3 className="mt-2 font-display text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em] leading-[1.2] text-[#F3EFE7]">
         Seu pedido ainda não chegou no meu WhatsApp
       </h3>
-      <p className="mt-3 text-[16px] leading-[1.6] text-[#3D3A35]">
+      <p className="mt-3 text-[16px] leading-[1.6] text-[#D9D4CA]">
         Toque no botão verde abaixo. Ele abre meu WhatsApp com a mensagem pronta. É só enviar, e eu
         respondo confirmando se consigo ir até você nesse horário.
       </p>
@@ -100,23 +100,23 @@ export const BookingConfirmationCard: React.FC<BookingConfirmationCardProps> = (
         </WhatsAppButton>
       </div>
 
-      <dl className="mt-6 bg-[#F8F6F1] px-4 divide-y divide-[#E7E2D8] text-[15px]">
+      <dl className="mt-6 bg-[#0C0B0E] px-4 divide-y divide-[#2B2823] text-[15px]">
         {rows.map((row) => (
           <div key={row.label} className="py-2.5 flex justify-between gap-4">
-            <dt className="text-[#66625B] shrink-0">{row.label}</dt>
-            <dd className="font-medium text-[#111012] text-right break-words">{row.value}</dd>
+            <dt className="text-[#A8A39A] shrink-0">{row.label}</dt>
+            <dd className="font-medium text-[#F3EFE7] text-right break-words">{row.value}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-[14px] text-[#66625B]">
+      <p className="mt-3 text-[14px] text-[#A8A39A]">
         {BOOKING_SECTION_CONTENT.paymentNotice} Número do pedido: {submittedRequest.code}.
       </p>
 
-      <div className="mt-5 pt-4 border-t border-[#E7E2D8] flex flex-wrap items-center gap-x-6 gap-y-2">
+      <div className="mt-5 pt-4 border-t border-[#2B2823] flex flex-wrap items-center gap-x-6 gap-y-2">
         <button
           type="button"
           onClick={onCopyConfirmation}
-          className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] text-[#111012] underline underline-offset-4 hover:text-[#7E5F2C] cursor-pointer"
+          className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] text-[#F3EFE7] underline underline-offset-4 hover:text-[#C9A46A] cursor-pointer"
         >
           <Copy className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
           <span>{copiedMessage ? 'Mensagem copiada!' : 'Copiar a mensagem'}</span>
@@ -124,7 +124,7 @@ export const BookingConfirmationCard: React.FC<BookingConfirmationCardProps> = (
         <button
           type="button"
           onClick={onResetBooking}
-          className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] text-[#66625B] underline underline-offset-4 hover:text-[#111012] cursor-pointer"
+          className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] text-[#A8A39A] underline underline-offset-4 hover:text-[#F3EFE7] cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
           <span>Fazer outro pedido</span>

@@ -377,7 +377,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
   return (
     <section
       id="agendamento"
-      className={`scroll-mt-14 ${SECTION_PADDING} bg-[#F8F6F1] text-[#111012]`}
+      className={`scroll-mt-14 ${SECTION_PADDING} bg-[#0C0B0E] text-[#F3EFE7]`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionHeading
@@ -389,8 +389,8 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
         />
 
         {(!slotsSynced || syncWarning) && (
-          <div className="mb-8 border border-[#E7E2D8] bg-[#FFFFFF] p-4 flex items-start gap-3 text-[14px] text-[#66625B] max-w-3xl">
-            <Info className="w-4 h-4 text-[#7E5F2C] shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="mb-8 border border-[#2B2823] bg-[#141317] p-4 flex items-start gap-3 text-[14px] text-[#A8A39A] max-w-3xl">
+            <Info className="w-4 h-4 text-[#C9A46A] shrink-0 mt-0.5" aria-hidden="true" />
             <p className="leading-relaxed">
               {syncWarning ||
                 'Atualizando os horários livres agora. Assim que você enviar, eu confirmo tudo com você.'}
@@ -446,12 +446,12 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
             />
 
             {/* Right 5 Cols: Dados & Resumo (sticky for balanced desktop layout) */}
-            <div className="lg:col-span-5 lg:sticky lg:top-20 lg:border-l lg:border-[#E7E2D8] lg:pl-12 pt-8 border-t border-[#E7E2D8] lg:pt-0 lg:border-t-0 space-y-6">
+            <div className="lg:col-span-5 lg:sticky lg:top-20 lg:border-l lg:border-[#2B2823] lg:pl-12 pt-8 border-t border-[#2B2823] lg:pt-0 lg:border-t-0 space-y-6">
               <div className="space-y-1">
-                <p className="text-[14px] font-bold text-[#7E5F2C]">
+                <p className="text-[14px] font-bold text-[#C9A46A]">
                   3. Seus dados
                 </p>
-                <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#111012]">
+                <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#F3EFE7]">
                   Onde eu vou te atender
                 </h3>
               </div>
@@ -460,7 +460,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                 <div>
                   <label
                     htmlFor="client-name"
-                    className="block text-[14px] font-semibold text-[#111012] mb-1"
+                    className="block text-[14px] font-semibold text-[#F3EFE7] mb-1"
                   >
                     Nome completo *
                   </label>
@@ -472,14 +472,14 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
                     placeholder="Ex.: Maria da Silva"
-                    className="w-full min-h-[50px] px-4 py-2 border border-[#E7E2D8] bg-[#FFFFFF] text-base sm:text-[15px] text-[#111012] placeholder:text-[#74706A] focus:border-[#7E5F2C] focus:ring-2 focus:ring-[#EFE6D3] focus:outline-none transition-colors"
+                    className="w-full min-h-[50px] px-4 py-2 border border-[#2B2823] bg-[#141317] text-base sm:text-[15px] text-[#F3EFE7] placeholder:text-[#8A857C] focus:border-[#C9A46A] focus:ring-2 focus:ring-[#2B2823] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="client-phone"
-                    className="block text-[14px] font-semibold text-[#111012] mb-1"
+                    className="block text-[14px] font-semibold text-[#F3EFE7] mb-1"
                   >
                     Telefone com DDD *
                   </label>
@@ -492,14 +492,14 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     value={clientPhone}
                     onChange={(e) => setClientPhone(formatPhoneMask(e.target.value))}
                     placeholder="(11) 90000-0000"
-                    className="w-full min-h-[50px] px-4 py-2 border border-[#E7E2D8] bg-[#FFFFFF] text-base sm:text-[15px] text-[#111012] tabular-nums placeholder:text-[#74706A] focus:border-[#7E5F2C] focus:ring-2 focus:ring-[#EFE6D3] focus:outline-none transition-colors"
+                    className="w-full min-h-[50px] px-4 py-2 border border-[#2B2823] bg-[#141317] text-base sm:text-[15px] text-[#F3EFE7] tabular-nums placeholder:text-[#8A857C] focus:border-[#C9A46A] focus:ring-2 focus:ring-[#2B2823] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="client-address"
-                    className="block text-[14px] font-semibold text-[#111012] mb-1"
+                    className="block text-[14px] font-semibold text-[#F3EFE7] mb-1"
                   >
                     Rua e número *
                   </label>
@@ -511,7 +511,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     value={clientAddress}
                     onChange={(e) => setClientAddress(e.target.value)}
                     placeholder="Ex.: Rua das Flores, 120"
-                    className="w-full min-h-[50px] px-4 py-2 border border-[#E7E2D8] bg-[#FFFFFF] text-base sm:text-[15px] text-[#111012] placeholder:text-[#74706A] focus:border-[#7E5F2C] focus:ring-2 focus:ring-[#EFE6D3] focus:outline-none transition-colors"
+                    className="w-full min-h-[50px] px-4 py-2 border border-[#2B2823] bg-[#141317] text-base sm:text-[15px] text-[#F3EFE7] placeholder:text-[#8A857C] focus:border-[#C9A46A] focus:ring-2 focus:ring-[#2B2823] focus:outline-none transition-colors"
                   />
                 </div>
 
@@ -519,7 +519,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   <div>
                     <label
                       htmlFor="client-neighborhood"
-                      className="block text-[14px] font-semibold text-[#111012] mb-1"
+                      className="block text-[14px] font-semibold text-[#F3EFE7] mb-1"
                     >
                       Bairro *
                     </label>
@@ -530,14 +530,14 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       value={clientNeighborhood}
                       onChange={(e) => setClientNeighborhood(e.target.value)}
                       placeholder="Ex.: Penha"
-                      className="w-full min-h-[50px] px-4 py-2 border border-[#E7E2D8] bg-[#FFFFFF] text-base sm:text-[15px] text-[#111012] placeholder:text-[#74706A] focus:border-[#7E5F2C] focus:ring-2 focus:ring-[#EFE6D3] focus:outline-none transition-colors"
+                      className="w-full min-h-[50px] px-4 py-2 border border-[#2B2823] bg-[#141317] text-base sm:text-[15px] text-[#F3EFE7] placeholder:text-[#8A857C] focus:border-[#C9A46A] focus:ring-2 focus:ring-[#2B2823] focus:outline-none transition-colors"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="client-complement"
-                      className="block text-[14px] font-semibold text-[#111012] mb-1"
+                      className="block text-[14px] font-semibold text-[#F3EFE7] mb-1"
                     >
                       Complemento
                     </label>
@@ -547,7 +547,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       value={clientComplement}
                       onChange={(e) => setClientComplement(e.target.value)}
                       placeholder="Ex.: casa 2, bloco B"
-                      className="w-full min-h-[50px] px-4 py-2 border border-[#E7E2D8] bg-[#FFFFFF] text-base sm:text-[15px] text-[#111012] placeholder:text-[#74706A] focus:border-[#7E5F2C] focus:ring-2 focus:ring-[#EFE6D3] focus:outline-none transition-colors"
+                      className="w-full min-h-[50px] px-4 py-2 border border-[#2B2823] bg-[#141317] text-base sm:text-[15px] text-[#F3EFE7] placeholder:text-[#8A857C] focus:border-[#C9A46A] focus:ring-2 focus:ring-[#2B2823] focus:outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -556,7 +556,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowSkinNotes(true)}
-                    className="text-[15px] font-medium text-[#7E5F2C] hover:text-[#111012] underline underline-offset-4 min-h-[44px] cursor-pointer"
+                    className="text-[15px] font-medium text-[#C9A46A] hover:text-[#F3EFE7] underline underline-offset-4 min-h-[44px] cursor-pointer"
                   >
                     + Me contar como sua pele está hoje (opcional)
                   </button>
@@ -565,12 +565,12 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <label
                         htmlFor="skin-notes"
-                        className="block text-[14px] font-semibold text-[#111012]"
+                        className="block text-[14px] font-semibold text-[#F3EFE7]"
                       >
                         Observação sobre a pele
                       </label>
                       {mapImported && (
-                        <span className="text-[13px] font-medium text-[#7E5F2C]">
+                        <span className="text-[13px] font-medium text-[#C9A46A]">
                           Notas adicionadas
                         </span>
                       )}
@@ -601,7 +601,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                             className={`px-4 min-h-[40px] text-[14px] font-medium border transition-colors cursor-pointer ${
                               included
                                 ? 'border-[#D4B07A] jb-gold-bg text-[#111012]'
-                                : 'border-[#E7E2D8] bg-[#FFFFFF] text-[#3D3A35] hover:border-[#7E5F2C]'
+                                : 'border-[#2B2823] bg-[#141317] text-[#D9D4CA] hover:border-[#C9A46A]'
                             }`}
                           >
                             {item.technicalName}
@@ -621,18 +621,18 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         if (!val.trim()) setSkinConsent(false);
                       }}
                       placeholder="Ex.: tenho pele sensível, uso ácido, estou grávida"
-                      className="w-full px-4 py-2 border border-[#E7E2D8] bg-[#FFFFFF] text-base sm:text-[14px] text-[#111012] placeholder:text-[#74706A] focus:border-[#7E5F2C] focus:ring-2 focus:ring-[#EFE6D3] focus:outline-none transition-colors"
+                      className="w-full px-4 py-2 border border-[#2B2823] bg-[#141317] text-base sm:text-[14px] text-[#F3EFE7] placeholder:text-[#8A857C] focus:border-[#C9A46A] focus:ring-2 focus:ring-[#2B2823] focus:outline-none transition-colors"
                     />
                   </div>
                 )}
 
                 {skinNotes.trim().length > 0 && (
-                  <label className="flex items-start gap-2.5 p-3.5 border border-[#E7E2D8] bg-[#F8F6F1] text-[14px] text-[#3D3A35] leading-relaxed cursor-pointer">
+                  <label className="flex items-start gap-2.5 p-3.5 border border-[#2B2823] bg-[#0C0B0E] text-[14px] text-[#D9D4CA] leading-relaxed cursor-pointer">
                     <input
                       type="checkbox"
                       checked={skinConsent}
                       onChange={(e) => setSkinConsent(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 accent-[#7E5F2C] shrink-0"
+                      className="mt-0.5 w-4 h-4 accent-[#C9A46A] shrink-0"
                     />
                     <span>
                       Pode usar o que eu contei sobre a minha pele só para preparar o atendimento.
@@ -641,12 +641,12 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   </label>
                 )}
 
-                <label className="flex items-start gap-2.5 pt-1 text-[14px] text-[#3D3A35] leading-relaxed cursor-pointer">
+                <label className="flex items-start gap-2.5 pt-1 text-[14px] text-[#D9D4CA] leading-relaxed cursor-pointer">
                   <input
                     type="checkbox"
                     checked={lgpdConsent}
                     onChange={(e) => setLgpdConsent(e.target.checked)}
-                    className="mt-0.5 w-4 h-4 accent-[#7E5F2C] shrink-0"
+                    className="mt-0.5 w-4 h-4 accent-[#C9A46A] shrink-0"
                   />
                   <span>
                     Pode usar esses dados só para confirmar meu horário e me responder no WhatsApp.
@@ -656,16 +656,16 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
               {/* Resumo */}
               {selectedTreatment && (
-                <div className="rounded-[18px] bg-[#F8F6F1] border border-[#E7E2D8] p-4 space-y-2 text-[15px]">
+                <div className="rounded-[18px] bg-[#0C0B0E] border border-[#2B2823] p-4 space-y-2 text-[15px]">
                   <div className="flex justify-between gap-3">
-                    <span className="text-[#66625B]">Serviço</span>
-                    <span className="font-medium text-[#111012] text-right">
+                    <span className="text-[#A8A39A]">Serviço</span>
+                    <span className="font-medium text-[#F3EFE7] text-right">
                       {selectedTreatment.name}
                     </span>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <span className="text-[#66625B]">Dia e hora</span>
-                    <span className="font-medium text-[#111012] tabular-nums text-right">
+                    <span className="text-[#A8A39A]">Dia e hora</span>
+                    <span className="font-medium text-[#F3EFE7] tabular-nums text-right">
                       {effectiveDate && effectiveTime
                         ? `${formatDateReadable(effectiveDate)}, às ${effectiveTime}`
                         : effectiveDate
@@ -674,15 +674,15 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     </span>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <span className="text-[#66625B]">Duração</span>
-                    <span className="font-medium text-[#111012] tabular-nums text-right">
+                    <span className="text-[#A8A39A]">Duração</span>
+                    <span className="font-medium text-[#F3EFE7] tabular-nums text-right">
                       {selectedTreatment.durationMinutes} min
                     </span>
                   </div>
 
-                  <div className="flex items-baseline justify-between gap-3 pt-3 mt-1 border-t border-[#E7E2D8]">
-                    <span className="text-[#66625B] font-medium">Total</span>
-                    <span className="text-2xl font-semibold text-[#111012] tabular-nums">
+                  <div className="flex items-baseline justify-between gap-3 pt-3 mt-1 border-t border-[#2B2823]">
+                    <span className="text-[#A8A39A] font-medium">Total</span>
+                    <span className="text-2xl font-semibold text-[#F3EFE7] tabular-nums">
                       {formatCurrencyBRL(selectedTreatment.price)}
                     </span>
                   </div>
@@ -692,18 +692,18 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               {formError && (
                 <div
                   role="alert"
-                  className="p-3.5 bg-[#FDF2F2] border border-[#8C2D2D] text-[15px] font-medium text-[#8C2D2D]"
+                  className="p-3.5 bg-[#2A1414] border border-[#8C2D2D] text-[15px] font-medium text-[#F2B8B8]"
                 >
                   {formError}
                 </div>
               )}
 
               <div className="space-y-2.5 pt-1">
-                <p className="text-[14px] text-[#66625B] text-center leading-relaxed">
+                <p className="text-[14px] text-[#A8A39A] text-center leading-relaxed">
                   {BOOKING_SECTION_CONTENT.pendingNotice}
                 </p>
 
-                <PrimaryButton type="submit" full disabled={isSubmitting}>
+                <PrimaryButton type="submit" variant="gold" full disabled={isSubmitting}>
                   {isSubmitting ? 'Enviando...' : BOOKING_SECTION_CONTENT.ctaLabel}
                 </PrimaryButton>
               </div>
@@ -714,9 +714,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
         </AnimatePresence>
 
         {/* Bom saber: onde, o que ter em casa, taxa, pagamento e remarcação. Fica depois do formulário, para dia e hora virem primeiro. */}
-        <div className="mt-12 max-w-3xl border-t border-[#E7E2D8] pt-8">
-          <p className="text-[17px] font-semibold text-[#111012]">{BOOKING_SECTION_CONTENT.areaHeading}</p>
-          <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-[15px] leading-[1.5] text-[#3D3A35]">
+        <div className="mt-12 max-w-3xl border-t border-[#2B2823] pt-8">
+          <p className="text-[17px] font-semibold text-[#F3EFE7]">{BOOKING_SECTION_CONTENT.areaHeading}</p>
+          <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-[15px] leading-[1.5] text-[#D9D4CA]">
             {[
               {
                 icon: MapPin,
@@ -745,11 +745,11 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               },
             ].map(({ icon: Icon, label, text }) => (
               <li key={label} className="flex items-start gap-3">
-                <span className="w-9 h-9 shrink-0 rounded-full bg-[#F8F6F1] text-[#7E5F2C] flex items-center justify-center">
+                <span className="w-9 h-9 shrink-0 rounded-full bg-[#0C0B0E] text-[#C9A46A] flex items-center justify-center">
                   <Icon className="w-[18px] h-[18px]" strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 <span>
-                  <strong className="block font-semibold text-[#111012]">{label}</strong>
+                  <strong className="block font-semibold text-[#F3EFE7]">{label}</strong>
                   {text}
                 </span>
               </li>
