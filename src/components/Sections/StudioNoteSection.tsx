@@ -5,7 +5,7 @@ import { ABOUT_PROFESSIONAL_CONTENT, CERTIFICATE_CONTENT, PRIMARY_CTA_LABEL } fr
 import { StudioSettings } from '../../types';
 import { buildInstagramUrl, formatInstagramHandle } from '../../utils/formatters';
 import { ATELIER_EASE } from '../MotionPrimitives';
-import { SECTION_PADDING, SectionHeading } from '../Layout/SectionHeading';
+import { SECTION_PADDING, SectionHeading, Watermark, GoldDivider } from '../Layout/SectionHeading';
 import { PrimaryButton } from '../Layout/PrimaryButton';
 
 interface StudioNoteSectionProps {
@@ -60,34 +60,42 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings, 
 
 
   return (
-    <section id="sobre" className={`scroll-mt-16 ${SECTION_PADDING} bg-[#1E332C] text-[#FFFFFF]`}>
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+    <section id="sobre" className={`relative scroll-mt-20 ${SECTION_PADDING} jb-night text-[#FFFFFF] overflow-hidden`}>
+      <GoldDivider className="absolute top-0 inset-x-0 z-10" />
+      <Watermark tone="dark" className="-left-40 bottom-0 w-[520px] h-[520px]" />
+      <div className="relative max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
         <div className="lg:col-span-7">
-          <SectionHeading index="04" title={ABOUT_PROFESSIONAL_CONTENT.title} tone="dark" />
+          <SectionHeading
+            index="04"
+            label={ABOUT_PROFESSIONAL_CONTENT.kicker}
+            title={ABOUT_PROFESSIONAL_CONTENT.title}
+            accent={ABOUT_PROFESSIONAL_CONTENT.titleAccent}
+            tone="dark"
+          />
 
-          <p className="mt-6 text-[17px] sm:text-[19px] leading-[1.65] text-[#D5DDD7] max-w-[52ch]">
+          <p className="mt-8 text-[17px] sm:text-[19px] leading-[1.75] text-[#C9C4BA] max-w-[52ch]">
             {settings.professionalBio || ABOUT_PROFESSIONAL_CONTENT.defaultBio}
           </p>
 
-          <p className="mt-8 border-l-4 border-[#A8461F] pl-5 font-display text-[24px] sm:text-[30px] font-semibold leading-[1.2] tracking-[-0.02em] max-w-[24ch]">
-            {ABOUT_PROFESSIONAL_CONTENT.defaultPhilosophy}
+          <p className="mt-10 font-display italic text-[26px] sm:text-[32px] leading-[1.3] text-[#C9A46A] max-w-[24ch]">
+            “{ABOUT_PROFESSIONAL_CONTENT.defaultPhilosophy}”
           </p>
 
           {onStartBooking && (
-            <PrimaryButton onClick={onStartBooking} variant="bone" full className="mt-10 sm:w-auto sm:min-w-[260px]">
+            <PrimaryButton onClick={onStartBooking} variant="gold" full className="mt-12 sm:w-auto sm:min-w-[280px]">
               {PRIMARY_CTA_LABEL}
             </PrimaryButton>
           )}
         </div>
 
-        <div className="lg:col-span-5 flex flex-col gap-3">
+        <div className="lg:col-span-5 flex flex-col">
           <button
             type="button"
             onClick={() => setCertOpen(true)}
-            className="w-full text-left rounded-[16px] bg-[#F3EEE5] text-[#17201C] p-4 cursor-pointer group hover:bg-[#FFFFFF] transition-colors"
+            className="w-full text-left border border-[#C9A46A]/35 bg-[#141317] p-4 cursor-pointer group hover:border-[#C9A46A] transition-colors"
           >
             {!certImageError && (
-              <span className="block aspect-[4/3] overflow-hidden rounded-[10px] bg-[#FFFFFF]">
+              <span className="block aspect-[4/3] overflow-hidden bg-[#FFFFFF]">
                 <img
                   src={CERTIFICATE_CONTENT.imageUrl}
                   alt={`Certificado de conclusão do ${CERTIFICATE_CONTENT.course.toLowerCase()}`}
@@ -101,12 +109,12 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings, 
                 />
               </span>
             )}
-            <span className="mt-4 flex items-center justify-between gap-3">
+            <span className="mt-5 flex items-center justify-between gap-3 px-1 pb-1">
               <span>
-                <span className="block text-[16px] font-bold">{CERTIFICATE_CONTENT.shortLabel}</span>
-                <span className="block text-[15px] font-semibold text-[#A8461F]">{CERTIFICATE_CONTENT.actionLabel}</span>
+                <span className="block text-[16px] font-medium text-[#FFFFFF]">{CERTIFICATE_CONTENT.shortLabel}</span>
+                <span className="mt-1 block text-[15px] text-[#C9A46A]">{CERTIFICATE_CONTENT.actionLabel}</span>
               </span>
-              <ArrowUpRight className="w-5 h-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2} aria-hidden="true" />
+              <ArrowUpRight className="w-5 h-5 shrink-0 text-[#C9A46A] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.4} aria-hidden="true" />
             </span>
           </button>
 
@@ -115,12 +123,12 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings, 
               href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between gap-3 rounded-[16px] border border-white/20 px-4 min-h-[64px] text-[16px] font-semibold hover:border-[#E9A57F] hover:text-[#E9A57F] transition-colors"
+              className="mt-px flex items-center justify-between gap-3 border border-[#C9A46A]/35 border-t-0 bg-[#141317] px-5 min-h-[64px] text-[16px] hover:text-[#C9A46A] transition-colors"
             >
               <span>
-                Instagram <span className="font-normal text-[#D5DDD7]">{instagramLabel}</span>
+                Instagram <span className="text-[#A8A39A]">{instagramLabel}</span>
               </span>
-              <ArrowUpRight className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+              <ArrowUpRight className="w-5 h-5 text-[#C9A46A]" strokeWidth={1.4} aria-hidden="true" />
             </a>
           )}
         </div>
@@ -137,7 +145,7 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings, 
             role="dialog"
             aria-modal="true"
             aria-labelledby="cert-modal-title"
-            className="fixed inset-0 z-50 bg-[#17201C]/80 backdrop-blur-xs flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#111012]/80 backdrop-blur-xs flex items-center justify-center p-4"
             onClick={() => setCertOpen(false)}
           >
             <motion.div
@@ -146,12 +154,12 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings, 
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 10 }}
               transition={{ duration: 0.26, ease: ATELIER_EASE }}
-              className="bg-[#FFFFFF] rounded-[18px] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-5 text-[#17201C]"
+              className="bg-[#FFFFFF] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-5 text-[#111012]"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#DCD3C4]">
+              <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E7E2D8]">
                 <div className="space-y-1">
-                  <p className="text-[14px] font-semibold text-[#A8461F]">
+                  <p className="text-[14px] font-semibold text-[#7E5F2C]">
                     {CERTIFICATE_CONTENT.modalKicker}
                   </p>
                   <h2 id="cert-modal-title" className="font-display text-2xl font-medium">
@@ -163,14 +171,14 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings, 
                   type="button"
                   onClick={() => setCertOpen(false)}
                   aria-label="Fechar certificado"
-                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#17201C] hover:text-[#A8461F] transition-colors cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#111012] hover:text-[#7E5F2C] transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" strokeWidth={1.4} />
                 </button>
               </div>
 
               {!certImageError && (
-                <div className="bg-[#FAF7F1] rounded-[16px] overflow-hidden">
+                <div className="bg-[#FAF9F6] overflow-hidden">
                   <img
                     src={CERTIFICATE_CONTENT.imageUrl}
                     alt={`Certificado de conclusão do ${CERTIFICATE_CONTENT.course.toLowerCase()}, em nome de ${CERTIFICATE_CONTENT.studentName}`}
@@ -185,8 +193,8 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings, 
                 </div>
               )}
 
-              <div className="space-y-1 text-[15px] leading-relaxed text-[#59635D]">
-                <p className="font-medium text-[#17201C]">
+              <div className="space-y-1 text-[15px] leading-relaxed text-[#66625B]">
+                <p className="font-medium text-[#111012]">
                   {CERTIFICATE_CONTENT.course} · {CERTIFICATE_CONTENT.workload} ·{' '}
                   {CERTIFICATE_CONTENT.year}
                 </p>
@@ -196,11 +204,11 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings, 
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#DCD3C4] flex justify-end">
+              <div className="pt-3 border-t border-[#E7E2D8] flex justify-end">
                 <button
                   type="button"
                   onClick={() => setCertOpen(false)}
-                  className="jb-btn jb-btn--ink px-7 items-center"
+                  className="jb-btn"
                 >
                   Fechar
                 </button>

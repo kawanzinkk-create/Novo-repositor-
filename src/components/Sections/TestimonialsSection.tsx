@@ -15,7 +15,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testim
   return (
     <section
       id="depoimentos"
-      className={`relative overflow-hidden scroll-mt-14 ${SECTION_PADDING} bg-[#FFFFFF] text-[#17201C]`}
+      className={`relative overflow-hidden scroll-mt-14 ${SECTION_PADDING} bg-[#FFFFFF] text-[#111012]`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-6 sm:space-y-10">
         <SectionHeading kicker={TESTIMONIALS_CONTENT.kicker} title={TESTIMONIALS_CONTENT.title} accent={TESTIMONIALS_CONTENT.titleAccent} />
@@ -27,12 +27,12 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ testim
             ))}
           </div>
         ) : (
-          <div className="bg-[#FFFFFF] border border-[#A8461F]/40 p-8 sm:p-10 max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#A8461F]">
-              <ButterflyMark className="w-4 h-4 text-[#A8461F]" />
+          <div className="bg-[#FFFFFF] border border-[#7E5F2C]/40 p-8 sm:p-10 max-w-2xl space-y-3">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#7E5F2C]">
+              <ButterflyMark className="w-4 h-4 text-[#7E5F2C]" />
               <span>{TESTIMONIALS_CONTENT.emptyTitle}</span>
             </div>
-            <p className="text-[14px] leading-[1.8] text-[#59635D]">
+            <p className="text-[14px] leading-[1.8] text-[#66625B]">
               {TESTIMONIALS_CONTENT.emptyDescription}
             </p>
           </div>

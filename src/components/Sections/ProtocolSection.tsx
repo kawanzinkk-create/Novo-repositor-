@@ -4,13 +4,15 @@ import { Plus } from 'lucide-react';
 import { BEFORE_BOOKING_CONTENT, PROTOCOL_SECTION_CONTENT, PROTOCOL_STEPS } from '../../data/content';
 import { Treatment } from '../../types';
 import { formatCurrencyBRL } from '../../utils/formatters';
-import { SECTION_PADDING, SectionHeading } from '../Layout/SectionHeading';
+import { PrimaryButton } from '../Layout/PrimaryButton';
+import { SECTION_PADDING, SectionHeading, Watermark, GoldDivider } from '../Layout/SectionHeading';
 import { ATELIER_EASE } from '../MotionPrimitives';
 
 interface ProtocolSectionProps {
   treatments: Treatment[];
   selectedTreatmentId: string;
   onSelectTreatment: (treatmentId: string) => void;
+  onStartBooking?: () => void;
 }
 
 const DETAIL_ROWS = [
@@ -20,146 +22,164 @@ const DETAIL_ROWS = [
 ] as const;
 
 /**
- * As 7 etapas da limpeza, com o nome do curso e o mesmo passo em palavras de
- * todo dia. Toque numa etapa e ela abre: o que é, para que serve e o que se
- * sente. A primeira já vem aberta, para a pessoa entender o jeito de usar.
- * No fim, o que a cliente deve contar antes de marcar.
+ * As 7 etapas, em fundo preto. Preço grande em dourado no topo.
+ * Cada etapa: número em Playfair dourado, o passo em palavras simples e o
+ * nome do curso embaixo. Toque para abrir o que é, para que serve e o que
+ * se sente. A primeira já vem aberta.
  */
 export const ProtocolSection: React.FC<ProtocolSectionProps> = ({
   treatments,
   selectedTreatmentId,
   onSelectTreatment,
+  onStartBooking,
 }) => {
   const [open, setOpen] = useState<number | null>(0);
-  const extras = treatments.filter((t) => t.active).slice(1);
+  const active = treatments.filter((t) => t.active);
+  const primary = active[0];
+  const extras = active.slice(1);
+  const price = primary?.price ?? 70;
+  const minutes = primary?.durationMinutes ?? 60;
 
   return (
-    <section id="tratamentos" className={`scroll-mt-16 ${SECTION_PADDING} jb-paper text-[#17201C]`}>
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-        <div className="lg:col-span-5 lg:sticky lg:top-24 self-start">
+    <section id="tratamentos" className={`relative scroll-mt-20 ${SECTION_PADDING} jb-night text-[#FFFFFF] overflow-hidden`}>
+      <GoldDivider className="absolute top-0 inset-x-0 z-10" />
+      <Watermark tone="dark" className="-right-32 top-10 w-[560px] h-[560px]" />
+
+      <div className="relative max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+        <div className="lg:col-span-5 lg:sticky lg:top-28 self-start">
           <SectionHeading
             index="01"
+            label={PROTOCOL_SECTION_CONTENT.chapter}
             title={PROTOCOL_SECTION_CONTENT.title}
-            description={PROTOCOL_SECTION_CONTENT.intro}
+            accent={PROTOCOL_SECTION_CONTENT.titleAccent}
+            tone="dark"
           />
 
-          <div className="hidden lg:block mt-10 rounded-[16px] bg-[#1E332C] text-[#FFFFFF] p-6">
-            <BeforeBooking dark />
+          <div className="mt-8 pb-8 border-b border-white/10 flex items-baseline flex-wrap gap-x-4 gap-y-1">
+            <span className="font-display text-[64px] leading-none font-medium text-[#C9A46A] tabular-nums">
+              {formatCurrencyBRL(price)}
+            </span>
+            <span className="text-[15px] text-[#C9C4BA]">
+              {minutes === 60 ? 'cerca de 1 hora' : `cerca de ${minutes} minutos`} · paga só no dia
+            </span>
           </div>
+
+          <p className="mt-8 text-[17px] leading-[1.7] text-[#C9C4BA]">{PROTOCOL_SECTION_CONTENT.intro}</p>
+
+          {onStartBooking && (
+            <PrimaryButton onClick={onStartBooking} variant="gold" full className="mt-10 hidden lg:inline-flex">
+              {PROTOCOL_SECTION_CONTENT.ctaLabel}
+            </PrimaryButton>
+          )}
         </div>
 
-        <ol className="lg:col-span-7 border-t-2 border-[#17201C]">
-          {PROTOCOL_STEPS.map((step, i) => {
-            const isOpen = open === i;
-            const panelId = `etapa-${i + 1}`;
-            return (
-              <li key={step.technical} className="border-b border-[#DCD3C4]">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  className="w-full min-h-[76px] py-4 flex items-center gap-4 sm:gap-6 text-left cursor-pointer group"
-                >
-                  <span
-                    className={`font-display text-[30px] sm:text-[36px] font-semibold leading-none tabular-nums w-11 shrink-0 transition-colors ${
-                      isOpen ? 'text-[#A8461F]' : 'text-[#8C8372] group-hover:text-[#A8461F]'
-                    }`}
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="flex-1 min-w-0">
-                    <span className="block font-display text-[20px] sm:text-[23px] font-semibold tracking-[-0.015em] leading-tight">
-                      {step.plain}
-                    </span>
-                    <span className="mt-1 block text-[14px] font-semibold text-[#59635D]">
-                      No curso: {step.technical}
-                    </span>
-                  </span>
-                  <span
-                    className={`w-10 h-10 shrink-0 rounded-[10px] border inline-flex items-center justify-center transition-all duration-200 ${
-                      isOpen
-                        ? 'bg-[#17201C] border-[#17201C] text-[#FFFFFF] rotate-45'
-                        : 'border-[#CFC4B2] text-[#17201C] group-hover:border-[#17201C]'
-                    }`}
-                    aria-hidden="true"
-                  >
-                    <Plus className="w-5 h-5" strokeWidth={2} />
-                  </span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={panelId}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28, ease: ATELIER_EASE }}
-                      className="overflow-hidden"
-                    >
-                      <dl className="pb-6 pl-[60px] sm:pl-[68px] pr-2 grid gap-4">
-                        {DETAIL_ROWS.map((row) => (
-                          <div key={row.key}>
-                            <dt className="text-[13px] font-bold text-[#A8461F]">{row.label}</dt>
-                            <dd className="mt-1 text-[16px] leading-[1.6] text-[#2B3631]">{step[row.key]}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </li>
-            );
-          })}
-        </ol>
-
-        <div className="lg:hidden rounded-[16px] bg-[#1E332C] text-[#FFFFFF] p-6">
-          <BeforeBooking dark />
-        </div>
-
-        {extras.length > 0 && (
-          <div className="lg:col-span-7 lg:col-start-6 border-t-2 border-[#17201C] divide-y divide-[#DCD3C4]">
-            <p className="py-4 font-display text-[20px] font-semibold">Outros serviços</p>
-            {extras.map((item) => {
-              const isSelected = item.id === selectedTreatmentId;
+        <div className="lg:col-span-7">
+          <ol className="border-t border-white/10">
+            {PROTOCOL_STEPS.map((step, i) => {
+              const isOpen = open === i;
+              const panelId = `etapa-${i + 1}`;
               return (
-                <div key={item.id} className="py-4 flex items-center justify-between gap-4">
-                  <div>
-                    <h3 className="font-sans text-[16px] font-semibold">{item.name}</h3>
-                    <p className="text-[14px] text-[#59635D] tabular-nums mt-0.5">
-                      {item.durationMinutes} min · {formatCurrencyBRL(item.price)}
-                    </p>
-                  </div>
+                <li key={step.technical} className="border-b border-white/10">
                   <button
                     type="button"
-                    onClick={() => onSelectTreatment(item.id)}
-                    className={`jb-link text-[15px] cursor-pointer ${isSelected ? 'text-[#A8461F]' : ''}`}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpen(isOpen ? null : i)}
+                    className="w-full py-6 flex items-start gap-5 sm:gap-8 text-left cursor-pointer group"
                   >
-                    Marcar
+                    <span className="font-display text-[26px] sm:text-[30px] leading-[1.1] text-[#C9A46A] tabular-nums w-9 shrink-0">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="flex-1 min-w-0">
+                      <span className="block font-display text-[23px] sm:text-[27px] font-medium leading-[1.2] text-[#FFFFFF] group-hover:text-[#E9D5B0] transition-colors">
+                        {step.plain}
+                      </span>
+                      <span className="mt-1.5 block text-[14px] text-[#A8A39A]">No curso: {step.technical}</span>
+                    </span>
+                    <Plus
+                      className={`mt-1.5 w-6 h-6 shrink-0 text-[#C9A46A] transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
+                      strokeWidth={1.2}
+                      aria-hidden="true"
+                    />
                   </button>
-                </div>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={panelId}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.32, ease: ATELIER_EASE }}
+                        className="overflow-hidden"
+                      >
+                        <dl className="pb-8 pl-[56px] sm:pl-[68px] pr-2 grid gap-5">
+                          {DETAIL_ROWS.map((row) => (
+                            <div key={row.key}>
+                              <dt className="text-[14px] font-medium text-[#C9A46A]">{row.label}</dt>
+                              <dd className="mt-1 text-[16px] leading-[1.7] text-[#D9D4CA]">{step[row.key]}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </li>
               );
             })}
+          </ol>
+
+          {/* Antes de marcar */}
+          <div className="mt-12 border border-[#C9A46A]/35 bg-[#141317] p-6 sm:p-8">
+            <p className="font-display text-[24px] font-medium leading-tight">
+              Antes de marcar, <em className="jb-accent jb-accent--light">me conta</em> se você
+            </p>
+            <ul className="mt-5 grid gap-3">
+              {BEFORE_BOOKING_CONTENT.items.map((item) => (
+                <li key={item} className="flex gap-3 text-[16px] leading-[1.6] text-[#D9D4CA]">
+                  <span aria-hidden="true" className="mt-[10px] w-1.5 h-1.5 rotate-45 bg-[#C9A46A] shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 pt-5 border-t border-white/10 text-[15px] leading-[1.6] text-[#FFFFFF]">
+              {BEFORE_BOOKING_CONTENT.note}
+            </p>
           </div>
-        )}
+
+          {onStartBooking && (
+            <PrimaryButton onClick={onStartBooking} variant="gold" full className="mt-10 lg:hidden">
+              {PROTOCOL_SECTION_CONTENT.ctaLabel}
+            </PrimaryButton>
+          )}
+
+          {extras.length > 0 && (
+            <div className="mt-12 border-t border-white/10 divide-y divide-white/10">
+              <p className="py-5 font-display text-[22px] font-medium">Outros serviços</p>
+              {extras.map((item) => {
+                const isSelected = item.id === selectedTreatmentId;
+                return (
+                  <div key={item.id} className="py-5 flex items-center justify-between gap-4">
+                    <div>
+                      <h3 className="font-sans text-[16px] font-medium">{item.name}</h3>
+                      <p className="text-[14px] text-[#A8A39A] tabular-nums mt-0.5">
+                        {item.durationMinutes} min · {formatCurrencyBRL(item.price)}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onSelectTreatment(item.id)}
+                      className={`jb-link jb-link--light text-[15px] cursor-pointer ${isSelected ? 'text-[#C9A46A]' : ''}`}
+                    >
+                      Marcar
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
 };
-
-/** O que a cliente deve contar antes. Fica no fundo verde, ao lado das etapas. */
-const BeforeBooking: React.FC<{ dark?: boolean }> = () => (
-  <div>
-    <p className="font-display text-[21px] font-semibold leading-tight">{BEFORE_BOOKING_CONTENT.title}</p>
-    <ul className="mt-4 grid gap-2.5">
-      {BEFORE_BOOKING_CONTENT.items.map((item) => (
-        <li key={item} className="flex gap-3 text-[15px] leading-[1.5] text-[#D5DDD7]">
-          <span aria-hidden="true" className="mt-[9px] w-2 h-2 rounded-[2px] bg-[#E9A57F] shrink-0" />
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
-    <p className="mt-4 text-[15px] leading-[1.5] text-[#FFFFFF] font-semibold">{BEFORE_BOOKING_CONTENT.note}</p>
-  </div>
-);

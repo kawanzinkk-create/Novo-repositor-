@@ -1,28 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paleta "argila e mata": verde profundo que passa autoridade, argila queimada para agir,
-     osso no fundo. Sem rosa, sem dourado de salão. Contrastes conferidos (AA ou mais). */
-  --font-serif: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  /* Preto, branco e dourado. Dourado claro só em fundo escuro; dourado escuro em texto
+     sobre fundo claro. Contrastes conferidos (AA). */
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --color-white-base: #FFFFFF;
-  --color-surface: #FAF7F1;
-  --color-stone: #F3EEE5;
-  --color-line: #DCD3C4;
-  --color-line-stone: #DCD3C4;
-  --color-line-strong: #17201C;
-  --color-ink: #17201C;
-  --color-ink-muted: #59635D;
-  --color-ink-disabled: #6B736E;
-  --color-dark-surface: #1E332C;
-  --color-gold: #A8461F;
-  --color-gold-soft: #E9A57F;
-  --color-gold-pale: #E7D2C2;
-  --color-forest: #1E332C;
-  --color-clay: #A8461F;
-  --color-clay-light: #E9A57F;
-  --color-bone: #F3EEE5;
+  --color-surface: #FAF9F6;
+  --color-stone: #F8F6F1;
+  --color-line: #E7E2D8;
+  --color-line-stone: #E7E2D8;
+  --color-line-strong: #111012;
+  --color-ink: #111012;
+  --color-ink-muted: #66625B;
+  --color-ink-disabled: #74706A;
+  --color-dark-surface: #0C0B0E;
+  --color-gold: #7E5F2C;
+  --color-gold-soft: #C9A46A;
+  --color-gold-pale: #EFE6D3;
   --color-error: #8C2D2D;
   --color-error-surface: #FDF2F2;
   --color-error-border: #E5B8B8;
@@ -129,74 +125,72 @@
    SISTEMA VISUAL (argila e mata)
    ============================================================ */
 
-/* Botão principal da marca: bloco de argila com a seta num quadro próprio à direita.
-   Não é pílula nem degradê: é um desenho só deste site. */
+/* Botões quadrados, sem canto arredondado e sem sombra, como em loja de moda.
+   Preto no fundo claro, dourado no fundo escuro, contorno fino como apoio. */
 .jb-btn {
   display: inline-flex;
-  align-items: stretch;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
   min-height: 56px;
-  border-radius: 12px;
-  background: #A8461F;
+  padding: 0 28px;
+  border-radius: 0;
+  border: 1px solid #111012;
+  background: #111012;
   color: #FFFFFF;
   font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.005em;
-  overflow: hidden;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  transition: background-color 180ms ease, transform 120ms ease, box-shadow 180ms ease;
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
 }
-.jb-btn:hover { background: #9A3F1B; }
-.jb-btn:active { transform: translateY(1px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18); }
+.jb-btn:hover { background: #2A2826; border-color: #2A2826; }
 .jb-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.jb-btn__label { display: flex; flex: 1; align-items: center; justify-content: flex-start; padding: 0 20px; }
-.jb-btn__icon {
-  display: flex; align-items: center; justify-content: center;
-  width: 56px; flex-shrink: 0;
-  background: rgba(0, 0, 0, 0.16);
-  border-left: 1px solid rgba(255, 255, 255, 0.18);
-}
-.jb-btn__icon svg { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
-.jb-btn:hover .jb-btn__icon svg { transform: translateX(3px); }
-.jb-btn--ink { background: #17201C; }
-.jb-btn--ink:hover { background: #2A443B; }
-.jb-btn--bone { background: #F3EEE5; color: #17201C; }
-.jb-btn--bone:hover { background: #FFFFFF; }
-.jb-btn--bone .jb-btn__icon { background: #E7D2C2; border-left-color: rgba(23, 32, 28, 0.12); }
+.jb-btn svg { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+.jb-btn:hover svg { transform: translateX(4px); }
+.jb-btn__label { display: inline-flex; align-items: center; }
+.jb-btn__icon { display: inline-flex; }
+.jb-btn--gold { background: #D4B07A; border-color: #D4B07A; color: #111012; }
+.jb-btn--gold:hover { background: #E2C394; border-color: #E2C394; }
+.jb-btn--outline { background: transparent; color: #111012; }
+.jb-btn--outline:hover { background: #111012; color: #FFFFFF; }
+.jb-btn--outline-light { background: transparent; border-color: rgba(255,255,255,0.35); color: #FFFFFF; }
+.jb-btn--outline-light:hover { border-color: #C9A46A; color: #C9A46A; background: transparent; }
 
-/* Link de apoio: sublinhado grosso de argila que "enche" ao passar o dedo/mouse. */
+/* Link de apoio: texto com fio dourado embaixo. */
 .jb-link {
   display: inline-flex; align-items: center; gap: 0.4rem;
   min-height: 44px;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 100% 2px;
-  background-position: 0 calc(50% + 0.75em);
-  background-repeat: no-repeat;
-  transition: color 160ms ease;
+  border-bottom: 1px solid #C9A46A;
+  line-height: 1.2;
+  padding-bottom: 4px;
+  min-height: 0;
+  transition: color 160ms ease, border-color 160ms ease;
 }
-.jb-link:hover { color: #A8461F; }
-.jb-link--light:hover { color: #E9A57F; }
+.jb-link:hover { color: #7E5F2C; border-color: #7E5F2C; }
+.jb-link--light:hover { color: #C9A46A; border-color: #C9A46A; }
 
-/* Selo redondo girando devagar sobre a foto da capa. */
-@keyframes jbSpin { to { transform: rotate(360deg); } }
-.jb-seal-ring { animation: jbSpin 28s linear infinite; transform-origin: 50% 50%; }
+/* Palavra em itálico dourado nos títulos. */
+.jb-accent { font-style: italic; font-weight: 400; color: #8A6A32; }
+.jb-accent--light { color: #C9A46A; }
 
-/* Textura muito leve de papel no fundo osso, para não parecer tela de sistema. */
-.jb-paper {
-  background-color: #F3EEE5;
-  background-image: radial-gradient(rgba(23, 32, 28, 0.045) 1px, transparent 1px);
-  background-size: 18px 18px;
+/* Fundo escuro com um leve brilho quente, para o preto não ficar chapado. */
+.jb-night {
+  background-color: #0C0B0E;
+  background-image: radial-gradient(120% 60% at 80% 0%, rgba(201, 164, 106, 0.07), transparent 60%);
 }
 
 /* Classes antigas ainda usadas na agenda e no painel: agora em argila lisa, sem brilho. */
-.jb-rose-bg, .jb-gold-bg { background: #A8461F; color: #FFFFFF; transition: background-color 180ms ease; }
-.jb-rose-bg:hover, .jb-gold-bg:hover { background: #9A3F1B; }
-.jb-rose-text, .jb-gold-text { color: #E9A57F; }
+.jb-rose-bg { background: #111012; color: #FFFFFF; transition: background-color 180ms ease; }
+.jb-rose-bg:hover { background: #2A2826; }
+.jb-gold-bg { background: #D4B07A; color: #111012; transition: background-color 180ms ease; }
+.jb-gold-bg:hover { background: #E2C394; }
+.jb-rose-text, .jb-gold-text { color: #C9A46A; }
 .jb-shine { position: relative; }
-.jb-card { background: #ffffff; border-radius: 14px; border: 1px solid #DCD3C4; }
-.jb-photo-frame { border-radius: 18px; }
+.jb-card { background: #ffffff; border-radius: 0; border: 1px solid #E7E2D8; }
+.jb-photo-frame { border-radius: 0; }
 
 @keyframes jbSparkle {
   0% { transform: scale(0) rotate(0deg); opacity: 0; }
@@ -211,8 +205,7 @@
   }
   .jb-scroll-pulse,
   .jb-fade-in,
-  .jb-sparkle,
-  .jb-seal-ring {
+  .jb-sparkle {
     animation: none !important;
   }
   .jb-fade-in {

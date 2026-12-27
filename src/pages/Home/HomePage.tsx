@@ -47,10 +47,10 @@ export const HomePage: React.FC<HomePageProps> = ({
   const hasActiveTestimonials = testimonials.some((t) => t.active);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#17201C]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111012]">
       <a
         href="#conteudo-principal"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#17201C] focus:text-[#FFFFFF] focus:px-4 focus:py-2.5 focus:text-xs focus:font-medium focus:tracking-[0.14em] focus:uppercase"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#111012] focus:text-[#FFFFFF] focus:px-4 focus:py-2.5 focus:text-xs focus:font-medium focus:tracking-[0.14em] focus:uppercase"
       >
         Pular para o conteúdo
       </a>
@@ -68,6 +68,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           settings={settings}
           primaryTreatment={primaryTreatment}
           onStartBooking={() => onNavigateSection('agendamento')}
+          onSeeSteps={() => onNavigateSection('tratamentos')}
         />
 
         {/* 2. As 7 etapas explicadas (o coração do site) */}
@@ -75,6 +76,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           treatments={treatments}
           selectedTreatmentId={selectedTreatmentId}
           onSelectTreatment={onSelectTreatmentAndScroll}
+          onStartBooking={() => onNavigateSection('agendamento')}
         />
 
         {/* 3. Atendimentos reais em vídeo */}
