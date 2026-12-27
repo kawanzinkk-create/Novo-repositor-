@@ -10,13 +10,13 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial })
   const stars = Math.min(5, Math.max(1, Math.round(testimonial.rating)));
 
   return (
-    <article className="bg-[#FFFFFF] border border-[#D8D3CA] p-6 sm:p-7 flex flex-col justify-between gap-5">
+    <article className="jb-card p-6 sm:p-7 flex flex-col justify-between gap-5">
       <div className="space-y-4">
         <div className="flex items-center gap-1" aria-label={`Avaliação ${stars} de 5`}>
           {Array.from({ length: 5 }).map((_, index) => (
             <Star
               key={index}
-              className={`w-3.5 h-3.5 ${
+              className={`w-4 h-4 ${
                 index < stars ? 'text-[#7A5B24] fill-[#7A5B24]' : 'text-[#D8D3CA]'
               }`}
               aria-hidden="true"

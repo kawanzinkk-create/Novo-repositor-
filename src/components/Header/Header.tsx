@@ -15,7 +15,7 @@ const MENU_ITEMS = [
   { id: 'resultados', label: 'Antes e depois' },
   { id: 'tratamentos', label: 'Como é a limpeza' },
   { id: 'sobre', label: 'Quem é a Julia' },
-  { id: 'agendamento', label: 'Marcar horário' },
+  { id: 'agendamento', label: 'Agenda' },
   { id: 'duvidas', label: 'Dúvidas' },
 ] as const;
 
@@ -115,9 +115,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleLinkClick('agendamento')}
-              className={`hidden sm:inline-flex text-[14px] font-semibold underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                isDarkSurface ? 'hover:text-[#E7D8B8]' : 'hover:text-[#7A5B24]'
-              }`}
+              className="hidden sm:inline-flex min-h-[40px] items-center px-5 rounded-full jb-gold-bg text-[#111111] text-[14px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
               Marcar horário
             </button>

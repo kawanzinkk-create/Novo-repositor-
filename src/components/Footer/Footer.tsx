@@ -37,7 +37,8 @@ export const Footer: React.FC<FooterProps> = ({
     : `@${settings.instagramHandle}`;
 
   return (
-    <footer id="contato" className="bg-[#111111] text-[#FFFFFF] pb-24 sm:pb-0">
+    <footer id="contato" className="relative bg-[#111111] text-[#FFFFFF] pb-24 sm:pb-0">
+      <div aria-hidden="true" className="h-[3px] w-full jb-gold-bg" />
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 grid grid-cols-1 sm:grid-cols-2 gap-8">
         <div>
           <p className="font-display text-[22px] font-semibold tracking-[0.12em] uppercase">
@@ -48,7 +49,7 @@ export const Footer: React.FC<FooterProps> = ({
           </p>
           <p className="mt-3 inline-flex items-start gap-2 text-[15px] text-[#D4D4D4]">
             <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#D4B47A]" strokeWidth={1.6} aria-hidden="true" />
-            <span>{region ? `Atendo em casa na ${region}` : 'Atendo na casa da cliente, em São Paulo'}</span>
+            <span>{region ? `Atendo em casa na ${region}` : 'Atendo na sua casa, em São Paulo'}</span>
           </p>
         </div>
 

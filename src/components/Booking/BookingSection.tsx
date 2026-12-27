@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Info } from 'lucide-react';
-import { BOOKING_SECTION_CONTENT, SKIN_SIGNS_CONTENT } from '../../data/content';
+import { CalendarClock, Car, House, Info, MapPin, Wallet } from 'lucide-react';
+import { BOOKING_SECTION_CONTENT, HERO_CONTENT, SKIN_SIGNS_CONTENT } from '../../data/content';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { formatNeighborhoodList, JULIA_INFO } from '../../config/juliaInfo';
 import {
@@ -23,6 +23,7 @@ import {
 } from '../../utils/formatters';
 import { ATELIER_EASE } from '../MotionPrimitives';
 import { SECTION_PADDING, SectionHeading } from '../Layout/SectionHeading';
+import { PrimaryButton } from '../Layout/PrimaryButton';
 import { BookingConfirmationCard } from './BookingConfirmationCard';
 import { BookingSchedulePanel } from './BookingSchedulePanel';
 
@@ -382,39 +383,57 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
         <SectionHeading
           kicker={BOOKING_SECTION_CONTENT.kicker}
           title={BOOKING_SECTION_CONTENT.title}
+          accent={BOOKING_SECTION_CONTENT.titleAccent}
           description={BOOKING_SECTION_CONTENT.description}
           className="mb-6 sm:mb-10"
         />
 
-        {/* Antes de marcar: onde atende, taxa, pagamento e remarcação */}
-        <div className="mb-8 max-w-3xl bg-[#F4F2EE] border border-[#D8D3CA] p-4 sm:p-5">
-          <p className="text-[16px] font-semibold text-[#111111]">{BOOKING_SECTION_CONTENT.areaHeading}</p>
-          <ul className="mt-2 space-y-1.5 text-[15px] leading-[1.55] text-[#333333]">
-            <li>
-              <strong className="font-semibold text-[#111111]">Onde: </strong>
-              {neighborhoodText
-                ? `atendo em ${neighborhoodText}. Mora em outro bairro? Me chama no WhatsApp antes.`
-                : 'atendo na sua casa. Me fala seu bairro no WhatsApp se quiser confirmar antes.'}
-            </li>
-            <li>
-              <strong className="font-semibold text-[#111111]">Taxa: </strong>
-              {JULIA_INFO.travelFee.trim() || 'depende da distância. Eu te aviso antes de confirmar.'}
-            </li>
-            <li>
-              <strong className="font-semibold text-[#111111]">Pagamento: </strong>
-              {`no dia, ${formatCurrencyBRL(SITE_CONFIG.primaryOffer.price)}, no Pix ou em dinheiro. Nada antes.`}
-            </li>
-            <li>
-              <strong className="font-semibold text-[#111111]">Remarcar: </strong>
-              {JULIA_INFO.rescheduleNotice.trim()
-                ? `me avisa com pelo menos ${JULIA_INFO.rescheduleNotice.trim()} de antecedência.`
-                : 'me avisa pelo WhatsApp o quanto antes.'}
-            </li>
+        {/* Antes de marcar: onde, o que ter em casa, taxa, pagamento e remarcação */}
+        <div className="mb-8 max-w-3xl jb-card p-5 sm:p-6">
+          <p className="text-[17px] font-semibold text-[#111111]">{BOOKING_SECTION_CONTENT.areaHeading}</p>
+          <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-[15px] leading-[1.5] text-[#333333]">
+            {[
+              {
+                icon: MapPin,
+                label: 'Onde',
+                text: neighborhoodText
+                  ? `Atendo em ${neighborhoodText}. Outro bairro? Me chama no WhatsApp antes.`
+                  : 'Na sua casa. Quer confirmar seu bairro antes? Me chama no WhatsApp.',
+              },
+              { icon: House, label: 'Em casa', text: HERO_CONTENT.homeNeeds },
+              {
+                icon: Car,
+                label: 'Taxa',
+                text: JULIA_INFO.travelFee.trim() || 'Depende da distância. Eu te aviso antes de confirmar.',
+              },
+              {
+                icon: Wallet,
+                label: 'Pagamento',
+                text: `No dia, ${formatCurrencyBRL(SITE_CONFIG.primaryOffer.price)}, no Pix ou em dinheiro. Nada antes.`,
+              },
+              {
+                icon: CalendarClock,
+                label: 'Remarcar',
+                text: JULIA_INFO.rescheduleNotice.trim()
+                  ? `Me avisa com pelo menos ${JULIA_INFO.rescheduleNotice.trim()} de antecedência.`
+                  : 'Me avisa pelo WhatsApp o quanto antes.',
+              },
+            ].map(({ icon: Icon, label, text }) => (
+              <li key={label} className="flex items-start gap-3">
+                <span className="w-9 h-9 shrink-0 rounded-full bg-[#F3E6CC] text-[#6B4F1D] flex items-center justify-center">
+                  <Icon className="w-[18px] h-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <span>
+                  <strong className="block font-semibold text-[#111111]">{label}</strong>
+                  {text}
+                </span>
+              </li>
+            ))}
           </ul>
         </div>
 
         {(!slotsSynced || syncWarning) && (
-          <div className="mb-8 rounded-none border border-[#7A5B24]/50 bg-[#FAFAFA] p-4 flex items-start gap-3 text-[14px] text-[#5C5C5C] max-w-3xl">
+          <div className="mb-8 rounded-[14px] border border-[#E2D8C8] bg-[#FAF6F0] p-4 flex items-start gap-3 text-[14px] text-[#5C5C5C] max-w-3xl">
             <Info className="w-4 h-4 text-[#7A5B24] shrink-0 mt-0.5" aria-hidden="true" />
             <p className="leading-relaxed">
               {syncWarning ||
@@ -497,7 +516,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
                     placeholder="Ex.: Maria da Silva"
-                    className="w-full min-h-[46px] px-0 py-2 rounded-none border-0 border-b border-[#D8D3CA] bg-transparent text-base sm:text-[15px] text-[#111111] placeholder:text-[#6E6A63] focus:border-[#111111] focus:outline-none transition-colors"
+                    className="w-full min-h-[50px] px-4 py-2 rounded-[14px] border border-[#E2D8C8] bg-[#FFFFFF] text-base sm:text-[15px] text-[#111111] placeholder:text-[#6E6A63] focus:border-[#C9A15A] focus:ring-2 focus:ring-[#F0D9A0] focus:outline-none transition-colors"
                   />
                 </div>
 
@@ -517,7 +536,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     value={clientPhone}
                     onChange={(e) => setClientPhone(formatPhoneMask(e.target.value))}
                     placeholder="(11) 90000-0000"
-                    className="w-full min-h-[46px] px-0 py-2 rounded-none border-0 border-b border-[#D8D3CA] bg-transparent text-base sm:text-[15px] text-[#111111] tabular-nums placeholder:text-[#6E6A63] focus:border-[#111111] focus:outline-none transition-colors"
+                    className="w-full min-h-[50px] px-4 py-2 rounded-[14px] border border-[#E2D8C8] bg-[#FFFFFF] text-base sm:text-[15px] text-[#111111] tabular-nums placeholder:text-[#6E6A63] focus:border-[#C9A15A] focus:ring-2 focus:ring-[#F0D9A0] focus:outline-none transition-colors"
                   />
                 </div>
 
@@ -536,7 +555,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     value={clientAddress}
                     onChange={(e) => setClientAddress(e.target.value)}
                     placeholder="Ex.: Rua das Flores, 120"
-                    className="w-full min-h-[46px] px-0 py-2 rounded-none border-0 border-b border-[#D8D3CA] bg-transparent text-base sm:text-[15px] text-[#111111] placeholder:text-[#6E6A63] focus:border-[#111111] focus:outline-none transition-colors"
+                    className="w-full min-h-[50px] px-4 py-2 rounded-[14px] border border-[#E2D8C8] bg-[#FFFFFF] text-base sm:text-[15px] text-[#111111] placeholder:text-[#6E6A63] focus:border-[#C9A15A] focus:ring-2 focus:ring-[#F0D9A0] focus:outline-none transition-colors"
                   />
                 </div>
 
@@ -555,7 +574,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       value={clientNeighborhood}
                       onChange={(e) => setClientNeighborhood(e.target.value)}
                       placeholder="Ex.: Penha"
-                      className="w-full min-h-[46px] px-0 py-2 rounded-none border-0 border-b border-[#D8D3CA] bg-transparent text-base sm:text-[15px] text-[#111111] placeholder:text-[#6E6A63] focus:border-[#111111] focus:outline-none transition-colors"
+                      className="w-full min-h-[50px] px-4 py-2 rounded-[14px] border border-[#E2D8C8] bg-[#FFFFFF] text-base sm:text-[15px] text-[#111111] placeholder:text-[#6E6A63] focus:border-[#C9A15A] focus:ring-2 focus:ring-[#F0D9A0] focus:outline-none transition-colors"
                     />
                   </div>
 
@@ -572,16 +591,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       value={clientComplement}
                       onChange={(e) => setClientComplement(e.target.value)}
                       placeholder="Ex.: casa 2, bloco B"
-                      className="w-full min-h-[46px] px-0 py-2 rounded-none border-0 border-b border-[#D8D3CA] bg-transparent text-base sm:text-[15px] text-[#111111] placeholder:text-[#6E6A63] focus:border-[#111111] focus:outline-none transition-colors"
+                      className="w-full min-h-[50px] px-4 py-2 rounded-[14px] border border-[#E2D8C8] bg-[#FFFFFF] text-base sm:text-[15px] text-[#111111] placeholder:text-[#6E6A63] focus:border-[#C9A15A] focus:ring-2 focus:ring-[#F0D9A0] focus:outline-none transition-colors"
                     />
                   </div>
                 </div>
-
-                <p className="text-[14px] text-[#5C5C5C] leading-relaxed">
-                  {neighborhoodText
-                    ? `Atendo em ${neighborhoodText}. Mora em outro bairro? Me chama no WhatsApp antes.`
-                    : 'Atendo na sua casa. Se tiver dúvida se chego até você, me chama no WhatsApp.'}
-                </p>
 
                 {!showSkinNotes && !skinNotes.trim() ? (
                   <button
@@ -629,10 +642,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                                   : item.technicalName;
                               });
                             }}
-                            className={`px-3.5 min-h-[40px] text-[14px] font-medium border rounded-none transition-colors cursor-pointer ${
+                            className={`px-4 min-h-[40px] text-[14px] font-medium border rounded-full transition-colors cursor-pointer ${
                               included
-                                ? 'border-[#111111] bg-[#111111] text-[#FFFFFF]'
-                                : 'border-[#D8D3CA] bg-[#FAFAFA] text-[#5C5C5C] hover:border-[#111111] hover:text-[#111111]'
+                                ? 'border-[#C9A15A] jb-gold-bg text-[#111111]'
+                                : 'border-[#E2D8C8] bg-[#FFFFFF] text-[#333333] hover:border-[#C9A15A]'
                             }`}
                           >
                             {item.technicalName}
@@ -652,18 +665,18 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         if (!val.trim()) setSkinConsent(false);
                       }}
                       placeholder="Ex.: tenho pele sensível, uso ácido, estou grávida"
-                      className="w-full px-0 py-2 rounded-none border-0 border-b border-[#D8D3CA] bg-transparent text-base sm:text-[14px] text-[#111111] placeholder:text-[#6E6A63] focus:border-[#111111] focus:outline-none transition-colors"
+                      className="w-full px-4 py-2 rounded-[14px] border border-[#E2D8C8] bg-[#FFFFFF] text-base sm:text-[14px] text-[#111111] placeholder:text-[#6E6A63] focus:border-[#C9A15A] focus:ring-2 focus:ring-[#F0D9A0] focus:outline-none transition-colors"
                     />
                   </div>
                 )}
 
                 {skinNotes.trim().length > 0 && (
-                  <label className="flex items-start gap-2.5 p-3 rounded-none border border-[#7A5B24]/50 bg-[#FAFAFA] text-[14px] text-[#333333] leading-relaxed cursor-pointer">
+                  <label className="flex items-start gap-2.5 p-3.5 rounded-[14px] border border-[#E2D8C8] bg-[#FAF6F0] text-[14px] text-[#333333] leading-relaxed cursor-pointer">
                     <input
                       type="checkbox"
                       checked={skinConsent}
                       onChange={(e) => setSkinConsent(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 accent-[#111111] shrink-0"
+                      className="mt-0.5 w-4 h-4 accent-[#7A5B24] shrink-0"
                     />
                     <span>
                       Pode usar o que eu contei sobre a minha pele só para preparar o atendimento.
@@ -677,7 +690,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     type="checkbox"
                     checked={lgpdConsent}
                     onChange={(e) => setLgpdConsent(e.target.checked)}
-                    className="mt-0.5 w-4 h-4 accent-[#111111] shrink-0"
+                    className="mt-0.5 w-4 h-4 accent-[#7A5B24] shrink-0"
                   />
                   <span>
                     Pode usar esses dados só para confirmar meu horário e me responder no WhatsApp.
@@ -687,7 +700,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
               {/* Resumo */}
               {selectedTreatment && (
-                <div className="pt-4 border-t border-[#E5E5E5] space-y-2 text-sm">
+                <div className="rounded-[18px] bg-[#FAF6F0] border border-[#EDE3D2] p-4 space-y-2 text-[15px]">
                   <div className="flex justify-between gap-3">
                     <span className="text-[#5C5C5C]">Serviço</span>
                     <span className="font-medium text-[#111111] text-right">
@@ -717,16 +730,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       {formatCurrencyBRL(selectedTreatment.price)}
                     </span>
                   </div>
-                  <p className="text-[14px] text-[#5C5C5C]">
-                    {BOOKING_SECTION_CONTENT.paymentNotice}
-                  </p>
                 </div>
               )}
 
               {formError && (
                 <div
                   role="alert"
-                  className="p-3 rounded-none bg-[#FDF2F2] border border-[#8C2D2D] text-[15px] font-medium text-[#8C2D2D]"
+                  className="p-3.5 rounded-[14px] bg-[#FDF2F2] border border-[#8C2D2D] text-[15px] font-medium text-[#8C2D2D]"
                 >
                   {formError}
                 </div>
@@ -737,16 +747,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   {BOOKING_SECTION_CONTENT.pendingNotice}
                 </p>
 
-                <motion.button
-                  type="submit"
-                  whileTap={{ scale: 0.99 }}
-                  disabled={isSubmitting}
-                  className="w-full min-h-[52px] px-5 py-3 rounded-none bg-[#111111] text-[#FFFFFF] text-[16px] font-semibold flex items-center justify-center gap-2 hover:bg-[#7A5B24] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                >
-                  <span>
-                    {isSubmitting ? 'Enviando...' : BOOKING_SECTION_CONTENT.ctaLabel}
-                  </span>
-                </motion.button>
+                <PrimaryButton type="submit" full disabled={isSubmitting}>
+                  {isSubmitting ? 'Enviando...' : BOOKING_SECTION_CONTENT.ctaLabel}
+                </PrimaryButton>
               </div>
             </div>
             </div>

@@ -70,7 +70,7 @@ export const SITE_CONFIG = {
     whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || PUBLIC_SITE.whatsappNumber,
     whatsappDisplay: '(11) 96637-8008',
     instagramHandle: (import.meta.env.VITE_INSTAGRAM_HANDLE as string | undefined) || PUBLIC_SITE.instagramHandle,
-    serviceArea: 'Atendo na casa da cliente, em São Paulo',
+    serviceArea: 'Atendo na sua casa, em São Paulo',
     homeCareNote: 'Levo todo o material. Você só precisa de um lugar para deitar e uma tomada.',
   },
   primaryOffer: {

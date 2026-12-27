@@ -5,7 +5,6 @@ import { normalizeLegacyMediaUrl } from '../../config/siteConfig';
 import { ABOUT_PROFESSIONAL_CONTENT, CERTIFICATE_CONTENT } from '../../data/content';
 import { StudioSettings } from '../../types';
 import { buildInstagramUrl } from '../../utils/formatters';
-import { ActionButton } from '../Buttons/ActionButton';
 import { ATELIER_EASE, EditorialReveal } from '../MotionPrimitives';
 import { SECTION_PADDING, SectionHeading } from '../Layout/SectionHeading';
 
@@ -58,17 +57,25 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings }
     };
   }, [certOpen]);
 
+  const portraitSrc = normalizeLegacyMediaUrl(settings.heroImage);
+  const portraitAlt = `${settings.professionalName}, ${settings.professionalRole.toLowerCase()}`;
+
   return (
-    <section id="sobre" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#F4F2EE] text-[#111111]`}>
+    <section id="sobre" className={`scroll-mt-14 ${SECTION_PADDING} bg-[#F6EDE6] text-[#111111]`}>
       <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-14 items-center">
-        {/* Foto real da Julia */}
-        <EditorialReveal className="md:col-span-5">
-          <figure className="max-w-[240px] sm:max-w-[300px] md:max-w-none mx-auto md:mx-0">
-            {!portraitError && (
-              <div className="aspect-[3/4] w-full overflow-hidden bg-[#E5E5E5] border border-[#D8D3CA]">
+        {/* Computador: foto grande com moldura dourada */}
+        <EditorialReveal className="hidden md:block md:col-span-5">
+          {!portraitError && (
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-4 rounded-[32px] opacity-60 blur-2xl"
+                style={{ background: 'radial-gradient(circle at 30% 30%, rgba(201,161,90,0.55), transparent 70%)' }}
+              />
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[28px] ring-1 ring-[#D4B47A]/60 shadow-[0_24px_60px_-24px_rgba(122,91,36,0.55)]">
                 <img
-                  src={normalizeLegacyMediaUrl(settings.heroImage)}
-                  alt={`${settings.professionalName}, ${settings.professionalRole.toLowerCase()}`}
+                  src={portraitSrc}
+                  alt={portraitAlt}
                   width={900}
                   height={1600}
                   loading="lazy"
@@ -78,30 +85,52 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings }
                   className="w-full h-full object-cover object-[center_18%]"
                 />
               </div>
-            )}
-          </figure>
+            </div>
+          )}
         </EditorialReveal>
 
-        {/* Quem é, certificado e Instagram */}
         <div className="md:col-span-7">
-          <SectionHeading kicker={ABOUT_PROFESSIONAL_CONTENT.kicker} title={ABOUT_PROFESSIONAL_CONTENT.title} />
+          <div className="flex items-center gap-4 md:block">
+            {/* Celular: foto redonda pequena ao lado do título */}
+            {!portraitError && (
+              <span className="md:hidden w-24 h-24 shrink-0 rounded-full p-[3px] jb-gold-bg shadow-[0_10px_24px_-10px_rgba(122,91,36,0.7)]">
+                <img
+                  src={portraitSrc}
+                  alt={portraitAlt}
+                  width={192}
+                  height={192}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => setPortraitError(true)}
+                  className="w-full h-full rounded-full object-cover object-[center_25%]"
+                />
+              </span>
+            )}
+            <SectionHeading
+              kicker={ABOUT_PROFESSIONAL_CONTENT.kicker}
+              title={ABOUT_PROFESSIONAL_CONTENT.title}
+              accent={ABOUT_PROFESSIONAL_CONTENT.titleAccent}
+            />
+          </div>
 
           <EditorialReveal delay={0.06} className="mt-5 space-y-5">
             <p className="text-[16px] sm:text-[17px] leading-[1.65] text-[#333333] max-w-[52ch]">
               {settings.professionalBio || ABOUT_PROFESSIONAL_CONTENT.defaultBio}
             </p>
 
-            <p className="text-[16px] leading-[1.6] text-[#111111] border-l-2 border-[#7A5B24] pl-4 max-w-[48ch]">
+            <p className="jb-card px-5 py-4 text-[16px] leading-[1.6] text-[#111111] max-w-[48ch] border-l-4 border-[#C9A15A]">
               {ABOUT_PROFESSIONAL_CONTENT.defaultPhilosophy}
             </p>
 
-            <button
+            <motion.button
               type="button"
               onClick={() => setCertOpen(true)}
-              className="w-full max-w-md flex items-center gap-4 p-3 bg-[#FFFFFF] border border-[#D8D3CA] hover:border-[#111111] transition-colors text-left group cursor-pointer"
+              whileTap={{ scale: 0.98 }}
+              className="jb-card w-full max-w-md flex items-center gap-4 p-3 text-left group cursor-pointer hover:shadow-[0_14px_36px_-12px_rgba(122,91,36,0.45)] transition-shadow"
             >
               {!certImageError && (
-                <div className="w-20 aspect-[16/10] shrink-0 overflow-hidden bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="w-20 aspect-[16/10] shrink-0 overflow-hidden rounded-[10px] bg-[#FAFAFA]">
                   <img
                     src={CERTIFICATE_CONTENT.imageUrl}
                     alt={`Certificado de conclusão do ${CERTIFICATE_CONTENT.course.toLowerCase()}`}
@@ -117,11 +146,11 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings }
               )}
               <div className="min-w-0 flex-1">
                 <p className="text-[15px] font-semibold text-[#111111]">{CERTIFICATE_CONTENT.shortLabel}</p>
-                <p className="mt-0.5 text-[14px] text-[#7A5B24] underline underline-offset-4">
+                <p className="mt-0.5 text-[14px] font-medium text-[#7A5B24] underline underline-offset-4">
                   {CERTIFICATE_CONTENT.actionLabel}
                 </p>
               </div>
-            </button>
+            </motion.button>
 
             {instagramUrl && (
               <a
@@ -163,7 +192,7 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings }
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 10 }}
               transition={{ duration: 0.26, ease: ATELIER_EASE }}
-              className="bg-[#FFFFFF] border border-[#111111] rounded-none max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-5 text-[#111111]"
+              className="bg-[#FFFFFF] rounded-[24px] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-5 text-[#111111]"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
@@ -187,7 +216,7 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings }
               </div>
 
               {!certImageError && (
-                <div className="bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div className="bg-[#FAFAFA] rounded-[16px] overflow-hidden">
                   <img
                     src={CERTIFICATE_CONTENT.imageUrl}
                     alt={`Certificado de conclusão do ${CERTIFICATE_CONTENT.course.toLowerCase()}, em nome de ${CERTIFICATE_CONTENT.studentName}`}
@@ -214,14 +243,13 @@ export const StudioNoteSection: React.FC<StudioNoteSectionProps> = ({ settings }
               </div>
 
               <div className="pt-3 border-t border-[#E5E5E5] flex justify-end">
-                <ActionButton
+                <button
                   type="button"
-                  variant="primary"
-                  size="sm"
                   onClick={() => setCertOpen(false)}
+                  className="min-h-[48px] px-7 rounded-full bg-[#111111] text-[#FFFFFF] text-[15px] font-semibold hover:bg-[#2A2A2A] transition-colors cursor-pointer"
                 >
                   Fechar
-                </ActionButton>
+                </button>
               </div>
             </motion.div>
           </motion.div>
