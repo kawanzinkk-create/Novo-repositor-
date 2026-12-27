@@ -475,6 +475,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.3, ease: ATELIER_EASE }}
             onSubmit={handleSubmit}
+            // Sem o balão do navegador: ele some no iPhone e a cliente acha que o botão não funciona.
+            // A tela leva ela até o que falta, com a frase embaixo do campo.
+            noValidate
             className="space-y-8"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">

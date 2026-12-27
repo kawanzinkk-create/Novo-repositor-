@@ -59,7 +59,11 @@ export const AutoVideo: React.FC<AutoVideoProps> = ({ src, poster, label, classN
     if (shouldPlay) {
       el.play()
         .then(() => setBlocked(false))
-        .catch(() => setBlocked(true));
+        .catch((err: unknown) => {
+          // Só mostra o botão quando o celular recusou de verdade. Rolar a tela rápido
+          // interrompe o play() com outro erro, e aí o vídeo volta a tocar sozinho.
+          if ((err as { name?: string })?.name === 'NotAllowedError') setBlocked(true);
+        });
     } else {
       el.pause();
     }
