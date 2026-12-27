@@ -161,34 +161,39 @@ export interface BookingValidationInput {
   isTimeBooked: boolean;
 }
 
-export function validateBookingForm(input: BookingValidationInput): string | null {
+export type BookingField = 'data' | 'horario' | 'name' | 'phone' | 'address' | 'neighborhood';
+
+/** Devolve o primeiro problema do formulário e em qual campo ele está, para a tela rolar até lá. */
+export function validateBookingForm(
+  input: BookingValidationInput
+): { field: BookingField; message: string } | null {
   if (!input.treatmentId) {
-    return 'Nenhum serviço disponível agora. Me chama no WhatsApp.';
+    return { field: 'data', message: 'Nenhum serviço disponível agora. Me chama no WhatsApp.' };
   }
   if (!input.date) {
-    return 'Escolha um dia livre.';
+    return { field: 'data', message: 'Escolha um dia livre.' };
   }
   if (!input.time) {
-    return 'Escolha um horário livre.';
+    return { field: 'horario', message: 'Escolha um horário livre.' };
   }
   if (input.isTimeBooked) {
-    return 'Esse horário acabou de ser pego. Escolha outro.';
+    return { field: 'horario', message: 'Esse horário acabou de ser pego. Escolha outro.' };
   }
   if (input.clientName.trim().length < 2) {
-    return 'Escreva seu nome completo.';
+    return { field: 'name', message: 'Escreva seu nome completo.' };
   }
   let phoneDigits = input.clientPhone.replace(/\D/g, '');
   if (phoneDigits.length > 11 && phoneDigits.startsWith('55')) {
     phoneDigits = phoneDigits.slice(2);
   }
   if (!/^[1-9]{2}9\d{8}$/.test(phoneDigits)) {
-    return 'Confira o celular: DDD e 9 números, como (11) 98765-4321.';
+    return { field: 'phone', message: 'Confira o celular: DDD e 9 números, como (11) 98765-4321.' };
   }
   if (input.clientAddress.trim().length < 4) {
-    return 'Escreva a rua e o número da sua casa.';
+    return { field: 'address', message: 'Escreva a rua e o número da sua casa.' };
   }
   if (input.clientNeighborhood.trim().length < 2) {
-    return 'Escreva o seu bairro, para eu ver se consigo ir até você.';
+    return { field: 'neighborhood', message: 'Escreva o seu bairro, para eu ver se consigo ir até você.' };
   }
   return null;
 }

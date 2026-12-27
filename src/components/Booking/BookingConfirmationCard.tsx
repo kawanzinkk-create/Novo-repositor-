@@ -87,16 +87,17 @@ export const BookingConfirmationCard: React.FC<BookingConfirmationCardProps> = (
 
       <p className="text-[14px] font-bold text-[#C9A46A]">Pedido guardado. Falta só um passo</p>
       <h3 className="mt-2 font-display text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em] leading-[1.2] text-[#F3EFE7]">
-        Seu pedido ainda não chegou no meu WhatsApp
+        Toque em Enviar no WhatsApp para eu confirmar
       </h3>
       <p className="mt-3 text-[16px] leading-[1.6] text-[#D9D4CA]">
-        Toque no botão verde abaixo. Ele abre meu WhatsApp com a mensagem pronta. É só enviar, e eu
-        respondo confirmando se consigo ir até você nesse horário.
+        Seu pedido já ficou guardado aqui. A mensagem pronta abre no meu WhatsApp: é só tocar em
+        Enviar, e eu respondo confirmando se consigo ir até você nesse horário. Se o WhatsApp não
+        abriu, ou se você voltou sem enviar, toque no botão abaixo.
       </p>
 
       <div className="mt-5">
         <WhatsAppButton href={buildClientToStudioWhatsAppUrl(settings, submittedRequest)} full>
-          Enviar no WhatsApp
+          Abrir o WhatsApp com a mensagem
         </WhatsAppButton>
       </div>
 
